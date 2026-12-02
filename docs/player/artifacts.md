@@ -54,7 +54,7 @@ brawlers do not own most items, and `null` is what a missing value reads as.
 
 **Names, not ids.** Brawlers, modes and maps are stored by name, as the API gives them.
 Reference data is keyed by id, so the two cannot be joined yet. The ids are still in the
-raw files: see "Joining Player Data to Reference Data" in `docs/ARCHITECTURE.md`.
+raw files: see "Joining player data to reference data" in `docs/README.md`.
 
 ## battlelog_core.json
 

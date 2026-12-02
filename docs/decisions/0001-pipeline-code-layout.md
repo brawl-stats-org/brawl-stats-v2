@@ -12,7 +12,7 @@ issue does.
 ## Context
 
 The site is fed by two pipelines, both layered RAW -> DERIVED -> FRONTEND
-(`docs/ARCHITECTURE.md`):
+(`docs/README.md`):
 
 - **Player data**: battlelogs and snapshots of tracked players, from the official Brawl
   Stars API.

@@ -4,7 +4,7 @@
 |---|---|
 | [architecture.md](architecture.md) | you need the package map, the pipeline order, or where to add something |
 | [commands.md](commands.md) | you want a command, or the current numbers |
-| [../ARCHITECTURE.md](../ARCHITECTURE.md) | you need the brawl-stats architecture this reference layer serves |
+| [../README.md](../README.md) | you need the brawl-stats architecture this reference layer serves |
 | **data** | |
 | [data/brawlapi.md](data/brawlapi.md) | joining official API ids to the dump, CDN folders |
 | [data/csv-conventions.md](data/csv-conventions.md) | MetaType, TIDs, column naming, value conventions |

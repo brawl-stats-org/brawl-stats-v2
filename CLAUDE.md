@@ -3,7 +3,7 @@
 ## Repository Map
 
 Two pipelines feed one site. Both follow the RAW -> DERIVED -> FRONTEND layering of
-`docs/ARCHITECTURE.md`.
+`docs/README.md`.
 
 | | player data | reference data |
 |---|---|---|
@@ -22,7 +22,7 @@ Two pipelines feed one site. Both follow the RAW -> DERIVED -> FRONTEND layering
   `player upload`, the reference data by `upload_to_r2.py`; brawlify reuses
   `brawl_stats.pipeline_monitor`.
 - The two do not join in code yet: reference data is keyed by id, player artifacts keep
-  names only. See "Joining Player Data to Reference Data" in `docs/ARCHITECTURE.md`.
+  names only. See "Joining player data to reference data" in `docs/README.md`.
 - `data/` is git-ignored; R2 is its backup. `web/` is the frontend (not started).
 - VM: `docs/VM_DEPLOYMENT.md` (deploy, cron, recovery), `docs/ORACLE_CLOUD_VM.md` (host).
 
@@ -193,9 +193,9 @@ Use `uv` commands instead of `pip`, `python -m venv`, etc.
 ### Structure
 
 - `docs/` at root: High-level architectural/domain knowledge per system component
-- Today: `ARCHITECTURE.md`, `VM_DEPLOYMENT.md`, `ORACLE_CLOUD_VM.md`, `decisions/`
-  (decision records), `player/` (index: `docs/player/README.md`) and `brawlify/` (its own
-  index: `docs/brawlify/README.md`)
+- Today: `README.md` (overview, storage layout, index), `VM_DEPLOYMENT.md`,
+  `ORACLE_CLOUD_VM.md`, `decisions/` (decision records), `player/` (index:
+  `docs/player/README.md`) and `brawlify/` (its own index: `docs/brawlify/README.md`)
 - Purpose: Explain concepts/architecture needed to work in each section
 
 ### When to Update

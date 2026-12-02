@@ -58,7 +58,8 @@ deterministically (byte-identical output for the same input). Derived data is di
 when it is wrong, it is rebuilt, never patched. A new kind of artifact can be built from
 data collected before it existed.
 
-The details (layers, the regeneration invariant, its checks) are in `docs/ARCHITECTURE.md`.
+The details (layers, the regeneration invariant, its checks) are in `docs/README.md` and
+each pipeline's docs (`docs/player/`, `docs/brawlify/`).
 
 ### 3. No server, no database
 

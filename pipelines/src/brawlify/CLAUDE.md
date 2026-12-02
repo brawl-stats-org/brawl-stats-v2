@@ -2,7 +2,7 @@
 
 Pulls the BrawlAPI dump and builds the reference layer (brawlers, kits, texts, prices,
 maps) the rest of brawl-stats joins against. Imported from the `brawlify-api` sandbox
-(#39). The brawl-stats architecture it serves: `docs/ARCHITECTURE.md`.
+(#39). The brawl-stats architecture it serves: `docs/README.md`.
 
 ## How to work here
 
