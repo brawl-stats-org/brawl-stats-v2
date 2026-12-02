@@ -108,7 +108,9 @@ gh api graphql -f query="mutation{setIssueFieldValue(input:{issueId:\"$id\",issu
 ```
 
 Size options: `S` `IFSSO_kgDOBSvDRA`, `M` `IFSSO_kgDOBSvDRQ`, `M++` `IFSSO_kgDOBSvDRg`,
-`L` `IFSSO_kgDOBSvDRw`, `XL` `IFSSO_kgDOBSvDSA`, `Ongoing` `IFSSO_kgDOBSvDSQ`. List the
+`L` `IFSSO_kgDOBSvDRw`, `XL` `IFSSO_kgDOBSvDSA`, `Ongoing` `IFSSO_kgDOBSvDSQ`.
+`Priority` is set the same way: field `IFSS_kgDOAvPuOQ`, options `Urgent` `IFSSO_kgDOBSt6oQ`,
+`High` `IFSSO_kgDOBSt6og`, `Medium` `IFSSO_kgDOBSt6ow`, `Low` `IFSSO_kgDOBSt6pA`. List the
 fields again with `organization(login:"brawl-stats-org"){issueFields(first:20){...}}`.
 
 **Project board** "Brawl Stats" (`gh project ... --owner brawl-stats-org`, project 1;
