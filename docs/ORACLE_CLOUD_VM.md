@@ -89,14 +89,13 @@ From there you can:
 
 ## Cost
 
-The VM is running on **Oracle Cloud Free Tier**, which includes:
-- 1 VM instance (always free)
-- Static IPv4 address (always free)
-- 10 TB outbound data transfer per month (always free)
+The VM uses an **Always Free** shape (1 GB RAM), with its static IPv4 address and 10 TB
+of outbound data a month included. The account is **Pay As You Go**, with a budget alert
+at $1: the Always Free resources still cost nothing. Why Pay As You Go, and the risk of
+Oracle reclaiming an idle instance: `docs/decisions/0000-project-foundations.md`
+(decision 4).
 
-**Monthly cost: $0** 🎉
-
-**Note**: R2 storage is billed separately by Cloudflare. See R2 pricing for details.
+R2 is billed separately by Cloudflare, and stays within its free tier (decision 5).
 
 ---
 
@@ -124,7 +123,6 @@ Pipeline problems (API errors, R2, cron, missed collection): [VM_DEPLOYMENT.md -
 2. Oracle Cloud account login credentials
 3. Brawl Stars API token (VM: `/home/ubuntu/.env`, read by the proxy)
 4. R2 credentials (VM: `/home/ubuntu/brawl-stats-v2-git/.env`)
-5. This documentation file
 
 **Recommended**: Copy the SSH key to a secure location:
 ```bash
