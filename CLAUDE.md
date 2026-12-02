@@ -7,17 +7,20 @@ Two pipelines feed one site. Both follow the RAW -> DERIVED -> FRONTEND layering
 
 | | player data | reference data |
 |---|---|---|
-| source | official Brawl Stars API (`docs/BRAWL_API_DOC.md`) | BrawlAPI dump (Brawlify) |
-| code | `pipelines/src/brawl_stats/` + `pipelines/scripts/` | `pipelines/src/brawlify/`, one CLI: `uv run brawlify` |
+| source | official Brawl Stars API (`docs/player/official-api.md`) | BrawlAPI dump (Brawlify) |
+| code | `pipelines/src/player/`, one CLI: `uv run player` | `pipelines/src/brawlify/`, one CLI: `uv run brawlify` |
 | raw | `data/raw/{battlelogs,snapshots}/` | `data/raw/brawlify/` |
-| derived | `data/artifacts/` (`gen_artifacts.py`) | `data/reference/` (`brawlify derive`) |
+| derived | `data/artifacts/` (`player derive`) | `data/reference/` (`brawlify derive`) |
 | R2 | `raw/`, `artifacts/` | `raw/brawlify/history/`, `reference/` |
-| docs | `docs/ARCHITECTURE.md` | `docs/brawlify/`, rules in `pipelines/src/brawlify/CLAUDE.md` |
+| docs | `docs/player/` | `docs/brawlify/`, rules in `pipelines/src/brawlify/CLAUDE.md` |
 
-- Shared: one installed package (`pyproject.toml`, `uv.lock`), `uv run pytest`,
-  `uv run ruff check .`, CI (`.github/workflows/ci.yml`) gating the VM deploy.
-- Glue: `pipelines/scripts/vm.py` runs both pipelines; `upload_to_r2.py` uploads both;
-  brawlify reuses `brawl_stats.pipeline_monitor`.
+- Shared: `pipelines/src/common/` (paths, storage, logging, the command contract), one
+  installed package (`pyproject.toml`, `uv.lock`), `uv run pytest`, `uv run ruff check .`,
+  CI (`.github/workflows/ci.yml`) gating the VM deploy. How the code is split:
+  `docs/decisions/0001-pipeline-code-layout.md`.
+- Glue: `pipelines/scripts/vm.py` runs both pipelines; the player data is uploaded by
+  `player upload`, the reference data by `upload_to_r2.py`; brawlify reuses
+  `brawl_stats.pipeline_monitor`.
 - The two do not join in code yet: reference data is keyed by id, player artifacts keep
   names only. See "Joining Player Data to Reference Data" in `docs/ARCHITECTURE.md`.
 - `data/` is git-ignored; R2 is its backup. `web/` is the frontend (not started).
@@ -188,8 +191,9 @@ Use `uv` commands instead of `pip`, `python -m venv`, etc.
 ### Structure
 
 - `docs/` at root: High-level architectural/domain knowledge per system component
-- Today: `ARCHITECTURE.md`, `BRAWL_API_DOC.md`, `VM_DEPLOYMENT.md`, `ORACLE_CLOUD_VM.md`,
-  and `brawlify/` (its own index: `docs/brawlify/README.md`)
+- Today: `ARCHITECTURE.md`, `VM_DEPLOYMENT.md`, `ORACLE_CLOUD_VM.md`, `decisions/`
+  (decision records), `player/` (index: `docs/player/README.md`) and `brawlify/` (its own
+  index: `docs/brawlify/README.md`)
 - Purpose: Explain concepts/architecture needed to work in each section
 
 ### When to Update
