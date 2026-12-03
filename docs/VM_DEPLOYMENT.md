@@ -58,17 +58,18 @@ The checkout is `/home/ubuntu/brawl-stats-v2-git` (a git clone of `main`; the cr
 `PATH` so `uv` resolves). Output goes to `/home/ubuntu/cron-v2.log`.
 
 ```bash
-# Battlelogs every 30 minutes, except 21:xx (the daily run covers it)
-*/30 * * * * [ $(date +\%H) -ne 21 ] && cd /home/ubuntu/brawl-stats-v2-git && uv run pipelines/scripts/vm.py --battlelogs --upload-r2 --notify-errors >> /home/ubuntu/cron-v2.log 2>&1
+# Battlelogs every 30 minutes, except 21:00 (the daily run covers it)
+*/30 * * * * [ "$(date +\%H\%M)" != "2100" ] && cd /home/ubuntu/brawl-stats-v2-git && uv run pipelines/scripts/vm.py --battlelogs --upload-r2 --notify-errors >> /home/ubuntu/cron-v2.log 2>&1
 
 # Daily battlelogs + snapshots + reference data at 21:00 UTC
 0 21 * * * cd /home/ubuntu/brawl-stats-v2-git && uv run pipelines/scripts/vm.py --battlelogs --snapshots --reference --upload-r2 --notify-errors >> /home/ubuntu/cron-v2.log 2>&1
 
 # Deploy: fast-forward to origin/deploy between collection runs
-25,55 * * * * /home/ubuntu/brawl-stats-v2-git/pipelines/scripts/vm_deploy.sh >> /home/ubuntu/cron-v2.log 2>&1
+15,45 * * * * /home/ubuntu/brawl-stats-v2-git/pipelines/scripts/vm_deploy.sh >> /home/ubuntu/cron-v2.log 2>&1
 ```
 
-The hour check of the first line skips 21:30 too, so that run never happens (#110).
+The check on the first line compares hour and minute: it skips 21:00 only. Checking the
+hour alone would skip 21:30 too (#110).
 
 The v1 collection (`collect-battlelogs.sh`, `collect-snapshots.sh`) runs from the same
 crontab and is unrelated: never edit its lines. Everything else in `/home/ubuntu`:
@@ -85,7 +86,7 @@ ssh -i ~/Downloads/ssh-key-2026-03-14.key ubuntu@129.151.245.132 'crontab -l'
 ## Deployment
 
 A merge to `main` reaches the VM on its own: CI moves the `deploy` branch once the checks
-pass, and `vm_deploy.sh` fast-forwards the checkout to it at `:25` and `:55`. How it works,
+pass, and `vm_deploy.sh` fast-forwards the checkout to it at `:15` and `:45`. How it works,
 why, and what it does not cover:
 [decisions/0002-auto-deploy.md](decisions/0002-auto-deploy.md).
 
@@ -148,6 +149,11 @@ A deploy only updates the code. These are changed by hand on the VM:
 - the crontab (`crontab -e`): a new cron line or flag
 - `.env`: a new variable
 - the proxy (`brawl-proxy.service`)
+
+When the new code needs a crontab change (a renamed `vm.py` flag, say), edit the crontab
+after the `deploy:` line shows up in `cron-v2.log` and before the next `:00`/`:30` run: a
+15-minute window. Before the deploy, the old code would reject the new crontab; after the
+run, the new code has already rejected the old one.
 
 Dependencies need nothing: `uv run` syncs them from `uv.lock` on the next run.
 

@@ -26,7 +26,7 @@ merge to main
   -> CI (.github/workflows/ci.yml): ruff check, pytest
        green -> CI moves the `deploy` branch to that commit
        red   -> `deploy` does not move
-  -> cron on the VM, at :25 and :55 (pipelines/scripts/vm_deploy.sh)
+  -> cron on the VM, at :15 and :45 (pipelines/scripts/vm_deploy.sh)
        vm.py running -> skip, try again in 30 min
        otherwise     -> git fetch origin deploy, git merge --ff-only
   -> the next :00 / :30 run uses the new code (`uv run` syncs uv.lock)
@@ -39,8 +39,10 @@ merge to main
   the VM.
 - **A `deploy` branch, moved only by CI.** It points to the last commit that passed the
   checks. The VM never follows `main` directly, so a red commit never reaches it.
-- **Cron at :25 and :55.** Collection runs at :00 and :30. These are the dead windows in
-  between, so code never changes under a running pipeline.
+- **Cron at :15 and :45.** Collection runs at :00 and :30. These are the dead windows in
+  between, so code never changes under a running pipeline. A deploy lands 15 minutes before
+  the next run, which leaves time to edit the crontab when the new code needs it. It ran at
+  :25 and :55 until 2026-12-03, which left only 5 minutes (#110).
 - **Skip while `vm.py` runs.** A run can overrun its window. The deploy waits for the next
   window instead of swapping code mid-run.
 - **Fast-forward only.** The VM never merges or resolves anything. A local commit on the VM

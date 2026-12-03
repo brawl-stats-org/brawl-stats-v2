@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Fast-forward the VM checkout to origin/deploy, which CI moves once main is green.
-# Cron runs it at :25 and :55, between the :00/:30 collection runs.
+# Cron runs it at :15 and :45, between the :00/:30 collection runs.
 # The body is a function so bash parses the whole file before git rewrites it.
 set -euo pipefail
 
