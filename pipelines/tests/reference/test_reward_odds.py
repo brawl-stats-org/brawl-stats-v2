@@ -17,9 +17,7 @@ def containers(built) -> dict:
 
 def test_starr_drop_rarity_matches_published_odds(built):
     (pool,) = [
-        pool
-        for pool in built["reward_rolls"]
-        if pool["draw"] == "winGames" and "group" not in pool
+        pool for pool in built["reward_rolls"] if pool["draw"] == "winGames" and "group" not in pool
     ]
     odds = {container["name"]: container["tickets"] for container in pool["containers"]}
     assert odds == {

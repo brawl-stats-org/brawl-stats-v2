@@ -44,7 +44,9 @@ def test_statuses():
 
 
 def test_gz_compared_by_size_only():
-    same_size = statuses({BATTLELOG: info(BATTLELOG, etag=None)}, {BATTLELOG: info(BATTLELOG, etag="abc-2")})
+    same_size = statuses(
+        {BATTLELOG: info(BATTLELOG, etag=None)}, {BATTLELOG: info(BATTLELOG, etag="abc-2")}
+    )
     other_size = statuses({BATTLELOG: info(BATTLELOG, size=9)}, {BATTLELOG: info(BATTLELOG)})
     assert same_size[BATTLELOG] == DiffStatus.EQUAL
     assert other_size[BATTLELOG] == DiffStatus.DIFFERENT
@@ -113,4 +115,3 @@ def test_history_index_downloaded_last():
     paths = [f.path for f in files_to_download(results)]
     assert paths[-1] == HISTORY_INDEX_KEY
     assert set(paths) == set(r2)
-

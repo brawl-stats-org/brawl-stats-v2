@@ -3,7 +3,8 @@ import gzip
 import json
 from pathlib import Path
 
-def write_gzip_json(local_path: str, data: dict | list, verbose: bool = False):
+
+def write_gzip_json(local_path: str | Path, data: dict | list, verbose: bool = False):
     """Write data to gzipped JSON file
 
     Args:
@@ -17,12 +18,12 @@ def write_gzip_json(local_path: str, data: dict | list, verbose: bool = False):
     if verbose:
         print(f"Writing {local_path}")
 
-    json_str = json.dumps(data, separators=(',', ':'))
-    with gzip.open(local_path, 'wt', encoding='utf-8') as f:
+    json_str = json.dumps(data, separators=(",", ":"))
+    with gzip.open(local_path, "wt", encoding="utf-8") as f:
         f.write(json_str)
 
 
-def read_gzip_json(local_path: str, verbose: bool = False) -> dict | list | None:
+def read_gzip_json(local_path: str | Path, verbose: bool = False) -> dict | list | None:
     """Read gzipped JSON file from local disk
 
     Args:
@@ -40,5 +41,5 @@ def read_gzip_json(local_path: str, verbose: bool = False) -> dict | list | None
     if verbose:
         print(f"Reading {local_path}")
 
-    with gzip.open(local_path, 'rt', encoding='utf-8') as f:
+    with gzip.open(local_path, "rt", encoding="utf-8") as f:
         return json.load(f)

@@ -35,11 +35,13 @@ def _config() -> tuple[str, str | None]:
 
 class ApiMaintenanceError(Exception):
     """Raised when the Brawl Stars API returns inMaintenance. Assume all endpoints affected."""
+
     pass
 
 
 class NotFoundError(Exception):
     """Raised when the API returns 404. Never retried."""
+
     pass
 
 
@@ -74,12 +76,14 @@ def api_call(endpoint, monitor=None):
 
             try:
                 in_maintenance = response.json().get("reason") == "inMaintenance"
-            except (ValueError, AttributeError):
+            except ValueError, AttributeError:
                 in_maintenance = False
             if in_maintenance:
                 raise ApiMaintenanceError(f"Brawl API in maintenance (endpoint: {endpoint})")
 
-            error_msg = f"API call failed for endpoint {endpoint}: {response.status_code} - {response.text}"
+            error_msg = (
+                f"API call failed for endpoint {endpoint}: {response.status_code} - {response.text}"
+            )
             if response.status_code == 404:
                 raise NotFoundError(error_msg)
             if response.status_code not in _RETRY_STATUS:
@@ -104,7 +108,7 @@ def get_all_brawlers_data():
     if _BRAWLERS_CACHE is None:
         response = api_call("brawlers")
         data = response.json()
-        _BRAWLERS_CACHE = {brawler['name']: brawler for brawler in data.get('items', [])}
+        _BRAWLERS_CACHE = {brawler["name"]: brawler for brawler in data.get("items", [])}
     return _BRAWLERS_CACHE
 
 
@@ -145,5 +149,5 @@ def fetch_battlelog(tag, monitor=None):
 
 def get_club_members_tags(club_data):
     """Extract member tags from club data"""
-    members = club_data.get('members', [])
-    return [member.get('tag') for member in members if 'tag' in member]
+    members = club_data.get("members", [])
+    return [member.get("tag") for member in members if "tag" in member]

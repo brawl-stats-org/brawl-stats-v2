@@ -33,32 +33,41 @@ SYNCED_PREFIXES = (
 
 
 class DiffStatus(Enum):
-    MISSING = "MISSING"      # In R2, not local
-    EXTRA = "EXTRA"          # In local, not R2
+    MISSING = "MISSING"  # In R2, not local
+    EXTRA = "EXTRA"  # In local, not R2
     DIFFERENT = "DIFFERENT"  # Different size or ETag
-    EQUAL = "EQUAL"          # Same size and ETag
+    EQUAL = "EQUAL"  # Same size and ETag
 
 
 @dataclass
 class FileInfo:
     """Metadata for a single file, keyed by its R2 key."""
+
     path: str  # R2 key, also the path relative to data/ (e.g. "raw/snapshots/2026-09-01.json.gz")
     size: int
-    etag: str | None = None   # MD5; None for local .gz files (never compared)
+    etag: str | None = None  # MD5; None for local .gz files (never compared)
     mtime: str | None = None  # ISO timestamp (for display only)
 
 
 @dataclass
 class ComparisonResult:
     """Result of comparing a single file."""
+
     prefix: str
     status: DiffStatus
     local: FileInfo | None
     r2: FileInfo | None
 
     @property
+    def known(self) -> FileInfo:
+        """The local side, else the R2 side: a file is always on at least one of them."""
+        info = self.local or self.r2
+        assert info is not None
+        return info
+
+    @property
     def path(self) -> str:
-        return self.local.path if self.local else self.r2.path
+        return self.known.path
 
 
 def format_size(size_bytes: int) -> str:
@@ -112,7 +121,9 @@ def list_local_files(data_root: Path = DATA_ROOT, verbose: bool = False) -> dict
 def list_r2_files(verbose: bool = False) -> dict[str, FileInfo]:
     """Every R2 key in the bucket."""
     results = {
-        file.key: FileInfo(path=file.key, size=file.size, etag=file.etag, mtime=file.last_modified.isoformat())
+        file.key: FileInfo(
+            path=file.key, size=file.size, etag=file.etag, mtime=file.last_modified.isoformat()
+        )
         for file in storage.list_files()
     }
 
@@ -168,7 +179,11 @@ def files_to_download(results: list[ComparisonResult]) -> list[FileInfo]:
     The Brawlify history index goes last, as on upload: an interrupted sync must never
     leave a local index listing an archive that is not on disk.
     """
-    files = [res.r2 for res in results if res.status in (DiffStatus.MISSING, DiffStatus.DIFFERENT)]
+    files = [
+        res.r2
+        for res in results
+        if res.r2 and res.status in (DiffStatus.MISSING, DiffStatus.DIFFERENT)
+    ]
     return sorted(files, key=lambda f: f.path == HISTORY_INDEX_KEY)
 
 
@@ -208,21 +223,33 @@ def print_results(results: list[ComparisonResult], skipped: list[str], verbose: 
             print("All files in sync")
             continue
 
-        for status in [DiffStatus.MISSING, DiffStatus.EXTRA, DiffStatus.DIFFERENT, DiffStatus.EQUAL]:
+        for status in [
+            DiffStatus.MISSING,
+            DiffStatus.EXTRA,
+            DiffStatus.DIFFERENT,
+            DiffStatus.EQUAL,
+        ]:
             status_results = status_groups.get(status, [])
             if not status_results or (status == DiffStatus.EQUAL and not verbose):
                 continue
 
             print(f"\n{status.value} ({len(status_results)}):")
             max_path_len = max(len(res.path) for res in status_results)
-            max_size_fmt_len = max(len(format_size((res.local or res.r2).size)) for res in status_results)
+            max_size_fmt_len = max(len(format_size(res.known.size)) for res in status_results)
             for res in status_results:
                 if status == DiffStatus.MISSING:
-                    print(f"    {res.path:<{max_path_len}}  R2: {format_size(res.r2.size):<{max_size_fmt_len}} ({res.r2.mtime})")
+                    print(
+                        f"    {res.path:<{max_path_len}}  R2: {format_size(res.known.size):<{max_size_fmt_len}} ({res.known.mtime})"
+                    )
                 elif status == DiffStatus.EXTRA:
-                    print(f"    {res.path:<{max_path_len}}  Local: {format_size(res.local.size):<{max_size_fmt_len}} ({res.local.mtime})")
+                    print(
+                        f"    {res.path:<{max_path_len}}  Local: {format_size(res.known.size):<{max_size_fmt_len}} ({res.known.mtime})"
+                    )
                 elif status == DiffStatus.DIFFERENT:
-                    print(f"    {res.path:<{max_path_len}}  Local: {format_size(res.local.size):<{max_size_fmt_len}} | R2: {format_size(res.r2.size)}")
+                    assert res.local and res.r2
+                    print(
+                        f"    {res.path:<{max_path_len}}  Local: {format_size(res.local.size):<{max_size_fmt_len}} | R2: {format_size(res.r2.size)}"
+                    )
                 elif status == DiffStatus.EQUAL:
                     print(f"    {res.path}")
 
@@ -250,17 +277,16 @@ def main():
     parser = argparse.ArgumentParser(
         description="Compare local data/ with R2 and optionally sync.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog=__doc__
+        epilog=__doc__,
     )
     parser.add_argument(
-        "--execute",
-        action="store_true",
-        help="Actually download files (default: dry-run only)"
+        "--execute", action="store_true", help="Actually download files (default: dry-run only)"
     )
     parser.add_argument(
-        "-v", "--verbose",
+        "-v",
+        "--verbose",
         action="store_true",
-        help="Show EQUAL files and skipped R2 keys in output"
+        help="Show EQUAL files and skipped R2 keys in output",
     )
 
     args = parser.parse_args()

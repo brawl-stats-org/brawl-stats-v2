@@ -94,7 +94,9 @@ def exists(key: str) -> bool:
 def list_files(prefix: str = "") -> list[RemoteFile]:
     """Every file under `prefix` (the whole storage by default)."""
     bucket = _bucket()
-    pages = bucket.client.get_paginator("list_objects_v2").paginate(Bucket=bucket.name, Prefix=prefix)
+    pages = bucket.client.get_paginator("list_objects_v2").paginate(
+        Bucket=bucket.name, Prefix=prefix
+    )
     return [
         RemoteFile(
             key=obj["Key"],
@@ -153,7 +155,9 @@ def delete_keys(keys: Iterable[str]) -> None:
     keys = list(keys)
     for i in range(0, len(keys), DELETE_BATCH):
         batch = keys[i : i + DELETE_BATCH]
-        bucket.client.delete_objects(Bucket=bucket.name, Delete={"Objects": [{"Key": key} for key in batch]})
+        bucket.client.delete_objects(
+            Bucket=bucket.name, Delete={"Objects": [{"Key": key} for key in batch]}
+        )
 
 
 def _copy_prefix(keys: Iterable[str], source: str, target: str) -> None:
@@ -172,7 +176,11 @@ def _copy_prefix(keys: Iterable[str], source: str, target: str) -> None:
 
 def local_keys(root: Path, prefix: str) -> dict[str, Path]:
     """Maps every file under `root` to its key: `prefix` + its path relative to `root`."""
-    return {f"{prefix}{path.relative_to(root).as_posix()}": path for path in root.rglob("*") if path.is_file()}
+    return {
+        f"{prefix}{path.relative_to(root).as_posix()}": path
+        for path in root.rglob("*")
+        if path.is_file()
+    }
 
 
 def _local_keys_or_raise(root: Path, prefix: str) -> dict[str, Path]:
@@ -184,10 +192,15 @@ def _local_keys_or_raise(root: Path, prefix: str) -> dict[str, Path]:
 
 def keys_to_upload_new(local: set[str], remote: set[str], refresh: set[str]) -> list[str]:
     """The local keys missing remotely, plus the `refresh` ones, which always go and go last."""
-    return sorted((key for key in local if key not in remote or key in refresh), key=lambda key: (key in refresh, key))
+    return sorted(
+        (key for key in local if key not in remote or key in refresh),
+        key=lambda key: (key in refresh, key),
+    )
 
 
-def mirror_dir(root: Path, prefix: str, *, dry_run: bool = False, verbose: bool = False) -> SyncResult:
+def mirror_dir(
+    root: Path, prefix: str, *, dry_run: bool = False, verbose: bool = False
+) -> SyncResult:
     """Makes `prefix` an exact copy of `root`: uploads every file, then deletes keys gone locally.
 
     Uploading before deleting means no moment where a file present locally is missing remotely.
@@ -202,7 +215,12 @@ def mirror_dir(root: Path, prefix: str, *, dry_run: bool = False, verbose: bool 
 
 
 def upload_new(
-    root: Path, prefix: str, *, refresh: Iterable[str] = (), dry_run: bool = False, verbose: bool = False
+    root: Path,
+    prefix: str,
+    *,
+    refresh: Iterable[str] = (),
+    dry_run: bool = False,
+    verbose: bool = False,
 ) -> SyncResult:
     """Uploads the files of `root` missing under `prefix`. Add-only: never deletes.
 
@@ -218,7 +236,9 @@ def upload_new(
     return SyncResult(uploaded=len(to_upload))
 
 
-def replace_with_backup(root: Path, prefix: str, *, dry_run: bool = False, verbose: bool = False) -> SyncResult:
+def replace_with_backup(
+    root: Path, prefix: str, *, dry_run: bool = False, verbose: bool = False
+) -> SyncResult:
     """Replaces everything under `prefix` with the files of `root`, restoring the old ones on failure.
 
     Flow: copy `prefix` to a timestamped backup prefix, delete `prefix`, upload `root`,
@@ -253,5 +273,7 @@ def replace_with_backup(root: Path, prefix: str, *, dry_run: bool = False, verbo
             raise RuntimeError(
                 f"Upload to {prefix} failed ({error}) AND restoring {backup} failed: {restore_error}"
             ) from restore_error
-        raise RuntimeError(f"Upload to {prefix} failed, previous files restored: {error}") from error
+        raise RuntimeError(
+            f"Upload to {prefix} failed, previous files restored: {error}"
+        ) from error
     return SyncResult(uploaded=len(files), deleted=len(existing))

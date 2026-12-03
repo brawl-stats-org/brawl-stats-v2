@@ -31,22 +31,23 @@ class BattleLogDuelsDetail(BaseModel):
 
     Note: Only contains duels battles. Filter core by mode="duels" to find corresponding rows.
     """
+
     n: int = 0
 
     # Dictionaries for encoding
-    player_dict: list[str] =  Field(default_factory=list)
+    player_dict: list[str] = Field(default_factory=list)
     brawler_dict: list[str] = Field(default_factory=list)
 
     # Column arrays (all length = n)
-    battle_time: list[int] =             Field(default_factory=list)
-    player: list[int] =                  Field(default_factory=list)
-    brawler: list[int] =                 Field(default_factory=list)
-    brawler_position: list[int] =        Field(default_factory=list)
+    battle_time: list[int] = Field(default_factory=list)
+    player: list[int] = Field(default_factory=list)
+    brawler: list[int] = Field(default_factory=list)
+    brawler_position: list[int] = Field(default_factory=list)
     trophy_change: list[Optional[int]] = Field(default_factory=list)
-    power: list[int] =                   Field(default_factory=list)
-    trophies: list[int] =                Field(default_factory=list)
+    power: list[int] = Field(default_factory=list)
+    trophies: list[int] = Field(default_factory=list)
 
-    def validate(self) -> bool:
+    def lengths_match(self) -> bool:
         """Validate that all column arrays have length = n"""
         expected_len = self.n
         column_arrays = [
@@ -85,13 +86,15 @@ class BattleLogDuelsDetail(BaseModel):
                 self.battle_time.append(int(entry.battle_time.timestamp()))
                 self.player.append(self._get_or_add_index(self.player_dict, player.tag))
                 self.brawler.append(self._get_or_add_index(self.brawler_dict, brawler.name))
-                self.brawler_position.append(i) # dunno if order is garanteed, but assume first=0, second=1, third=2
+                self.brawler_position.append(
+                    i
+                )  # dunno if order is garanteed, but assume first=0, second=1, third=2
                 self.trophy_change.append(brawler.trophy_change)
                 self.power.append(brawler.power)
                 self.trophies.append(brawler.trophies)
 
     @classmethod
-    def from_battlelog(cls, battlelog: BattleLog, tracked_tags: set[str]) -> 'BattleLogDuelsDetail':
+    def from_battlelog(cls, battlelog: BattleLog, tracked_tags: set[str]) -> "BattleLogDuelsDetail":
         """Extract duels battles from BattleLog and convert to columnar detail format.
 
         Args:
@@ -114,4 +117,5 @@ class BattleLogDuelsDetail(BaseModel):
     def to_json(self, indent: int = 2) -> str:
         """Serialize to JSON string"""
         import json
+
         return json.dumps(self.to_dict(), indent=indent)

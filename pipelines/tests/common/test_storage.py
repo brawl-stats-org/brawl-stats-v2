@@ -13,7 +13,10 @@ RUN_B = "raw/brawlify/history/2026-11-19T210113Z/cdn.json.gz"
 
 
 def test_remote_key_is_the_path_under_data():
-    assert paths.remote_key(paths.RAW / "battlelogs" / "2026-09-01.json.gz") == "raw/battlelogs/2026-09-01.json.gz"
+    assert (
+        paths.remote_key(paths.RAW / "battlelogs" / "2026-09-01.json.gz")
+        == "raw/battlelogs/2026-09-01.json.gz"
+    )
     assert paths.remote_prefix(paths.ARTIFACTS) == "artifacts/"
 
 
@@ -26,11 +29,17 @@ def test_local_keys_maps_nested_files_to_prefixed_keys(tmp_path: Path):
     (tmp_path / "a").mkdir()
     (tmp_path / "a" / "b.json").write_text("{}")
     (tmp_path / "c.json").write_text("{}")
-    assert set(storage.local_keys(tmp_path, "reference/")) == {"reference/a/b.json", "reference/c.json"}
+    assert set(storage.local_keys(tmp_path, "reference/")) == {
+        "reference/a/b.json",
+        "reference/c.json",
+    }
 
 
 def test_upload_new_sends_only_missing_keys_and_refreshed_ones_last():
-    assert storage.keys_to_upload_new({RUN_A, RUN_B, INDEX}, {RUN_A, INDEX}, {INDEX}) == [RUN_B, INDEX]
+    assert storage.keys_to_upload_new({RUN_A, RUN_B, INDEX}, {RUN_A, INDEX}, {INDEX}) == [
+        RUN_B,
+        INDEX,
+    ]
 
 
 def test_upload_new_with_nothing_new_still_refreshes():
@@ -39,8 +48,12 @@ def test_upload_new_with_nothing_new_still_refreshes():
 
 def test_mirror_dir_deletes_only_keys_gone_locally(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     (tmp_path / "kept.json").write_text("{}")
-    monkeypatch.setattr(storage, "list_keys", lambda prefix: {"reference/kept.json", "reference/gone.json"})
-    assert storage.mirror_dir(tmp_path, "reference/", dry_run=True) == storage.SyncResult(uploaded=1, deleted=1)
+    monkeypatch.setattr(
+        storage, "list_keys", lambda prefix: {"reference/kept.json", "reference/gone.json"}
+    )
+    assert storage.mirror_dir(tmp_path, "reference/", dry_run=True) == storage.SyncResult(
+        uploaded=1, deleted=1
+    )
 
 
 def test_sync_helpers_refuse_an_empty_directory(tmp_path: Path):
@@ -61,7 +74,11 @@ class FakePaginator:
     def paginate(self, Bucket: str, Prefix: str):
         stamp = datetime(2026, 11, 20, tzinfo=timezone.utc)
         for keys in self.pages:
-            yield {"Contents": [{"Key": k, "Size": 1, "ETag": '"e"', "LastModified": stamp} for k in keys]}
+            yield {
+                "Contents": [
+                    {"Key": k, "Size": 1, "ETag": '"e"', "LastModified": stamp} for k in keys
+                ]
+            }
 
 
 def test_listing_reads_every_page(monkeypatch: pytest.MonkeyPatch):

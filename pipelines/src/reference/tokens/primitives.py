@@ -1,13 +1,15 @@
 """Leaf types and cell helpers shared by the walker, modifiers and recipes."""
 
+from collections.abc import Mapping
 from typing import Any
 
 from reference.core.dump import Row, Table
 from reference.core.game import split_list
 
 Tables = dict[str, Table]
-Roots = dict[str, Row]
-"""Rows a path may start from, by root name: always `card`, plus `buddy` for buffie texts."""
+Roots = Mapping[str, Row | None]
+"""Rows a path may start from, by root name: `card`, plus `buddy` for buffie texts. `card` is
+None for a buffie text with no owner card."""
 
 
 class Unresolved(Exception):

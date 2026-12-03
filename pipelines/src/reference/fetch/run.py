@@ -81,7 +81,7 @@ class FetchRun:
         label = str(local.relative_to(paths.DATA))
         if self.history.needs_archive(label, state != State.SAME):
             self.history.archive(label, data if data is not None else local.read_bytes())
-        if state != State.SAME:
+        if state != State.SAME and data is not None:
             write_atomic(local, data)
 
         entry = self.groups.setdefault(group, Group())
