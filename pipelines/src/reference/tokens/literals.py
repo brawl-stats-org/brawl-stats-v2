@@ -6,6 +6,7 @@ from pathlib import Path
 
 from reference.core import paths
 from reference.core.dump import Row
+from reference.core.store import write_atomic
 
 
 def key_of(card_name: str, token: str) -> str:
@@ -36,4 +37,6 @@ class Literals:
             entry["why"] = why
 
     def save(self) -> None:
-        self.path.write_text(json.dumps(self.entries, indent=2, ensure_ascii=False) + "\n")
+        """Atomic: the file is irreplaceable, a crash must leave the old or the new one."""
+        text = json.dumps(self.entries, indent=2, ensure_ascii=False) + "\n"
+        write_atomic(self.path, text.encode("utf-8"))
