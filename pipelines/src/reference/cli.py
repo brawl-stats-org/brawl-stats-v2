@@ -1,18 +1,19 @@
-"""`brawlify <command>`: the single entry point. Nothing imports this module."""
+"""`uv run reference <command>`: the single entry point. Nothing imports this module."""
 
 import argparse
-import os
 
+from common.cli import pipeline_flags, run_pipeline
+from common.pipeline_monitor import PipelineMonitor
 from reference.core.dump import Dump
 
 
-def cmd_fetch(args: argparse.Namespace) -> dict[str, str | int]:
+def cmd_fetch(args: argparse.Namespace, monitor: PipelineMonitor) -> dict[str, str | int]:
     from reference.fetch.run import run
 
     return run(full=args.full)
 
 
-def cmd_derive(args: argparse.Namespace) -> dict[str, str | int]:
+def cmd_derive(args: argparse.Namespace, monitor: PipelineMonitor) -> dict[str, str | int]:
     from reference.derive.pipeline import DEFAULT_LOCALES, run
 
     return run(args.locales or DEFAULT_LOCALES)
@@ -61,27 +62,15 @@ def cmd_literals(args: argparse.Namespace) -> None:
         literals.scale(args.card, args.token, args.number, args.why)
 
 
-def pipeline_flags() -> argparse.ArgumentParser:
-    """The flags every pipeline script takes (see the root CLAUDE.md)."""
-    flags = argparse.ArgumentParser(add_help=False)
-    flags.add_argument(
-        "--notify-errors", action="store_true", help="send ntfy notifications on errors"
-    )
-    flags.add_argument(
-        "--notify-success", action="store_true", help="send ntfy notifications on success"
-    )
-    flags.set_defaults(pipeline=True)
-    return flags
-
-
 def parser() -> argparse.ArgumentParser:
     locales = Dump().locales()
     root = argparse.ArgumentParser(
-        prog="brawlify", description="BrawlAPI dump fetcher and reference-layer builder."
+        prog="reference", description="Reference data pipeline (BrawlAPI dump) and its tools."
     )
     root.set_defaults(pipeline=False)
     commands = root.add_subparsers(dest="command", required=True)
     flags = pipeline_flags()
+    flags.set_defaults(pipeline=True)
 
     fetch = commands.add_parser(
         "fetch", parents=[flags], help="download the BrawlAPI dump into data/raw/brawlify/"
@@ -133,39 +122,14 @@ def parser() -> argparse.ArgumentParser:
     return root
 
 
-def run_pipeline(args: argparse.Namespace) -> int:
-    """Runs a pipeline command: logs to data/pipeline.log, notifies, returns the exit code."""
-    from dotenv import load_dotenv
-
-    from brawl_stats.pipeline_monitor import PipelineMonitor
-
-    load_dotenv()
-    notify = args.notify_errors or args.notify_success
-    monitor = PipelineMonitor(ntfy_topic=os.getenv("NTFY_TOPIC") if notify else None)
-    name = f"brawlify {args.command}"
-    monitor.log_info(f"{name} started")
-    try:
-        stats = args.run(args)
-    except Exception as error:
-        monitor.log_error(f"{name} failed: {error}", error)
-        if args.notify_errors:
-            monitor.send_ntfy(
-                title=f"Brawlify {args.command} failed",
-                message=f"Script: {name}\nError: {error}",
-                priority="high",
-                tags=["warning", "x"],
-            )
-        return 1
-    if args.notify_success:
-        monitor.notify_success({"Script": name, **stats})
-    else:
-        monitor.log_info(f"{name} complete: {stats}")
-    return 0
-
-
 def main() -> int:
     args = parser().parse_args()
     if args.pipeline:
-        return run_pipeline(args)
+        return run_pipeline(
+            f"reference {args.command}",
+            lambda monitor: args.run(args, monitor),
+            notify_errors=args.notify_errors,
+            notify_success=args.notify_success,
+        )
     args.run(args)
     return 0
