@@ -1,0 +1,30 @@
+name: Bug
+description: Something does not work as it should.
+type: Bug
+projects: ["brawl-stats-org/1"]
+body:
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the error message or log line if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      placeholder: |
+        1. uv run ...
+        2. ...
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: After creating it, set the area label, `Size` and `Estimate (d)`.

@@ -1,0 +1,21 @@
+name: Feature
+description: Something new the project should do.
+type: Feature
+projects: ["brawl-stats-org/1"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Feature description
+      description: What it does and why it is needed.
+    validations:
+      required: true
+  - type: textarea
+    id: architecture
+    attributes:
+      label: Architectural changes
+      description: Usually none. Otherwise, close to code snippets.
+      value: None.
+  - type: markdown
+    attributes:
+      value: After creating it, set the area label, `Size` and `Estimate (d)`.
