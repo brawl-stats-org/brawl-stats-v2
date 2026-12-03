@@ -176,7 +176,7 @@ BRAWL_STARS_PROXY_URL=http://...      # production: the proxy on the VM (see bel
 R2_ENDPOINT=https://<account_id>.r2.cloudflarestorage.com
 R2_ACCESS_KEY_ID=your_access_key
 R2_SECRET_ACCESS_KEY=your_secret_key
-R2_BUCKET_NAME=brawl-stats-v2
+R2_BUCKET_NAME=brawl-stats
 
 # ntfy Notifications (optional)
 NTFY_TOPIC=your_topic_name
