@@ -10,7 +10,7 @@ from typing import Any
 from brawlify.core import log, paths
 from brawlify.core.dump import Dump
 from brawlify.core.store import dumps, write_atomic
-from brawlify.derive import brawlers, buffies, gears, kits, maps, prices, texts
+from brawlify.derive import brawlers, buffies, gears, kits, maps, prices, texts, reward_odds
 from brawlify.tokens.resolve import Resolver, corpus
 
 DEFAULT_LOCALES = ["fr", "en"]
@@ -44,6 +44,7 @@ ENTITY_STEPS = [
     Step("prices", lambda dump, built: prices.build(dump)),
     Step("gears", lambda dump, built: gears.build(dump)),
     Step("maps", lambda dump, built: maps.build(dump)),
+    Step("reward_odds", lambda dump, built: reward_odds.build(dump)),
 ]
 
 
