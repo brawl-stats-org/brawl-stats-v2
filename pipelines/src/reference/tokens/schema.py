@@ -1,6 +1,6 @@
 """Facts about the csv the walker needs: hops, column aliases, deduced constants.
 
-Data only, no imports. Evidence for every constant: docs/brawlify/tokens/constants.md.
+Data only, no imports. Evidence for every constant: docs/reference/tokens/constants.md.
 """
 
 TICKS_PER_SECOND = 20

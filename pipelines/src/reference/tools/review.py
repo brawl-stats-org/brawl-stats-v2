@@ -1,7 +1,7 @@
 """review/<brawler>.txt: every tokenised description, to annotate with the value seen in game.
 
 A `.txt` is regenerated but keeps its filled answers; rename it `.txt.done` to freeze it.
-Workflow: docs/brawlify/workflow/review-loop.md.
+Workflow: docs/reference/workflow/review-loop.md.
 """
 
 import re

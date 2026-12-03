@@ -1,6 +1,6 @@
 """Walks a path like `card.accessory.skill.damage` through the csv tables to a value.
 
-How each segment is interpreted is described in docs/brawlify/tokens/engine.md.
+How each segment is interpreted is described in docs/reference/tokens/engine.md.
 """
 
 import re

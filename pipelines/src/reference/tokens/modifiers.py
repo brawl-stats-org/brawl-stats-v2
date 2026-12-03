@@ -1,7 +1,7 @@
 """Modifiers: path segments that transform the number the cursor already holds.
 
 Each is `(value, ctx) -> value`, keyed in MODIFIERS by its lowercase segment.
-The evidence behind each one is in docs/brawlify/tokens/modifiers.md.
+The evidence behind each one is in docs/reference/tokens/modifiers.md.
 """
 
 from collections.abc import Callable

@@ -2,7 +2,7 @@
 
 Keyed by card Name. Every entry was checked in game: the checked values live in
 review/*.done (enforced by `brawlify review --check`), the reasoning in
-docs/brawlify/tokens/recipe-notes.md.
+docs/reference/tokens/recipe-notes.md.
 """
 
 from reference.core.dump import Row

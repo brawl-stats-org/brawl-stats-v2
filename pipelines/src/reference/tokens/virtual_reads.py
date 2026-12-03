@@ -1,7 +1,7 @@
 """Virtual reads: path segments naming no column, computed from the current row.
 
 Each is `(row, ctx) -> value`, keyed in VIRTUAL_READS by its lowercase segment.
-Evidence: docs/brawlify/tokens/modifiers.md.
+Evidence: docs/reference/tokens/modifiers.md.
 """
 
 from collections.abc import Callable

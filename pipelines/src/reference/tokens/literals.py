@@ -1,4 +1,4 @@
-"""Hand-written numbers for tokens no path can reach. Last resort: see docs/brawlify/tokens/literals.md."""
+"""Hand-written numbers for tokens no path can reach. Last resort: see docs/reference/tokens/literals.md."""
 
 import json
 from datetime import UTC, datetime

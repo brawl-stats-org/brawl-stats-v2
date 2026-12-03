@@ -1,4 +1,4 @@
-"""Facts about the game data shared by several modules. See docs/brawlify/data/csv-conventions.md."""
+"""Facts about the game data shared by several modules. See docs/reference/data/csv-conventions.md."""
 
 import re
 from enum import IntEnum

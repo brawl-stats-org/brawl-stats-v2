@@ -1,7 +1,7 @@
 """Archive of every dump version: data/history/<run>/<file>.gz, listed in index.json.
 
 BrawlAPI only serves the current dump, so a version not archived here is lost.
-Write order for crash safety: see docs/brawlify/workflow/fetch-history.md.
+Write order for crash safety: see docs/reference/workflow/fetch-history.md.
 """
 
 import gzip
