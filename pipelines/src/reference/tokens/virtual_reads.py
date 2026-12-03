@@ -52,7 +52,7 @@ def repeat_area_count(row: Row, ctx: "Context") -> int:
     return window // period + 1
 
 
-def bullet_explosion_trigger_count(row: Row, ctx: "Context") -> int:
+def bullet_explosion_trigger_count(row: Row, ctx: "Context") -> float:
     """8-Bit: shots per ammo (ActiveTime / MsBetweenAttacks, truncated) times ammo."""
     weapon = "card.character.weaponskill"
     active = require(ctx, f"{weapon}.activetime")

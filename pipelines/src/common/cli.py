@@ -27,7 +27,7 @@ def pipeline_flags() -> argparse.ArgumentParser:
 
 def run_pipeline(
     name: str,
-    run: Callable[[PipelineMonitor], Mapping[str, object]],
+    run: Callable[[PipelineMonitor], Mapping[str, str | int | float]],
     notify_errors: bool = False,
     notify_success: bool = False,
 ) -> int:

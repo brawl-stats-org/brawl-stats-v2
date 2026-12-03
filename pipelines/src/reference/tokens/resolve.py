@@ -97,10 +97,11 @@ class Resolver:
             value = value_of(self.recipe_of(token, roots), roots, self.walker)
             if value == 0:
                 value = None
-            if value is None:
-                value = self.literals.value_for(roots.get("card"), token)
+            card = roots.get("card")
+            if value is None and card is not None:
+                value = self.literals.value_for(card, token)
                 if value is not None:
-                    self.fired.add((roots["card"]["Name"], token))
+                    self.fired.add((card["Name"], token))
             if value is not None:
                 resolved[token] = value
         return resolved

@@ -172,7 +172,11 @@ def files_to_download(results: list[ComparisonResult]) -> list[FileInfo]:
     The Brawlify history index goes last, as on upload: an interrupted sync must never
     leave a local index listing an archive that is not on disk.
     """
-    files = [res.r2 for res in results if res.status in (DiffStatus.MISSING, DiffStatus.DIFFERENT)]
+    files = [
+        res.r2
+        for res in results
+        if res.r2 and res.status in (DiffStatus.MISSING, DiffStatus.DIFFERENT)
+    ]
     return sorted(files, key=lambda f: f.path == HISTORY_INDEX_KEY)
 
 
