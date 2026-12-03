@@ -74,8 +74,12 @@ These come from `docs/decisions/0001-pipeline-code-layout.md`; this is how they 
 
 ## Checks
 
-There are no unit tests for this package yet. Changes are checked against real data:
+Unit tests cover only the raw format check so far (`pipelines/tests/player/`). Changes are
+checked against real data:
 
+- `uv run pipelines/scripts/check_raw.py`: checks that every raw file is in the format
+  `derive` reads. Prints nothing and exits with `0` when all is fine, otherwise one line per
+  bad file and exit code `1` (`--all` lists every problem). Rules: `player/raw_check.py`.
 - `uv run pipelines/scripts/verify_determinism.py`: runs `derive` twice in separate
   processes, with different `PYTHONHASHSEED` and `TZ`, and compares the outputs byte for byte.
 - For a refactor: copy `data/artifacts/` aside, run `player derive`, `diff -r` the two.
