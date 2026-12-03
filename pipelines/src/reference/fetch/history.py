@@ -68,6 +68,17 @@ def files_at(index: dict, run_name: str) -> dict[str, str]:
     return files
 
 
+def download(dest: Path) -> int:
+    """Copies the whole history from remote storage into `dest`. Returns the number of files."""
+    from common import storage
+    from reference.core import paths
+
+    keys = storage.list_keys(paths.HISTORY_PREFIX)
+    for key in keys:
+        storage.download_file(key, dest / key.removeprefix(paths.HISTORY_PREFIX))
+    return len(keys)
+
+
 def checkout(root: Path, run_name: str, out: Path) -> int:
     """Rebuilds the dump as of `run_name` from the history at `root` into `out`, with the
     layout of data/raw/brawlify/. Returns the number of files written."""
