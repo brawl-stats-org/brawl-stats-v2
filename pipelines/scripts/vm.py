@@ -4,11 +4,12 @@ import os
 import time
 import argparse
 import subprocess
-from datetime import datetime, timezone
 from dotenv import load_dotenv
-from brawl_stats import PipelineMonitor, R2Client
+from common.paths import ENV
+from common import storage
+from common.pipeline_monitor import PipelineMonitor
 
-load_dotenv()
+load_dotenv(ENV)
 
 
 def run_command(cmd: list[str], description: str, monitor: PipelineMonitor, verbose: bool, timeout: int = 600) -> bool:
@@ -67,9 +68,6 @@ def run_collection(args: argparse.Namespace, monitor: PipelineMonitor) -> int:
         monitor.log_info("VM orchestrator started")
         t0 = time.perf_counter()
 
-        # Get today's date for file paths
-        today = datetime.now(timezone.utc).strftime('%Y-%m-%d')
-
         # Track what was collected
         collected = []
 
@@ -78,7 +76,7 @@ def run_collection(args: argparse.Namespace, monitor: PipelineMonitor) -> int:
         # so degrade to local-only: no R2 fallback in collection, no uploads
         r2_available = True
         try:
-            R2Client().check_connection()
+            storage.check_connection()
         except Exception as e:
             r2_available = False
             msg = f"R2 unreachable, running local-only (no R2 fallback, no uploads): {e}"
@@ -96,9 +94,9 @@ def run_collection(args: argparse.Namespace, monitor: PipelineMonitor) -> int:
             print("=== Collecting battlelogs ===")
 
             # 1. Collect data
-            cmd = ["uv", "run", "pipelines/scripts/collect_data.py", "--battlelogs"]
-            if not r2_available:
-                cmd.append("--no-r2")
+            cmd = ["uv", "run", "player", "fetch", "--battlelogs"]
+            if r2_available:
+                cmd.append("--remote-fallback")
             if args.notify_errors:
                 cmd.append("--notify-errors")
             if args.verbose:
@@ -111,8 +109,7 @@ def run_collection(args: argparse.Namespace, monitor: PipelineMonitor) -> int:
             # 2. Upload raw battlelog
             if upload_r2:
                 print("\n=== Uploading raw battlelogs ===")
-                battlelog_file = f"data/raw/battlelogs/{today}.json.gz"
-                cmd = ["uv", "run", "pipelines/scripts/upload_to_r2.py", "--raw", battlelog_file, "--execute"]
+                cmd = ["uv", "run", "player", "upload", "--battlelogs", "--execute"]
                 if args.notify_errors:
                     cmd.append("--notify-errors")
                 if args.verbose:
@@ -132,9 +129,7 @@ def run_collection(args: argparse.Namespace, monitor: PipelineMonitor) -> int:
             print("\n=== Collecting snapshots ===")
 
             # 1. Collect data
-            cmd = ["uv", "run", "pipelines/scripts/collect_data.py", "--snapshots"]
-            if not r2_available:
-                cmd.append("--no-r2")
+            cmd = ["uv", "run", "player", "fetch", "--snapshots"]
             if args.notify_errors:
                 cmd.append("--notify-errors")
             if args.verbose:
@@ -147,8 +142,7 @@ def run_collection(args: argparse.Namespace, monitor: PipelineMonitor) -> int:
             # 2. Upload raw snapshot
             if upload_r2:
                 print("\n=== Uploading raw snapshots ===")
-                snapshot_file = f"data/raw/snapshots/{today}.json.gz"
-                cmd = ["uv", "run", "pipelines/scripts/upload_to_r2.py", "--raw", snapshot_file, "--execute"]
+                cmd = ["uv", "run", "player", "upload", "--snapshots", "--execute"]
                 if args.notify_errors:
                     cmd.append("--notify-errors")
                 if args.verbose:
@@ -167,7 +161,7 @@ def run_collection(args: argparse.Namespace, monitor: PipelineMonitor) -> int:
         if collected:
             print("\n=== Generating artifacts ===")
 
-            cmd = ["uv", "run", "pipelines/scripts/gen_artifacts.py"]
+            cmd = ["uv", "run", "player", "derive"]
             if args.notify_errors:
                 cmd.append("--notify-errors")
             if args.verbose:
@@ -180,7 +174,7 @@ def run_collection(args: argparse.Namespace, monitor: PipelineMonitor) -> int:
             # --- Upload artifacts ---
             if upload_r2:
                 print("\n=== Uploading artifacts ===")
-                cmd = ["uv", "run", "pipelines/scripts/upload_to_r2.py", "--artifacts", "--execute"]
+                cmd = ["uv", "run", "player", "upload", "--artifacts", "--execute"]
                 if args.notify_errors:
                     cmd.append("--notify-errors")
                 if args.verbose:
@@ -222,19 +216,19 @@ def run_collection(args: argparse.Namespace, monitor: PipelineMonitor) -> int:
         return 1
 
 
-def run_brawlify(args: argparse.Namespace, monitor: PipelineMonitor) -> int:
+def run_reference(args: argparse.Namespace, monitor: PipelineMonitor) -> int:
     """Fetch the Brawlify dump, derive the reference data, then upload both. Returns the exit code.
 
     Independent of collection: runs even if collection failed. With --upload-r2, uploads
     data/reference/ and the new dump archives.
     """
-    print("\n=== Brawlify reference data ===")
-    steps = [(["uv", "run", "brawlify", command], f"Brawlify {command}") for command in ("fetch", "derive")]
+    print("\n=== Reference data ===")
+    steps = [(["uv", "run", "reference", command], f"Reference {command}") for command in ("fetch", "derive")]
     if args.upload_r2:
-        upload = ["uv", "run", "pipelines/scripts/upload_to_r2.py", "--reference", "--brawlify-history", "--execute"]
+        upload = ["uv", "run", "reference", "upload", "--execute"]
         if args.verbose:
             upload.append("-v")
-        steps.append((upload, "Brawlify upload"))
+        steps.append((upload, "Reference upload"))
 
     for cmd, description in steps:
         if args.notify_errors:
@@ -251,7 +245,7 @@ def main():
     parser = argparse.ArgumentParser(description="VM orchestrator for Brawl Stars data pipeline")
     parser.add_argument("--battlelogs", action="store_true", help="Collect battlelogs")
     parser.add_argument("--snapshots", action="store_true", help="Collect snapshots")
-    parser.add_argument("--brawlify", action="store_true", help="Fetch and derive the Brawlify reference data, even if collection failed")
+    parser.add_argument("--reference", action="store_true", help="Fetch and derive the reference data (BrawlAPI dump), even if collection failed")
     parser.add_argument("-v", "--verbose", action="store_true", help="Verbose output")
     parser.add_argument("--notify-errors", action="store_true", help="Send ntfy notifications on errors")
     parser.add_argument("--notify-success", action="store_true", help="Send ntfy notifications on success")
@@ -259,8 +253,8 @@ def main():
     args = parser.parse_args()
 
     # Validate at least one mode specified
-    if not args.battlelogs and not args.snapshots and not args.brawlify:
-        print("Error: Specify --battlelogs, --snapshots and/or --brawlify")
+    if not args.battlelogs and not args.snapshots and not args.reference:
+        print("Error: Specify --battlelogs, --snapshots and/or --reference")
         parser.print_help()
         return 1
 
@@ -269,8 +263,8 @@ def main():
     monitor = PipelineMonitor(ntfy_topic=ntfy_topic)
 
     exit_code = run_collection(args, monitor) if args.battlelogs or args.snapshots else 0
-    if args.brawlify:
-        exit_code = max(exit_code, run_brawlify(args, monitor))
+    if args.reference:
+        exit_code = max(exit_code, run_reference(args, monitor))
     return exit_code
 
 

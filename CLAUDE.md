@@ -3,23 +3,25 @@
 ## Repository Map
 
 Two pipelines feed one site. Both follow the RAW -> DERIVED -> FRONTEND layering of
-`docs/ARCHITECTURE.md`.
+`docs/README.md`.
 
 | | player data | reference data |
 |---|---|---|
-| source | official Brawl Stars API (`docs/BRAWL_API_DOC.md`) | BrawlAPI dump (Brawlify) |
-| code | `pipelines/src/brawl_stats/` + `pipelines/scripts/` | `pipelines/src/brawlify/`, one CLI: `uv run brawlify` |
+| source | official Brawl Stars API (`docs/player/official-api.md`) | BrawlAPI dump (Brawlify) |
+| code | `pipelines/src/player/`, one CLI: `uv run player` | `pipelines/src/reference/`, one CLI: `uv run reference` |
 | raw | `data/raw/{battlelogs,snapshots}/` | `data/raw/brawlify/` |
-| derived | `data/artifacts/` (`gen_artifacts.py`) | `data/reference/` (`brawlify derive`) |
+| derived | `data/artifacts/` (`player derive`) | `data/reference/` (`reference derive`) |
 | R2 | `raw/`, `artifacts/` | `raw/brawlify/history/`, `reference/` |
-| docs | `docs/ARCHITECTURE.md` | `docs/brawlify/`, rules in `pipelines/src/brawlify/CLAUDE.md` |
+| docs | `docs/player/` | `docs/reference/` (start with `overview.md`) |
 
-- Shared: one installed package (`pyproject.toml`, `uv.lock`), `uv run pytest`,
-  `uv run ruff check .`, CI (`.github/workflows/ci.yml`) gating the VM deploy.
-- Glue: `pipelines/scripts/vm.py` runs both pipelines; `upload_to_r2.py` uploads both;
-  brawlify reuses `brawl_stats.pipeline_monitor`.
+- Shared: `pipelines/src/common/` (paths, storage, logging, the command contract), one
+  installed package (`pyproject.toml`, `uv.lock`), `uv run pytest`, `uv run ruff check .`,
+  CI (`.github/workflows/ci.yml`) gating the VM deploy. How the code is split:
+  `docs/decisions/0001-pipeline-code-layout.md`.
+- Glue: `pipelines/scripts/vm.py` runs both pipelines through their CLIs (`fetch`,
+  `derive`, `upload`); the packages never import each other, only `common`.
 - The two do not join in code yet: reference data is keyed by id, player artifacts keep
-  names only. See "Joining Player Data to Reference Data" in `docs/ARCHITECTURE.md`.
+  names only. See "Joining player data to reference data" in `docs/README.md`.
 - `data/` is git-ignored; R2 is its backup. `web/` is the frontend (not started).
 - VM: `docs/VM_DEPLOYMENT.md` (deploy, cron, recovery), `docs/ORACLE_CLOUD_VM.md` (host).
 
@@ -105,7 +107,9 @@ gh api graphql -f query="mutation{setIssueFieldValue(input:{issueId:\"$id\",issu
 ```
 
 Size options: `S` `IFSSO_kgDOBSvDRA`, `M` `IFSSO_kgDOBSvDRQ`, `M++` `IFSSO_kgDOBSvDRg`,
-`L` `IFSSO_kgDOBSvDRw`, `XL` `IFSSO_kgDOBSvDSA`, `Ongoing` `IFSSO_kgDOBSvDSQ`. List the
+`L` `IFSSO_kgDOBSvDRw`, `XL` `IFSSO_kgDOBSvDSA`, `Ongoing` `IFSSO_kgDOBSvDSQ`.
+`Priority` is set the same way: field `IFSS_kgDOAvPuOQ`, options `Urgent` `IFSSO_kgDOBSt6oQ`,
+`High` `IFSSO_kgDOBSt6og`, `Medium` `IFSSO_kgDOBSt6ow`, `Low` `IFSSO_kgDOBSt6pA`. List the
 fields again with `organization(login:"brawl-stats-org"){issueFields(first:20){...}}`.
 
 **Project board** "Brawl Stats" (`gh project ... --owner brawl-stats-org`, project 1;
@@ -166,10 +170,10 @@ Success notifications should include relevant stats.
 
 All pipeline operations log to `data/pipeline.log` via PipelineMonitor.
 
-### Brawlify (reference data)
+### Reference data
 
-`pipelines/src/brawlify/` has its own rules: `pipelines/src/brawlify/CLAUDE.md`.
-Its pipeline commands (`fetch`, `derive`) follow the pattern above.
+`pipelines/src/reference/`: conventions and token rules in `docs/reference/overview.md`.
+Its pipeline commands (`fetch`, `derive`, `upload`) follow the pattern above.
 
 ## Tooling
 
@@ -188,8 +192,9 @@ Use `uv` commands instead of `pip`, `python -m venv`, etc.
 ### Structure
 
 - `docs/` at root: High-level architectural/domain knowledge per system component
-- Today: `ARCHITECTURE.md`, `BRAWL_API_DOC.md`, `VM_DEPLOYMENT.md`, `ORACLE_CLOUD_VM.md`,
-  and `brawlify/` (its own index: `docs/brawlify/README.md`)
+- Today: `README.md` (overview, storage layout, index), `VM_DEPLOYMENT.md`,
+  `ORACLE_CLOUD_VM.md`, `decisions/` (decision records), `player/` (index:
+  `docs/player/README.md`) and `reference/` (its own index: `docs/reference/README.md`)
 - Purpose: Explain concepts/architecture needed to work in each section
 
 ### When to Update
