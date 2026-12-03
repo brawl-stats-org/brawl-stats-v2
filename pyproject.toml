@@ -13,8 +13,8 @@ dependencies = [
 ]
 
 [project.scripts]
-brawlify = "brawlify.cli:main"
 player = "player.cli:main"
+reference = "reference.cli:main"
 
 [dependency-groups]
 dev = [
@@ -27,7 +27,7 @@ requires = ["uv_build>=0.8,<0.14"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
-module-name = ["common", "player", "brawlify"]
+module-name = ["common", "player", "reference"]
 module-root = "pipelines/src"
 
 [tool.basedpyright]
@@ -36,7 +36,7 @@ pythonVersion = "3.12"
 venvPath = "."
 venv = ".venv"
 # Tests import the scripts, regenerate_golden.py imports test_golden.py.
-extraPaths = ["pipelines/scripts", "pipelines/tests/brawlify"]
+extraPaths = ["pipelines/scripts", "pipelines/tests/reference"]
 strictParameterNoneValue = false
 reportOptionalMemberAccess = "warning"
 
@@ -50,4 +50,4 @@ ignore = ["E402", "E501"]
 [tool.pytest.ini_options]
 testpaths = ["pipelines/tests"]
 # regenerate_golden.py imports test_golden.py; tests import the scripts.
-pythonpath = ["pipelines/tests/brawlify", "pipelines/scripts"]
+pythonpath = ["pipelines/tests/reference", "pipelines/scripts"]

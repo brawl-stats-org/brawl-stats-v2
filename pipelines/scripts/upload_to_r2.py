@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 from common.paths import ENV
 from common import storage
 from common.pipeline_monitor import PipelineMonitor
-from brawlify.core import paths as brawlify_paths
+from reference.core import paths as brawlify_paths
 
 load_dotenv(ENV)
 
