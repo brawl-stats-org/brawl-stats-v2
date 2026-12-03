@@ -76,7 +76,7 @@ def api_call(endpoint, monitor=None):
 
             try:
                 in_maintenance = response.json().get("reason") == "inMaintenance"
-            except (ValueError, AttributeError):
+            except ValueError, AttributeError:
                 in_maintenance = False
             if in_maintenance:
                 raise ApiMaintenanceError(f"Brawl API in maintenance (endpoint: {endpoint})")

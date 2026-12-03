@@ -3,7 +3,7 @@ name = "brawl-stats"
 version = "0.1.0"
 description = "Pipelines feeding the Brawl Stats site: player data from the official Brawl Stars API, reference data from the BrawlAPI dump."
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 dependencies = [
     "boto3>=1.28.0",
     "httpx>=0.28.1",
@@ -34,7 +34,7 @@ module-root = "pipelines/src"
 
 [tool.basedpyright]
 typeCheckingMode = "standard"
-pythonVersion = "3.12"
+pythonVersion = "3.14"
 venvPath = "."
 venv = ".venv"
 # Tests import the scripts, regenerate_golden.py imports test_golden.py.
