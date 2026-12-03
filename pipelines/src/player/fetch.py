@@ -133,7 +133,9 @@ def collect_battlelogs(
         existing = storage.read_gzip_json(remote_key, verbose=verbose)
 
     # Start with existing or empty dict
-    battlelog_data = existing if existing else {}
+    if existing is not None and not isinstance(existing, dict):
+        raise ValueError(f"Battlelog file is not a JSON object: {local_path}")
+    battlelog_data = existing or {}
 
     if verbose:
         print(f"{BATTLELOGS} Starting with {len(battlelog_data)} existing players")

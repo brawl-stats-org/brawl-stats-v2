@@ -47,7 +47,7 @@ class BattleLogDuelsDetail(BaseModel):
     power: list[int] = Field(default_factory=list)
     trophies: list[int] = Field(default_factory=list)
 
-    def validate(self) -> bool:
+    def lengths_match(self) -> bool:
         """Validate that all column arrays have length = n"""
         expected_len = self.n
         column_arrays = [

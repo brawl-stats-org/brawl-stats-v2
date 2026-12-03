@@ -159,7 +159,7 @@ def _parse_duels_player(player_raw: dict) -> PlayerBattleLogEntry:
 
 
 def _parse_team(
-    team_raw: list, trophy_change: int, owner_tag: str = None, owner_tc: int = None
+    team_raw: list, trophy_change: int | None, owner_tag: str = None, owner_tc: int = None
 ) -> TeamBattleLogEntry:
     """Parse a team of players."""
     players = []

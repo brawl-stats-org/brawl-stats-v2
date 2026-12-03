@@ -139,7 +139,7 @@ class BrawlAccountColumnar(BaseModel):
 
             self.n += 1
 
-    def validate(self) -> bool:
+    def lengths_match(self) -> bool:
         """Validate all column arrays have length = n"""
         expected_len = self.n
         return all(

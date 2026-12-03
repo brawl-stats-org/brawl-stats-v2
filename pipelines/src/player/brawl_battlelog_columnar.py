@@ -65,7 +65,7 @@ class BattleLogColumnar(BaseModel):
             dict_list.append(value)
         return dict_list.index(value)
 
-    def validate(self) -> bool:
+    def lengths_match(self) -> bool:
         """Validate that all column arrays have length = n"""
         expected_len = self.n
         column_arrays = [

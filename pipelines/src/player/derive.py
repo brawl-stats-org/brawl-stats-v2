@@ -115,11 +115,11 @@ def gen_battlelog_core_artifact(
     # Validate (aborts on failure if monitor enabled)
     if monitor:
         monitor.validate_or_abort(
-            bl_columnar.validate(),
+            bl_columnar.lengths_match(),
             "Battlelog validation failed: column length mismatch",
             "Battlelog Generation",
         )
-    elif not bl_columnar.validate():
+    elif not bl_columnar.lengths_match():
         raise RuntimeError("Battlelog validation failed: column length mismatch")
 
     if verbose:
@@ -163,11 +163,11 @@ def gen_battlelog_duels_detail_artifact(
     # Validate (aborts on failure if monitor enabled)
     if monitor:
         monitor.validate_or_abort(
-            duels_details.validate(),
+            duels_details.lengths_match(),
             "Battlelog duels detail validation failed: column length mismatch",
             "Battlelog Duels Detail Generation",
         )
-    elif not duels_details.validate():
+    elif not duels_details.lengths_match():
         raise RuntimeError("Battlelog duels detail validation failed: column length mismatch")
 
     if verbose:
@@ -215,11 +215,11 @@ def gen_snapshots_core_artifact(
     # Validate (aborts on failure if monitor enabled)
     if monitor:
         monitor.validate_or_abort(
-            snapshot_columnar.validate(),
+            snapshot_columnar.lengths_match(),
             "Snapshot validation failed: column length mismatch",
             "Snapshot Generation",
         )
-    elif not snapshot_columnar.validate():
+    elif not snapshot_columnar.lengths_match():
         raise RuntimeError("Snapshot validation failed: column length mismatch")
 
     if verbose:

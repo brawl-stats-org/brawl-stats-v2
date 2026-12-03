@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 
-def write_gzip_json(local_path: str, data: dict | list, verbose: bool = False):
+def write_gzip_json(local_path: str | Path, data: dict | list, verbose: bool = False):
     """Write data to gzipped JSON file
 
     Args:
@@ -23,7 +23,7 @@ def write_gzip_json(local_path: str, data: dict | list, verbose: bool = False):
         f.write(json_str)
 
 
-def read_gzip_json(local_path: str, verbose: bool = False) -> dict | list | None:
+def read_gzip_json(local_path: str | Path, verbose: bool = False) -> dict | list | None:
     """Read gzipped JSON file from local disk
 
     Args:
