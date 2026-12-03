@@ -12,7 +12,7 @@ Two pipelines feed one site. Both follow the RAW -> DERIVED -> FRONTEND layering
 | raw | `data/raw/{battlelogs,snapshots}/` | `data/raw/brawlify/` |
 | derived | `data/artifacts/` (`player derive`) | `data/reference/` (`reference derive`) |
 | R2 | `raw/`, `artifacts/` | `raw/brawlify/history/`, `reference/` |
-| docs | `docs/player/` | `docs/reference/`, rules in `pipelines/src/reference/CLAUDE.md` |
+| docs | `docs/player/` | `docs/reference/` (start with `overview.md`) |
 
 - Shared: `pipelines/src/common/` (paths, storage, logging, the command contract), one
   installed package (`pyproject.toml`, `uv.lock`), `uv run pytest`, `uv run ruff check .`,
@@ -170,10 +170,10 @@ Success notifications should include relevant stats.
 
 All pipeline operations log to `data/pipeline.log` via PipelineMonitor.
 
-### Brawlify (reference data)
+### Reference data
 
-`pipelines/src/reference/` has its own rules: `pipelines/src/reference/CLAUDE.md`.
-Its pipeline commands (`fetch`, `derive`) follow the pattern above.
+`pipelines/src/reference/`: conventions and token rules in `docs/reference/overview.md`.
+Its pipeline commands (`fetch`, `derive`, `upload`) follow the pattern above.
 
 ## Tooling
 

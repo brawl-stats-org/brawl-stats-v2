@@ -2,6 +2,7 @@
 
 | file | read it when |
 |---|---|
+| [overview.md](overview.md) | you start on the reference side: map, conventions, token rules, irreplaceable files |
 | [architecture.md](architecture.md) | you need the package map, the pipeline order, or where to add something |
 | [commands.md](commands.md) | you want a command, or the current numbers |
 | [../README.md](../README.md) | you need the brawl-stats architecture this reference layer serves |
