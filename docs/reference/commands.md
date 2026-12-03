@@ -15,6 +15,7 @@ Everything goes through one CLI: `uv run reference <command>`.
 | `literals list\|check` | shows literals; `check` flags unused ones and ones verified on an older dump | — |
 | `literals set CARD TOKEN VALUE --why ...` | writes a literal, stamped with date and dump | `pipelines/inputs/reference/literals.json` |
 | `literals scale CARD TOKEN FACTOR --why ...` | rescales a literal after a balance change | `pipelines/inputs/reference/literals.json` |
+| `history checkout RUN OUT` | rebuilds the dump as of one run of the history (for each file, its latest copy at or before `RUN`) | `OUT`, laid out like `data/raw/brawlify/` |
 
 `TOKEN` is a path without its `<! >` wrapper, or `VALUE1`.
 
