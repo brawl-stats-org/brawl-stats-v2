@@ -223,12 +223,12 @@ def run_brawlify(args: argparse.Namespace, monitor: PipelineMonitor) -> int:
     data/reference/ and the new dump archives.
     """
     print("\n=== Brawlify reference data ===")
-    steps = [(["uv", "run", "brawlify", command], f"Brawlify {command}") for command in ("fetch", "derive")]
+    steps = [(["uv", "run", "reference", command], f"Reference {command}") for command in ("fetch", "derive")]
     if args.upload_r2:
-        upload = ["uv", "run", "pipelines/scripts/upload_to_r2.py", "--reference", "--brawlify-history", "--execute"]
+        upload = ["uv", "run", "reference", "upload", "--execute"]
         if args.verbose:
             upload.append("-v")
-        steps.append((upload, "Brawlify upload"))
+        steps.append((upload, "Reference upload"))
 
     for cmd, description in steps:
         if args.notify_errors:
