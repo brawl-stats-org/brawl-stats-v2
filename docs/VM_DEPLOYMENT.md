@@ -1,6 +1,7 @@
 # VM Deployment Guide
 
-How the pipelines run on the VM: cron, deployment, environment, logs, recovery. The host
+How the pipelines run on the VM: cron, deployment, environment, logs, recovery. Why the
+deployment works the way it does: [decisions/0002-auto-deploy.md](decisions/0002-auto-deploy.md). The host
 itself (SSH, proxy, firewall, console) is in [ORACLE_CLOUD_VM.md](ORACLE_CLOUD_VM.md).
 
 Every command below runs from the checkout, `/home/ubuntu/brawl-stats-v2-git`. Over a
@@ -73,30 +74,82 @@ The v1 collection (`collect-battlelogs.sh`, `collect-snapshots.sh`) runs from th
 crontab and is unrelated: never edit its lines. Everything else in `/home/ubuntu`:
 `docs/ORACLE_CLOUD_VM.md`.
 
-### Deployment
-
-Every push to `main` runs `.github/workflows/ci.yml` (`ruff check`, `pytest`). When it is
-green, CI moves the `deploy` branch to the tested commit. At `:25` and `:55`,
-`vm_deploy.sh` fast-forwards the VM checkout to `origin/deploy`, unless a `vm.py` run is in
-progress. The next `:00`/`:30` run uses the new code; `uv run` syncs dependencies from
-`uv.lock`.
-
-- A red CI run does not move `deploy`, so the VM keeps the last green commit.
-- Rollback: revert on `main`. CI moves `deploy` to the revert, the VM follows.
-- Each deploy logs `deploy: <commit> (was <commit>)` to `cron-v2.log`. A failed
-  fast-forward (a local commit on the VM) logs git's error and changes nothing.
-- The repo is public: the VM pulls over HTTPS with no credentials.
-- The checkout stays on its local `main` branch, fast-forwarded to `origin/deploy`. Only
-  `deploy` is fetched, so `git status` reports "ahead of origin/main": that is expected.
-- The gate only covers what `pytest` covers: the reference package (golden tests skip in CI, the dump
-  is not versioned), `common.storage` and `sync_from_r2.py`. Collection and artifact
-  generation have no tests.
-
 ### Viewing Current Schedule
 
 ```bash
 ssh -i ~/Downloads/ssh-key-2026-03-14.key ubuntu@129.151.245.132 'crontab -l'
 ```
+
+---
+
+## Deployment
+
+A merge to `main` reaches the VM on its own: CI moves the `deploy` branch once the checks
+pass, and `vm_deploy.sh` fast-forwards the checkout to it at `:25` and `:55`. How it works,
+why, and what it does not cover:
+[decisions/0002-auto-deploy.md](decisions/0002-auto-deploy.md).
+
+### Reading the deploy log
+
+`vm_deploy.sh` writes to `cron-v2.log`, only when something happens:
+
+| line | meaning |
+|---|---|
+| `deploy: <commit> (was <commit>)` | new code deployed, used from the next `:00`/`:30` run |
+| `deploy: vm.py running, skipped` | a run was in progress, retried at the next window |
+| a git error (`fatal: Not possible to fast-forward`) | the checkout has a local commit: see below |
+
+No line means nothing new to deploy.
+
+```bash
+ssh -i ~/Downloads/ssh-key-2026-03-14.key ubuntu@129.151.245.132 'grep "deploy:\|fatal" /home/ubuntu/cron-v2.log | tail -5'
+```
+
+### Which commit runs
+
+```bash
+ssh -i ~/Downloads/ssh-key-2026-03-14.key ubuntu@129.151.245.132 \
+  'git -C /home/ubuntu/brawl-stats-v2-git log --oneline -1'
+```
+
+Compare with the `deploy` branch on GitHub. The checkout stays on its local `main`, and only
+`deploy` is fetched, so `git status` says "ahead of origin/main": that is expected.
+
+### Deploy now
+
+Runs the same script as cron. It still skips if `vm.py` is running.
+
+```bash
+ssh -i ~/Downloads/ssh-key-2026-03-14.key ubuntu@129.151.245.132 \
+  '/home/ubuntu/brawl-stats-v2-git/pipelines/scripts/vm_deploy.sh'
+```
+
+### Rollback
+
+Revert the commit on `main`. CI moves `deploy` to the revert, the VM follows at the next
+window. Nothing to do on the VM.
+
+### When the fast-forward fails
+
+Someone committed on the VM. Look at what the commit is before removing it:
+
+```bash
+cd /home/ubuntu/brawl-stats-v2-git
+git log --oneline origin/deploy..HEAD   # the local commits
+git diff origin/deploy                  # what they change
+```
+
+If it is worth keeping, recreate it as a PR from your machine. Then align the checkout:
+`git reset --hard origin/deploy`. This drops the local commits for good.
+
+### What a deploy does not change
+
+A deploy only updates the code. These are changed by hand on the VM:
+- the crontab (`crontab -e`): a new cron line or flag
+- `.env`: a new variable
+- the proxy (`brawl-proxy.service`)
+
+Dependencies need nothing: `uv run` syncs them from `uv.lock` on the next run.
 
 ---
 
@@ -361,6 +414,10 @@ ssh -i ~/Downloads/ssh-key-2026-03-14.key ubuntu@129.151.245.132 'tail -50 /home
 
 # View pipeline logs
 ssh -i ~/Downloads/ssh-key-2026-03-14.key ubuntu@129.151.245.132 'tail -100 /home/ubuntu/brawl-stats-v2-git/data/pipeline.log'
+
+# Deployed commit, and deploy now
+ssh -i ~/Downloads/ssh-key-2026-03-14.key ubuntu@129.151.245.132 'git -C /home/ubuntu/brawl-stats-v2-git log --oneline -1'
+ssh -i ~/Downloads/ssh-key-2026-03-14.key ubuntu@129.151.245.132 '/home/ubuntu/brawl-stats-v2-git/pipelines/scripts/vm_deploy.sh'
 
 # Manual collection trigger
 ssh -i ~/Downloads/ssh-key-2026-03-14.key ubuntu@129.151.245.132 \
