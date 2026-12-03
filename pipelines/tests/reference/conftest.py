@@ -1,11 +1,12 @@
 import pytest
+from pinned import NoPinnedDump, pinned_dump
 
-from reference.core import paths
 from reference.core.dump import Dump
 
 
 @pytest.fixture(scope="session")
 def dump() -> Dump:
-    if not (paths.CSV / "csv_logic" / "cards.json").exists():
-        pytest.skip("data/raw/brawlify/ is empty: run `uv run reference fetch` first")
-    return Dump()
+    try:
+        return Dump(pinned_dump())
+    except NoPinnedDump as error:
+        pytest.skip(str(error))

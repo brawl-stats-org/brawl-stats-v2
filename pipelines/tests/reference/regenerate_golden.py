@@ -1,7 +1,8 @@
-"""Rewrites golden/ from the current code. Review the diff before committing."""
+"""Rewrites golden/ from the current code, on the pinned dump. Review the diff before committing."""
 
 from pathlib import Path
 
+from pinned import pinned_dump
 from test_golden import corpus_snapshot
 
 from reference.core.dump import Dump
@@ -11,7 +12,7 @@ from reference.tokens.resolve import Resolver, corpus
 
 GOLDEN = Path(__file__).parent / "golden"
 
-dump = Dump()
+dump = Dump(pinned_dump())
 (GOLDEN / "corpus.json").write_text(corpus_snapshot(dump))
 (GOLDEN / "tokens.json").write_bytes(dumps(Resolver(dump).resolve_corpus(corpus(dump))))
 for _, artifacts, _ in build_all(dump, DEFAULT_LOCALES):
