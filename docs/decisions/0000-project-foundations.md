@@ -59,7 +59,7 @@ when it is wrong, it is rebuilt, never patched. A new kind of artifact can be bu
 data collected before it existed.
 
 The details (layers, the regeneration invariant, its checks) are in `docs/README.md` and
-each pipeline's docs (`docs/player/`, `docs/brawlify/`).
+each pipeline's docs (`docs/player/`, `docs/reference/`).
 
 ### 3. No server, no database
 

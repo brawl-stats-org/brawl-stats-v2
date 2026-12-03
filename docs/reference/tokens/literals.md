@@ -1,7 +1,7 @@
 # Literals
 
-`pipelines/inputs/brawlify/literals.json` holds hand-written numbers for tokens the csv genuinely cannot answer.
-Edit it only through `brawlify literals set|scale`: the tool stamps `verified` (date)
+`pipelines/inputs/reference/literals.json` holds hand-written numbers for tokens the csv genuinely cannot answer.
+Edit it only through `reference literals set|scale`: the tool stamps `verified` (date)
 and `dump` (`generatedAt`), so provenance cannot drift. JSON has no comments, so each
 entry carries its own `why`.
 

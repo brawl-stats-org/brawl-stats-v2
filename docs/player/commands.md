@@ -56,7 +56,7 @@ is no run at 21:30 (#110).
 2. `player fetch --battlelogs --remote-fallback`, then `player upload --battlelogs --execute`.
 3. `player fetch --snapshots`, then `player upload --snapshots --execute` (daily run only).
 4. `player derive`, then `player upload --artifacts --execute`.
-5. The reference steps (daily run only, `docs/brawlify/commands.md`).
+5. The reference steps (daily run only, `docs/reference/commands.md`).
 
 A failed `fetch` or `derive` stops the run with exit code `1`. A failed upload only logs
 an error: the data is safe locally. The next run sends today's battlelog file and the

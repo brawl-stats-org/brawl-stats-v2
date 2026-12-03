@@ -15,7 +15,7 @@ Code: `tokens/recipes.py`. Per-card reasoning: `recipe-notes.md`.
   deliberate hole, never a fallback to the default. An empty entry
   (`"Bulletstorm_overcharge": {}`) exists only to silence a wrong default so a literal
   can answer.
-- **Every recipe is checked in game.** The checked value goes in `pipelines/inputs/brawlify/review/*.done`, where
+- **Every recipe is checked in game.** The checked value goes in `pipelines/inputs/reference/review/*.done`, where
   `review --check` enforces it.
 
 ## Keys

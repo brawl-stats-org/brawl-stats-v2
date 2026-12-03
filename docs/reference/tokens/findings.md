@@ -4,7 +4,7 @@ How tokens got cracked, and what is still open. Append as you go.
 
 ## When a token fails
 
-1. `brawlify trace <DESC_TID> <token>` prints where the walk dies and the columns
+1. `reference trace <DESC_TID> <token>` prints where the walk dies and the columns
    available there. **First reflex, every time.**
 2. **If the chain dead-ends, stop chasing structure and hunt the value.** Scan every
    table for rows whose name contains the brawler, and look for the checked number or
@@ -59,7 +59,7 @@ same two modifiers) lands on 2980 exactly. We publish the true number.
 ## Still open
 
 1. **Re-review after every rebalance**: `review --check` flags stale answers.
-2. **~100 tokens outside the served kit** (`brawlify coverage`), mostly attack/super
+2. **~100 tokens outside the served kit** (`reference coverage`), mostly attack/super
    texts. E.g. Cosmo's `card.skill.projectile.component[0].values[0]` in his attack
    (the served variant is solved through `projectileskin`).
 3. **`DamageScaleType` 3 to 6** (63 rows), the Buster type-0 outlier, the Conductor

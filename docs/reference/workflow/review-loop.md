@@ -2,10 +2,10 @@
 
 `<VALUEn>` cannot be derived, so every value is checked against the game.
 
-1. `uv run brawlify review` writes one `pipelines/inputs/brawlify/review/<brawler>.txt`
+1. `uv run reference review` writes one `pipelines/inputs/reference/review/<brawler>.txt`
 2. play the brawler, write the real value after `->`
 3. rename the file `<brawler>.txt.done`: it is **never rewritten again**
-4. `uv run brawlify review --check` lists what the pipeline still gets wrong
+4. `uv run reference review --check` lists what the pipeline still gets wrong
 5. find the path (`trace`, value hunt), add it to `RECIPES`, re-check
 
 An unfinished `.txt` is regenerated but keeps the answers already filled in.
@@ -29,7 +29,7 @@ your answer. `--check` parses `--- <card> | <kind> | <descTid>` and the slot lin
 
 ## Answers are the regression oracle
 
-The 798 answers in `pipelines/inputs/brawlify/review/*.done` are what `test_every_review_answer_matches` checks.
+The 798 answers in `pipelines/inputs/reference/review/*.done` are what `test_every_review_answer_matches` checks.
 They are hand-measured and irreplaceable: keep them versioned.
 
 When two files hold the same `(descTid, token)` (a card and its buffied twin, a `.txt`

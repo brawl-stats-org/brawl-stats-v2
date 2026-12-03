@@ -8,19 +8,18 @@ Two pipelines feed one site. Both follow the RAW -> DERIVED -> FRONTEND layering
 | | player data | reference data |
 |---|---|---|
 | source | official Brawl Stars API (`docs/player/official-api.md`) | BrawlAPI dump (Brawlify) |
-| code | `pipelines/src/player/`, one CLI: `uv run player` | `pipelines/src/brawlify/`, one CLI: `uv run brawlify` |
+| code | `pipelines/src/player/`, one CLI: `uv run player` | `pipelines/src/reference/`, one CLI: `uv run reference` |
 | raw | `data/raw/{battlelogs,snapshots}/` | `data/raw/brawlify/` |
-| derived | `data/artifacts/` (`player derive`) | `data/reference/` (`brawlify derive`) |
+| derived | `data/artifacts/` (`player derive`) | `data/reference/` (`reference derive`) |
 | R2 | `raw/`, `artifacts/` | `raw/brawlify/history/`, `reference/` |
-| docs | `docs/player/` | `docs/brawlify/`, rules in `pipelines/src/brawlify/CLAUDE.md` |
+| docs | `docs/player/` | `docs/reference/`, rules in `pipelines/src/reference/CLAUDE.md` |
 
 - Shared: `pipelines/src/common/` (paths, storage, logging, the command contract), one
   installed package (`pyproject.toml`, `uv.lock`), `uv run pytest`, `uv run ruff check .`,
   CI (`.github/workflows/ci.yml`) gating the VM deploy. How the code is split:
   `docs/decisions/0001-pipeline-code-layout.md`.
-- Glue: `pipelines/scripts/vm.py` runs both pipelines; the player data is uploaded by
-  `player upload`, the reference data by `upload_to_r2.py`; brawlify reuses
-  `brawl_stats.pipeline_monitor`.
+- Glue: `pipelines/scripts/vm.py` runs both pipelines through their CLIs (`fetch`,
+  `derive`, `upload`); the packages never import each other, only `common`.
 - The two do not join in code yet: reference data is keyed by id, player artifacts keep
   names only. See "Joining player data to reference data" in `docs/README.md`.
 - `data/` is git-ignored; R2 is its backup. `web/` is the frontend (not started).
@@ -173,7 +172,7 @@ All pipeline operations log to `data/pipeline.log` via PipelineMonitor.
 
 ### Brawlify (reference data)
 
-`pipelines/src/brawlify/` has its own rules: `pipelines/src/brawlify/CLAUDE.md`.
+`pipelines/src/reference/` has its own rules: `pipelines/src/reference/CLAUDE.md`.
 Its pipeline commands (`fetch`, `derive`) follow the pattern above.
 
 ## Tooling
@@ -195,7 +194,7 @@ Use `uv` commands instead of `pip`, `python -m venv`, etc.
 - `docs/` at root: High-level architectural/domain knowledge per system component
 - Today: `README.md` (overview, storage layout, index), `VM_DEPLOYMENT.md`,
   `ORACLE_CLOUD_VM.md`, `decisions/` (decision records), `player/` (index:
-  `docs/player/README.md`) and `brawlify/` (its own index: `docs/brawlify/README.md`)
+  `docs/player/README.md`) and `reference/` (its own index: `docs/reference/README.md`)
 - Purpose: Explain concepts/architecture needed to work in each section
 
 ### When to Update

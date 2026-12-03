@@ -19,12 +19,12 @@ vm.py
   ├─> player fetch --battlelogs [--remote-fallback]   then  player upload --battlelogs
   ├─> player fetch --snapshots                        then  player upload --snapshots
   ├─> player derive                                   then  player upload --artifacts
-  └─> brawlify fetch/derive  # Reference data (--brawlify), runs even if collection failed
-        └─> upload_to_r2.py --reference --brawlify-history  # (--upload-r2)
+  └─> reference fetch/derive  # Reference data (--brawlify), runs even if collection failed
+        └─> reference upload  # (--upload-r2)
 ```
 
 The player steps, their order and what a failure does: `docs/player/commands.md`.
-The reference steps: `docs/brawlify/commands.md`.
+The reference steps: `docs/reference/commands.md`.
 
 ### R2 Preflight & Degraded Mode
 
@@ -88,7 +88,7 @@ progress. The next `:00`/`:30` run uses the new code; `uv run` syncs dependencie
 - The repo is public: the VM pulls over HTTPS with no credentials.
 - The checkout stays on its local `main` branch, fast-forwarded to `origin/deploy`. Only
   `deploy` is fetched, so `git status` reports "ahead of origin/main": that is expected.
-- The gate only covers what `pytest` covers: brawlify (golden tests skip in CI, the dump
+- The gate only covers what `pytest` covers: the reference package (golden tests skip in CI, the dump
   is not versioned), `common.storage` and `sync_from_r2.py`. Collection and artifact
   generation have no tests.
 
@@ -281,7 +281,7 @@ cd /home/ubuntu/brawl-stats-v2-git
 
 `sync_from_r2.py` restores every synced prefix to the same path under `data/`: `raw/battlelogs/`, `raw/snapshots/`, `artifacts/`, `raw/brawlify/history/`, `reference/`. Other keys (e.g. a leftover `artifacts-backup-*/`) are skipped and counted. R2 is the source of truth: `--execute` downloads files missing locally **and** files that differ.
 
-The current Brawlify dump (`data/raw/brawlify/` outside `history/`) is not on R2. The next `brawlify fetch` downloads it again and, finding no local copy, archives the whole dump once more (~15 MB, a duplicate run in `history/index.json`). Harmless.
+The current Brawlify dump (`data/raw/brawlify/` outside `history/`) is not on R2. The next `reference fetch` downloads it again and, finding no local copy, archives the whole dump once more (~15 MB, a duplicate run in `history/index.json`). Harmless.
 
 ```bash
 # Download from R2
@@ -341,7 +341,7 @@ The crontab's `PATH` line is missing or wrong: see [PATH](#path-configuration-fo
 
 ## Safety Features
 
-- **Dry run by default**: `player upload` (and `upload_to_r2.py`) only print what they would
+- **Dry run by default**: `player upload` and `reference upload` only print what they would
   send unless given `--execute`; `vm.py` only uploads with `--upload-r2`.
 - **Backup restoration**: the artifact upload backs up the remote artifacts first and
   restores them on failure.

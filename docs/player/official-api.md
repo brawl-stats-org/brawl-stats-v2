@@ -118,4 +118,4 @@ example) gets a 404 on their battlelog, not an empty list. It is not an error.
 `reason: "inMaintenance"`.
 
 **Ids.** Brawlers are `16000xxx`, gadgets, star powers and hypercharges `23000xxx`, gears
-`62000xxx`. They match the ids of the reference data: `docs/brawlify/data/brawlapi.md`.
+`62000xxx`. They match the ids of the reference data: `docs/reference/data/brawlapi.md`.

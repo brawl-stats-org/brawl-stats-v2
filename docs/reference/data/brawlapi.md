@@ -77,7 +77,7 @@ Traps:
 | `ranked/tiered` | 58… | `ranked/regular` is by name (`Bronze.png`) |
 | skins (fork only) | 29… | `skins/model/<skinId>.png` |
 
-A missing file is a 404. `brawlify fetch` saves the CDN file list to `data/raw/brawlify/cdn.json`, and
+A missing file is a 404. `reference fetch` saves the CDN file list to `data/raw/brawlify/cdn.json`, and
 `Dump.cdn_url` turns `(folder, id)` into a URL **or `None`**, so the artifacts
 (`brawler_kits.imageUrl`, `brawler_stats.images`) only ever carry URLs that exist.
 The front shows a fallback on `null`, and never builds a CDN path itself.

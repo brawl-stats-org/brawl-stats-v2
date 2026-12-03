@@ -4,7 +4,7 @@ Maintenance balance changes from a screenshot logged 2026-09-18. Brawler names a
 not on the screenshot (only icons): attributed as confirmed.
 
 Status: the 2026-10-03 dump carries **all** the changes below that hit a reviewed
-card (23 answers in `pipelines/inputs/brawlify/review/*.done` were updated to the new values on 2026-10-29).
+card (23 answers in `pipelines/inputs/reference/review/*.done` were updated to the new values on 2026-10-29).
 "NOT in dump" below means: not in the 2026-09-01 dump.
 
 Before blaming a recipe, check `metadata.generatedAt` and this list.

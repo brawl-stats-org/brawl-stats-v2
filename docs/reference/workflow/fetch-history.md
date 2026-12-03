@@ -1,6 +1,6 @@
 # Fetching and history
 
-`uv run brawlify fetch` downloads the 4 `/v1` collections, the CDN file list (one
+`uv run reference fetch` downloads the 4 `/v1` collections, the CDN file list (one
 unauthenticated GitHub call; GitHub allows 60 an hour), and every `/v2/raw` table
 listed by `/game`.
 
@@ -35,7 +35,7 @@ dates seen. A past dump is rebuilt by taking, for each file, its latest copy arc
 at or before that run. A full dump is ~15 MB gzipped; a run without changes costs 0.
 
 On the VM, `vm.py --brawlify --upload-r2` backs the archive up to R2 `raw/brawlify/history/`
-(`upload_to_r2.py --brawlify-history`): only new archives are uploaded, then `index.json`
+(`reference upload`): only new archives are uploaded, then `index.json`
 (last, so it never lists an archive R2 lacks), and nothing is ever deleted there.
 
 ## Crash safety

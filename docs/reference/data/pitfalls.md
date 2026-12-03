@@ -5,14 +5,14 @@
 - **The upstream dump lags the game.** It was frozen at 2026-09-01, then 2026-10-03
   (`metadata.generatedAt`). A rebalance after that date is not in it: `FireDude_Spill`
   gave 3500 with the 09-01 dump, 2600 in game, and the 10-03 dump caught up. Check
-  `generatedAt` and `docs/brawlify/tokens/balance-changes.md` before blaming a recipe.
+  `generatedAt` and `docs/reference/tokens/balance-changes.md` before blaming a recipe.
 - **The 2026-09-01 dump is lost**: overwritten by the 10-03 one on the first archived run.
 - **History lives on the VM and R2 only.** `data/raw/brawlify/history/` is git-ignored;
   R2 `raw/brawlify/history/` is its add-only backup: a local deletion is never mirrored.
 - A table removed upstream stays on disk and is not reported (7 since 2026-10-03).
 - **BrawlAPI's ETag is not the body's MD5** (checked 2026-10-29); we do not know what it
   hashes. If it stayed the same while the content changed, a 304 would hide the change:
-  run `brawlify fetch --full` now and then. The dump moves about once a month and
+  run `reference fetch --full` now and then. The dump moves about once a month and
   `cache-control: max-age=3600`, so fetching more than daily is pointless.
 
 ## Prices
@@ -60,4 +60,4 @@
 - `as_ammo_reload_percent` rests on one data point (Amber, 300/40 = 7.5 shown as 7).
   The unit relationship is not understood.
 - Ranking candidate token paths automatically was tried twice (`suggest_tokens.py`)
-  and failed. Do not retry; hunt by value (`docs/brawlify/tokens/findings.md`).
+  and failed. Do not retry; hunt by value (`docs/reference/tokens/findings.md`).

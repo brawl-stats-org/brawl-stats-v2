@@ -1,6 +1,6 @@
 # The token engine
 
-Code: `pipelines/src/brawlify/tokens/`. Findings log: `findings.md`.
+Code: `pipelines/src/reference/tokens/`. Findings log: `findings.md`.
 
 ## Two kinds of token
 
@@ -21,7 +21,7 @@ automatically, so they are written by hand.
    `<VALUEn>` -> `RECIPES` entry, else the positional default, else nothing
 2. evaluate it (`combinators.value_of`): a path is walked, a combinator walks its operands
 3. a result of `0` is treated as unset
-4. still nothing -> `pipelines/inputs/brawlify/literals.json`
+4. still nothing -> `pipelines/inputs/reference/literals.json`
 5. still nothing -> the token is left out, and stays raw in the text
 
 ## Walking a path (`Walker.step`)
@@ -99,4 +99,4 @@ A descTid can be resolved under several cards (a buffie text under each card nam
 the buffie). `Resolver.resolve_corpus` keeps the most complete result. The equipable
 card comes first among a buffie's owners, so on a tie it wins over the unlock card:
 `TID_BULL_DUDE_BUDDY_OVERCHARGE_DESC` gives 80 via `BullDude_overcharge` and 5 via
-the unlock card. `brawlify trace` picks the same candidate as the pipeline.
+the unlock card. `reference trace` picks the same candidate as the pipeline.

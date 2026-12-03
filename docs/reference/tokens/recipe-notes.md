@@ -1,8 +1,8 @@
 # Recipe notes
 
-Why each recipe in `pipelines/src/brawlify/tokens/recipes.py` reads what it reads, keyed by card
+Why each recipe in `pipelines/src/reference/tokens/recipes.py` reads what it reads, keyed by card
 Name. Extracted verbatim from the comments of the old `token_recipes.py` (2026-11-12).
-The value checked in game for each slot is in `pipelines/inputs/brawlify/review/<brawler>.txt.done`.
+The value checked in game for each slot is in `pipelines/inputs/reference/review/<brawler>.txt.done`.
 
 Module-level notes:
 

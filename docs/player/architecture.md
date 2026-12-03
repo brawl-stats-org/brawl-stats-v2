@@ -59,7 +59,7 @@ contract (`common.cli.run_pipeline`).
 
 These come from `docs/decisions/0001-pipeline-code-layout.md`; this is how they apply here.
 
-- **The package never imports the reference package** (`brawlify`), and the reverse holds
+- **The package never imports the reference package** (`reference`), and the reverse holds
   too. Joining player data to reference data belongs to a future third package.
 - **The logic lives in the package, the CLI stays thin.** `cli.py` only turns flags into a
   `run()` call. Scripts call `fetch.run()`, `derive.run()` and `upload.run()` directly

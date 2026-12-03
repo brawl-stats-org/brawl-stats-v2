@@ -64,7 +64,7 @@ There is no 18.
 - **Levels:** +10 % of the level-1 value per level, x2.0 at power 11. Stats in
   `characters`/`skills` are level 1.
 - `status_effects_logic.ScaleWithUpgrades` (73 rows) says whether a value grows with level.
-- 20 ticks per second (deduced, in no csv). See `docs/brawlify/tokens/constants.md`.
+- 20 ticks per second (deduced, in no csv). See `docs/reference/tokens/constants.md`.
 - Subtiles: one in-game tile is 3 csv units (Piper's 10-tile range is 30).
 - `characters.Speed`: 750 is normal speed.
 - Unreleased content carries a 40-char SHA1 as its `Name`.
