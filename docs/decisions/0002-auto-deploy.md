@@ -56,8 +56,8 @@ merge to main
   reference golden tests skip in CI (the dump is not versioned). Collection and artifact
   generation have no test yet: the smoke test planned in #92 is not done.
 - **Every green merge is a deploy.** There is no staging and no manual approval.
-- **Up to 30 minutes of delay**, more if a `vm.py` run blocks a window. There is no
-  "deploy now", except running `vm_deploy.sh` by hand on the VM.
+- **Up to 30 minutes of delay**, more if a `vm.py` run blocks a window. The only shortcut
+  is running `vm_deploy.sh` by hand ("Deploy now" in `docs/VM_DEPLOYMENT.md`).
 - **No alert.** A deploy, a skip or a failed fast-forward is only logged to
   `~/cron-v2.log`. Nothing is sent to ntfy.
 - **No health check after a deploy.** A commit that passes CI but breaks on the VM shows
@@ -67,6 +67,4 @@ merge to main
 - **History on `main` must not be rewritten.** CI moves `deploy` without force, and the VM
   only fast-forwards: a force-push on `main` would stop the deploy.
 - **The VM's setup is not deployed.** The crontab, `.env` and the proxy are changed by hand
-  on the VM (see the "after merge" steps of #93).
-- **`git status` on the VM says "ahead of origin/main".** Only `deploy` is fetched, so this
-  is expected.
+  on the VM ("What a deploy does not change" in `docs/VM_DEPLOYMENT.md`).
