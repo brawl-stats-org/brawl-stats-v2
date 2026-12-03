@@ -39,8 +39,6 @@ venvPath = "."
 venv = ".venv"
 # Tests import the scripts, regenerate_golden.py imports test_golden.py.
 extraPaths = ["pipelines/scripts", "pipelines/tests/reference"]
-# The one-off v1 migration scripts are kept as they are (#102), not type checked.
-exclude = ["**/.*", "**/__pycache__", "pipelines/scripts/*_v1_to_v2_raw.py"]
 strictParameterNoneValue = false
 reportOptionalMemberAccess = "warning"
 

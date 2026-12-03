@@ -66,6 +66,10 @@ def convert_file(input_path: str, output_path: str = None, verbose: bool = False
             print("  Already v2 format, skipping")
         return True
 
+    if not isinstance(v1_data, dict):
+        print(f"Error: {input_path} is not a v1 snapshot (expected a JSON object)")
+        return False
+
     if verbose:
         clubs_count = len(v1_data.get("clubs", []))
         indiv_count = len(v1_data.get("individual_players", []))
@@ -87,14 +91,14 @@ def convert_file(input_path: str, output_path: str = None, verbose: bool = False
     return True
 
 
-def convert_directory(dir_path: str, verbose: bool = False):
+def convert_directory(dir_path: str | Path, verbose: bool = False):
     """Convert all snapshot files in a directory
 
     Args:
         dir_path: Directory containing .json.gz files
         verbose: Print progress
     """
-    dir_path: Path = Path(dir_path)
+    dir_path = Path(dir_path)
 
     if not dir_path.exists():
         print(f"Error: Directory not found: {dir_path}")

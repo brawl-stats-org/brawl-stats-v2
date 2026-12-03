@@ -128,7 +128,8 @@ def convert_v1_to_v2(input_dir: str, output_dir: str, dry_run: bool = True, verb
         if file_path.exists():
             if verbose:
                 print(f"[MERGE] {date}: Loading existing file")
-            existing_data = read_gzip_json(str(file_path)) or {}
+            loaded = read_gzip_json(str(file_path))
+            existing_data = loaded if isinstance(loaded, dict) else {}
             merged += 1
 
         # Merge new battles with existing
