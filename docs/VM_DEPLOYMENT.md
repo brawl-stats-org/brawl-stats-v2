@@ -1,48 +1,51 @@
 # VM Deployment Guide
 
-## Overview
+How the pipelines run on the VM: cron, deployment, environment, logs, recovery. The host
+itself (SSH, proxy, firewall, console) is in [ORACLE_CLOUD_VM.md](ORACLE_CLOUD_VM.md).
 
-The VM orchestrator (`vm.py`) coordinates automated data collection, artifact generation, and R2 uploads for production deployment.
-
-**Key Features:**
-- Single entry point for all pipeline operations
-- Automatic error recovery with backup restoration
-- Comprehensive logging and ntfy notifications
-- Safe defaults (dry-run mode, upload opt-in)
+Every command below runs from the checkout, `/home/ubuntu/brawl-stats-v2-git`. Over a
+non-interactive `ssh`, call uv by its full path, `/home/ubuntu/.local/bin/uv` (see
+[PATH](#path-configuration-for-cron)).
 
 ---
 
-## Architecture
+## The Orchestrator
+
+Cron runs `pipelines/scripts/vm.py`, which starts each step as a separate process (so a
+crash or a memory peak in one step cannot take the others down) and reads its exit code:
 
 ```
-vm.py (orchestrator)
-  ├─> collect_data.py      # Fetch from Brawl Stars API
-  ├─> upload_to_r2.py      # Upload raw data
-  ├─> gen_artifacts.py     # Generate columnar artifacts
-  ├─> upload_to_r2.py      # Upload artifacts (with backup recovery)
-  └─> brawlify fetch/derive  # Reference data (--brawlify), runs even if collection failed
-        └─> upload_to_r2.py --reference --brawlify-history  # (--upload-r2)
+vm.py
+  ├─> player fetch --battlelogs [--remote-fallback]   then  player upload --battlelogs
+  ├─> player fetch --snapshots                        then  player upload --snapshots
+  ├─> player derive                                   then  player upload --artifacts
+  └─> reference fetch/derive  # Reference data (--reference), runs even if collection failed
+        └─> reference upload  # (--upload-r2)
 ```
 
-**Data flow:**
-1. Collect battlelogs/snapshots → save locally
-2. Upload raw data to R2 (optional, via `--upload-r2`)
-3. Generate artifacts from all local data
-4. Upload artifacts to R2 (optional, via `--upload-r2`)
-5. With `--brawlify`: `brawlify fetch` + `brawlify derive`, then mirror `data/reference/` to `reference/` and back up new dump archives to `raw/brawlify/history/` (optional, via `--upload-r2`). Runs last, even if collection failed.
+The player steps, their order and what a failure does: `docs/player/commands.md`.
+The reference steps: `docs/reference/commands.md`.
 
 ### R2 Preflight & Degraded Mode
 
-Before collecting, `vm.py` checks R2 with `R2Client.check_connection()` (a 1-key `list_objects_v2`). It runs every time, even without `--upload-r2`, because battlelog collection falls back to R2 when today's local file is missing.
+Before collecting, `vm.py` checks that R2 answers (`common.storage.check_connection()`, a
+one-key listing). It runs every time, even without `--upload-r2`, because battlelog
+collection reads today's file from R2 when it is missing locally.
 
-If R2 is unreachable (network, credentials, missing env), the run degrades to **local-only** instead of aborting. The API only returns recent battles, so a skipped run would lose data for good.
-- Collection runs with `--no-r2`: no R2 fallback; starts empty if no local file for today
-- All uploads are skipped
-- One `R2 Unreachable` warning notification (with `--notify-errors`), otherwise logged
+If R2 is unreachable (network, credentials, missing env), the run degrades to
+**local-only** instead of aborting. The API only returns recent battles, so a skipped run
+would lose data for good.
 
-The boto client fails fast (5s connect / 30s read timeout, 3 attempts), so an unreachable R2 costs ~25s once per run.
+- Collection runs without `--remote-fallback`: if today's local file is missing, it starts
+  empty.
+- All uploads are skipped.
+- One `R2 Unreachable` warning notification (with `--notify-errors`), otherwise logged.
 
-**Known gap:** if R2 is down on the first run of the day *and* R2 already has today's file, local starts empty. The next upload then overwrites R2's file with a partial one. That only happens if the local file was lost, so it's accepted for now.
+The storage client fails fast (5 s connect, 30 s read timeout, 3 attempts), so an
+unreachable R2 costs about 25 s once per run.
+
+**Known gap**: if the local file is lost and R2 is down on the same run, the next upload
+overwrites R2's file for the day with a partial one (#107).
 
 ---
 
@@ -57,15 +60,18 @@ The checkout is `/home/ubuntu/brawl-stats-v2-git` (a git clone of `main`; the cr
 # Battlelogs every 30 minutes, except 21:xx (the daily run covers it)
 */30 * * * * [ $(date +\%H) -ne 21 ] && cd /home/ubuntu/brawl-stats-v2-git && uv run pipelines/scripts/vm.py --battlelogs --upload-r2 --notify-errors >> /home/ubuntu/cron-v2.log 2>&1
 
-# Daily battlelogs + snapshots + Brawlify reference data at 21:00 UTC
-0 21 * * * cd /home/ubuntu/brawl-stats-v2-git && uv run pipelines/scripts/vm.py --battlelogs --snapshots --brawlify --upload-r2 --notify-errors >> /home/ubuntu/cron-v2.log 2>&1
+# Daily battlelogs + snapshots + reference data at 21:00 UTC
+0 21 * * * cd /home/ubuntu/brawl-stats-v2-git && uv run pipelines/scripts/vm.py --battlelogs --snapshots --reference --upload-r2 --notify-errors >> /home/ubuntu/cron-v2.log 2>&1
 
 # Deploy: fast-forward to origin/deploy between collection runs
 25,55 * * * * /home/ubuntu/brawl-stats-v2-git/pipelines/scripts/vm_deploy.sh >> /home/ubuntu/cron-v2.log 2>&1
 ```
 
+The hour check of the first line skips 21:30 too, so that run never happens (#110).
+
 The v1 collection (`collect-battlelogs.sh`, `collect-snapshots.sh`) runs from the same
-crontab and is unrelated. Everything else in `/home/ubuntu`: `docs/ORACLE_CLOUD_VM.md`.
+crontab and is unrelated: never edit its lines. Everything else in `/home/ubuntu`:
+`docs/ORACLE_CLOUD_VM.md`.
 
 ### Deployment
 
@@ -82,9 +88,9 @@ progress. The next `:00`/`:30` run uses the new code; `uv run` syncs dependencie
 - The repo is public: the VM pulls over HTTPS with no credentials.
 - The checkout stays on its local `main` branch, fast-forwarded to `origin/deploy`. Only
   `deploy` is fetched, so `git status` reports "ahead of origin/main": that is expected.
-- The gate only covers what `pytest` covers: today that is brawlify (golden tests skip
-  in CI, the dump is not versioned) and `upload_to_r2.py`, not collection or artifact
-  generation.
+- The gate only covers what `pytest` covers: the reference package (golden tests skip in CI, the dump
+  is not versioned), `common.storage` and `sync_from_r2.py`. Collection and artifact
+  generation have no tests.
 
 ### Viewing Current Schedule
 
@@ -98,7 +104,9 @@ ssh -i ~/Downloads/ssh-key-2026-03-14.key ubuntu@129.151.245.132 'crontab -l'
 
 ### Required Environment Variables
 
-`/home/ubuntu/brawl-stats-v2-git/.env` (git-ignored: recreating the checkout means copying it over). Template: `.env.template`.
+`/home/ubuntu/brawl-stats-v2-git/.env` (git-ignored: recreating the checkout means copying
+it over). Template: `.env.template`. `vm.py` and every pipeline command (`player`, `reference`) read it from the
+repository root, whatever the working directory.
 
 ```bash
 # Brawl Stars API: one of the two
@@ -122,17 +130,24 @@ NTFY_TOPIC=your_topic_name
 
 ### Proxy Dependency
 
-v2 does not call the Brawl Stars API directly: its `.env` has `BRAWL_STARS_PROXY_URL` and no token. The proxy is the v1-era Flask app at the home root (`/home/ubuntu/main.py`, systemd unit `brawl-proxy.service`, gunicorn on port 8080), which adds the whitelisted token to each request. Its token comes from `/home/ubuntu/.env` (the unit's `EnvironmentFile`). **It must keep running when v1 is removed.** Locking it down and the v1 cleanup are tracked in #68 and #98.
+v2 does not call the Brawl Stars API directly: its `.env` has `BRAWL_STARS_PROXY_URL` and
+no token. The proxy is the v1-era Flask app at the home root (`/home/ubuntu/main.py`,
+systemd unit `brawl-proxy.service`, gunicorn on port 8080), which adds the whitelisted
+token to each request. Its token comes from `/home/ubuntu/.env` (the unit's
+`EnvironmentFile`). **It must keep running when v1 is removed.** Locking it down and the v1
+cleanup are tracked in #68 and #98.
 
 ### PATH Configuration for Cron
 
-Cron runs with a minimal PATH. The crontab sets it on its first line, so the entries call plain `uv`:
+Cron runs with a minimal PATH. The crontab sets it on its first line, so the entries call
+plain `uv`:
 
 ```bash
 PATH=/home/ubuntu/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 ```
 
-Over a non-interactive `ssh` the PATH is minimal too: the commands below use the full `/home/ubuntu/.local/bin/uv`.
+Over a non-interactive `ssh` the PATH is minimal too: the commands below use the full
+`/home/ubuntu/.local/bin/uv`.
 
 ---
 
@@ -143,21 +158,24 @@ Over a non-interactive `ssh` the PATH is minimal too: the commands below use the
 ```bash
 uv run pipelines/scripts/vm.py [FLAGS]
 
-Required (at least one):
+At least one:
   --battlelogs         Collect battlelogs
   --snapshots          Collect snapshots
-  --brawlify           Fetch and derive the Brawlify reference data (last, even if collection failed)
+  --reference          Fetch and derive the reference data (BrawlAPI dump), even if collection failed
 
 Optional:
-  --upload-r2          Upload to R2 (off by default)
+  --upload-r2          Upload raw files and artifacts to R2 (off by default)
   --notify-errors      Send ntfy notifications on errors
   --notify-success     Send ntfy notifications on success
   -v, --verbose        Verbose output
 ```
 
+Without `--upload-r2`, nothing is written to R2; the R2 check and the battlelog fallback
+still read from it.
+
 ### Common Operations
 
-**Dry run (no R2 upload):**
+**Local run, no upload:**
 ```bash
 uv run pipelines/scripts/vm.py --battlelogs -v
 ```
@@ -167,9 +185,9 @@ uv run pipelines/scripts/vm.py --battlelogs -v
 uv run pipelines/scripts/vm.py --battlelogs --upload-r2 --notify-errors
 ```
 
-**Full pipeline (snapshots + battlelogs + Brawlify), as the daily run:**
+**Full pipeline (snapshots + battlelogs + reference), as the daily run:**
 ```bash
-uv run pipelines/scripts/vm.py --battlelogs --snapshots --brawlify --upload-r2 --notify-errors
+uv run pipelines/scripts/vm.py --battlelogs --snapshots --reference --upload-r2 --notify-errors
 ```
 
 **Manual trigger from local machine:**
@@ -184,21 +202,13 @@ ssh -i ~/Downloads/ssh-key-2026-03-14.key ubuntu@129.151.245.132 \
 
 ### Log Locations
 
-**Cron execution log:**
-```bash
-/home/ubuntu/cron-v2.log
-```
-- Contains orchestrator output (start/stop, duration)
-- Errors from vm.py orchestration layer
+**`/home/ubuntu/cron-v2.log`**: everything the runs print (each step's terminal output,
+start and end of `vm.py`, durations) and the deploy lines.
 
-**Pipeline operations log:**
-```bash
-/home/ubuntu/brawl-stats-v2-git/data/pipeline.log
-```
-- Detailed logs from collection, artifact generation, uploads
-- All subscript operations logged here
+**`/home/ubuntu/brawl-stats-v2-git/data/pipeline.log`**: every pipeline command logs its
+start, its steps and its result here, with timestamps. The first place to look when a
+step failed.
 
-**Viewing logs remotely:**
 ```bash
 # Cron log (last 50 lines)
 ssh -i ~/Downloads/ssh-key-2026-03-14.key ubuntu@129.151.245.132 'tail -50 /home/ubuntu/cron-v2.log'
@@ -209,26 +219,20 @@ ssh -i ~/Downloads/ssh-key-2026-03-14.key ubuntu@129.151.245.132 'tail -100 /hom
 
 ### ntfy Notifications
 
-**Error notifications include:**
-- Script name (collect_data.py, gen_artifacts.py, etc)
-- Operation context (battlelogs, snapshots, artifacts)
-- Error message
-- Timestamp
+With `--notify-errors`, each command notifies its own failure:
 
-**Success notifications include:**
-- Operations completed (battlelogs, snapshots)
-- Players processed
-- Duration
+- title `<command> failed` (for example `player fetch failed`), message
+  `Script: <command>` and the error
+- `VM Pipeline Failed` if `vm.py` itself fails outside a step
 
-**Subscribe to notifications:**
-```bash
-# Mobile app
-Install ntfy from App Store/Play Store
-Subscribe to topic: your_topic_name
+Warnings, also with `--notify-errors`: `R2 Unreachable` (degraded mode), `API Maintenance`
+(collection skipped), `Artifact Stage Skipped` (a `derive` stage had no raw input).
 
-# Web browser
-https://ntfy.sh/your_topic_name
-```
+With `--notify-success`, `vm.py` sends `Pipeline Completed` with what was collected and
+the duration.
+
+**Subscribe to notifications:** install the ntfy app (or open `https://ntfy.sh/<topic>`)
+and subscribe to the topic of `NTFY_TOPIC`.
 
 ---
 
@@ -236,21 +240,21 @@ https://ntfy.sh/your_topic_name
 
 ### Automatic Recovery
 
-**Artifact upload failure:**
-- Automatically restores backup from R2
-- Notification indicates recovery status:
-  - "backup restored successfully" → safe, retry later
-  - "backup restoration failed" → critical, check R2 manually
+**Artifact upload failure:** the remote artifacts are restored from the backup taken
+before the upload (`common.storage.replace_with_backup`). The error says which case
+happened:
+- `Upload to artifacts/ failed, previous files restored: ...`: safe, the next run uploads
+  again.
+- `... AND restoring <backup> failed: ...`: critical, check `artifacts/` and the
+  `artifacts-backup-*/` prefix in R2 by hand.
 
-**Collection failure:**
-- Pipeline aborts (doesn't generate artifacts from incomplete data)
-- Local data saved (can retry upload separately)
-- Subscript sends detailed error notification
+**Collection or derive failure:** the run stops there, so artifacts are never built from
+an incomplete collection. The step notifies its own error.
 
-**Upload failure (raw data):**
-- Non-fatal warning
-- Local data preserved
-- Can retry upload: `uv run pipelines/scripts/upload_to_r2.py --raw data/raw/battlelogs/2026-09-20.json.gz --execute`
+**Raw upload failure:** a warning only, the file is safe locally. The next run uploads
+today's battlelog file again. A failed snapshot upload is not retried: run
+`uv run player upload --snapshots --execute` before midnight UTC (the command only sends
+today's file).
 
 ### Manual Recovery
 
@@ -269,15 +273,15 @@ cd /home/ubuntu/brawl-stats-v2-git
 # Regenerate from local raw data
 ssh -i ~/Downloads/ssh-key-2026-03-14.key ubuntu@129.151.245.132
 cd /home/ubuntu/brawl-stats-v2-git
-/home/ubuntu/.local/bin/uv run pipelines/scripts/gen_artifacts.py
-/home/ubuntu/.local/bin/uv run pipelines/scripts/upload_to_r2.py --artifacts --execute
+/home/ubuntu/.local/bin/uv run player derive
+/home/ubuntu/.local/bin/uv run player upload --artifacts --execute
 ```
 
 **If local data lost (VM crash):**
 
 `sync_from_r2.py` restores every synced prefix to the same path under `data/`: `raw/battlelogs/`, `raw/snapshots/`, `artifacts/`, `raw/brawlify/history/`, `reference/`. Other keys (e.g. a leftover `artifacts-backup-*/`) are skipped and counted. R2 is the source of truth: `--execute` downloads files missing locally **and** files that differ.
 
-The current Brawlify dump (`data/raw/brawlify/` outside `history/`) is not on R2. The next `brawlify fetch` downloads it again and, finding no local copy, archives the whole dump once more (~15 MB, a duplicate run in `history/index.json`). Harmless.
+The current Brawlify dump (`data/raw/brawlify/` outside `history/`) is not on R2. The next `reference fetch` downloads it again and, finding no local copy, archives the whole dump once more (~15 MB, a duplicate run in `history/index.json`). Harmless.
 
 ```bash
 # Download from R2
@@ -286,8 +290,8 @@ cd /home/ubuntu/brawl-stats-v2-git
 /home/ubuntu/.local/bin/uv run pipelines/scripts/sync_from_r2.py --execute
 
 # Regenerate artifacts
-/home/ubuntu/.local/bin/uv run pipelines/scripts/gen_artifacts.py
-/home/ubuntu/.local/bin/uv run pipelines/scripts/upload_to_r2.py --artifacts --execute
+/home/ubuntu/.local/bin/uv run player derive
+/home/ubuntu/.local/bin/uv run player upload --artifacts --execute
 ```
 
 ---
@@ -307,11 +311,11 @@ API token expired or IP not whitelisted. The token lives in the **proxy's** env 
 
 ### R2 upload failing
 
-Check R2 credentials:
+Check that the R2 variables are set (prints the names only, not the secrets):
 ```bash
 ssh -i ~/Downloads/ssh-key-2026-03-14.key ubuntu@129.151.245.132
 cd /home/ubuntu/brawl-stats-v2-git
-cat .env | grep R2_
+grep -o "^R2_[A-Z_]*=" .env
 ```
 
 Verify credentials in Cloudflare dashboard.
@@ -331,30 +335,18 @@ ssh -i ~/Downloads/ssh-key-2026-03-14.key ubuntu@129.151.245.132 'grep CRON /var
 
 ### "uv: command not found" in cron
 
-Use full path in crontab:
-```bash
-/home/ubuntu/.local/bin/uv run pipelines/scripts/vm.py ...
-```
+The crontab's `PATH` line is missing or wrong: see [PATH](#path-configuration-for-cron).
 
 ---
 
 ## Safety Features
 
-**Dry-run by default:**
-- Upload scripts preview changes unless `--execute` specified
-- Prevents accidental overwrites
-
-**Backup restoration:**
-- Artifact uploads create timestamped backups before deleting old files
-- Automatic restoration on upload failure
-
-**Idempotent operations:**
-- Safe to re-run collection (deduplication logic)
-- Artifact generation always from scratch (deterministic)
-
-**Upload opt-in:**
-- `--upload-r2` flag required for production uploads
-- Local testing doesn't touch R2
+- **Dry run by default**: `player upload` and `reference upload` only print what they would
+  send unless given `--execute`; `vm.py` only uploads with `--upload-r2`.
+- **Backup restoration**: the artifact upload backs up the remote artifacts first and
+  restores them on failure.
+- **Safe to re-run**: collection merges into today's file and deduplicates battles;
+  `derive` always rebuilds from scratch, deterministically.
 
 ---
 
@@ -374,11 +366,11 @@ ssh -i ~/Downloads/ssh-key-2026-03-14.key ubuntu@129.151.245.132 'tail -100 /hom
 ssh -i ~/Downloads/ssh-key-2026-03-14.key ubuntu@129.151.245.132 \
   "cd /home/ubuntu/brawl-stats-v2-git && /home/ubuntu/.local/bin/uv run pipelines/scripts/vm.py --battlelogs --upload-r2"
 
-# Check R2 sync status
+# Check R2 sync status (dry run)
 ssh -i ~/Downloads/ssh-key-2026-03-14.key ubuntu@129.151.245.132 \
   "cd /home/ubuntu/brawl-stats-v2-git && /home/ubuntu/.local/bin/uv run pipelines/scripts/sync_from_r2.py"
 
 # Regenerate artifacts
 ssh -i ~/Downloads/ssh-key-2026-03-14.key ubuntu@129.151.245.132 \
-  "cd /home/ubuntu/brawl-stats-v2-git && /home/ubuntu/.local/bin/uv run pipelines/scripts/gen_artifacts.py"
+  "cd /home/ubuntu/brawl-stats-v2-git && /home/ubuntu/.local/bin/uv run player derive"
 ```
