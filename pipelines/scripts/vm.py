@@ -12,7 +12,9 @@ from common.pipeline_monitor import PipelineMonitor
 load_dotenv(ENV)
 
 
-def run_command(cmd: list[str], description: str, monitor: PipelineMonitor, verbose: bool, timeout: int = 600) -> bool:
+def run_command(
+    cmd: list[str], description: str, monitor: PipelineMonitor, verbose: bool, timeout: int = 600
+) -> bool:
     """Run subprocess command and return success status
 
     Args:
@@ -87,7 +89,11 @@ def run_collection(args: argparse.Namespace, monitor: PipelineMonitor) -> int:
                 monitor.log_warning(msg)
 
         upload_r2 = args.upload_r2 and r2_available
-        skip_upload_msg = "\n(Skipping R2 upload — pass --upload-r2 to enable)" if r2_available else "\n(Skipping R2 upload — R2 unreachable)"
+        skip_upload_msg = (
+            "\n(Skipping R2 upload — pass --upload-r2 to enable)"
+            if r2_available
+            else "\n(Skipping R2 upload — R2 unreachable)"
+        )
 
         # --- Collect battlelogs ---
         if args.battlelogs:
@@ -192,10 +198,9 @@ def run_collection(args: argparse.Namespace, monitor: PipelineMonitor) -> int:
 
         # Success notification (only if enabled)
         if args.notify_success:
-            monitor.notify_success({
-                "Collected": ", ".join(collected),
-                "Duration": f"{duration:.2f}s"
-            })
+            monitor.notify_success(
+                {"Collected": ", ".join(collected), "Duration": f"{duration:.2f}s"}
+            )
 
         monitor.log_info(f"VM orchestrator complete: {', '.join(collected)} in {duration:.2f}s")
         return 0
@@ -207,10 +212,7 @@ def run_collection(args: argparse.Namespace, monitor: PipelineMonitor) -> int:
         if args.notify_errors:
             context = f"Script: vm.py\nError: {str(e)}"
             monitor.send_ntfy(
-                title="VM Pipeline Failed",
-                message=context,
-                priority="high",
-                tags=["warning", "x"]
+                title="VM Pipeline Failed", message=context, priority="high", tags=["warning", "x"]
             )
 
         return 1
@@ -223,7 +225,10 @@ def run_reference(args: argparse.Namespace, monitor: PipelineMonitor) -> int:
     data/reference/ and the new dump archives.
     """
     print("\n=== Reference data ===")
-    steps = [(["uv", "run", "reference", command], f"Reference {command}") for command in ("fetch", "derive")]
+    steps = [
+        (["uv", "run", "reference", command], f"Reference {command}")
+        for command in ("fetch", "derive")
+    ]
     if args.upload_r2:
         upload = ["uv", "run", "reference", "upload", "--execute"]
         if args.verbose:
@@ -245,11 +250,23 @@ def main():
     parser = argparse.ArgumentParser(description="VM orchestrator for Brawl Stars data pipeline")
     parser.add_argument("--battlelogs", action="store_true", help="Collect battlelogs")
     parser.add_argument("--snapshots", action="store_true", help="Collect snapshots")
-    parser.add_argument("--reference", action="store_true", help="Fetch and derive the reference data (BrawlAPI dump), even if collection failed")
+    parser.add_argument(
+        "--reference",
+        action="store_true",
+        help="Fetch and derive the reference data (BrawlAPI dump), even if collection failed",
+    )
     parser.add_argument("-v", "--verbose", action="store_true", help="Verbose output")
-    parser.add_argument("--notify-errors", action="store_true", help="Send ntfy notifications on errors")
-    parser.add_argument("--notify-success", action="store_true", help="Send ntfy notifications on success")
-    parser.add_argument("--upload-r2", action="store_true", help="Upload raw files and artifacts to R2 (off by default to prevent accidental overwrites)")
+    parser.add_argument(
+        "--notify-errors", action="store_true", help="Send ntfy notifications on errors"
+    )
+    parser.add_argument(
+        "--notify-success", action="store_true", help="Send ntfy notifications on success"
+    )
+    parser.add_argument(
+        "--upload-r2",
+        action="store_true",
+        help="Upload raw files and artifacts to R2 (off by default to prevent accidental overwrites)",
+    )
     args = parser.parse_args()
 
     # Validate at least one mode specified

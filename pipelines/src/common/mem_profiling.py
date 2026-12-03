@@ -22,6 +22,7 @@ PROC_CLEAR_REFS = "/proc/self/clear_refs"
 @dataclass
 class StageStats:
     """Duration and memory figures for one profiled stage."""
+
     name: str
     duration_s: float
     start_rss_mb: float | None
@@ -104,8 +105,10 @@ class StageProfiler:
     def _format(s: StageStats, name_width: int = 0) -> str:
         line = f"{s.name:<{name_width}}  {s.duration_s:7.2f}s"
         if s.peak_rss_mb is not None and s.start_rss_mb is not None:
-            line += (f"  peak {s.peak_rss_mb:7.1f} MB"
-                     f"  (start {s.start_rss_mb:6.1f} MB, +{s.peak_rss_mb - s.start_rss_mb:.1f})")
+            line += (
+                f"  peak {s.peak_rss_mb:7.1f} MB"
+                f"  (start {s.start_rss_mb:6.1f} MB, +{s.peak_rss_mb - s.start_rss_mb:.1f})"
+            )
         return line
 
     def report(self):

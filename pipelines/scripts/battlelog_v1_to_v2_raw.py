@@ -41,7 +41,7 @@ def convert_v1_to_v2(input_dir: str, output_dir: str, dry_run: bool = True, verb
     player_files: list[Path] = []
     for f in input_path.glob("*.json.gz"):
         # Skip if filename looks like a date (YYYY-MM-DD.json.gz)
-        if len(f.stem) == 10 and f.stem.count('-') == 2:
+        if len(f.stem) == 10 and f.stem.count("-") == 2:
             if verbose:
                 print(f"[SKIP] Already v2 format: {f.name}")
             continue
@@ -61,7 +61,7 @@ def convert_v1_to_v2(input_dir: str, output_dir: str, dry_run: bool = True, verb
         # Extract tag from filename (remove .json.gz or .json)
         # e.g., "2LGCLLPU2.json.gz" → "2LGCLLPU2"
         tag_name = player_file.stem  # Removes .gz
-        if tag_name.endswith('.json'):
+        if tag_name.endswith(".json"):
             tag_name = tag_name[:-5]  # Remove .json
         tag = "#" + tag_name
 
@@ -163,9 +163,15 @@ def main():
     parser = argparse.ArgumentParser(
         description="Convert v1 battlelog format (per-player) to v2 format (per-day)"
     )
-    parser.add_argument("--input", default="./data/raw/battlelogs_v1", help="Input directory (v1 files)")
-    parser.add_argument("--output", default="./data/raw/battlelogs", help="Output directory (v2 files)")
-    parser.add_argument("--execute", action="store_true", help="Actually write files (default is dry-run)")
+    parser.add_argument(
+        "--input", default="./data/raw/battlelogs_v1", help="Input directory (v1 files)"
+    )
+    parser.add_argument(
+        "--output", default="./data/raw/battlelogs", help="Output directory (v2 files)"
+    )
+    parser.add_argument(
+        "--execute", action="store_true", help="Actually write files (default is dry-run)"
+    )
     parser.add_argument("-v", "--verbose", action="store_true", help="Verbose output")
     args = parser.parse_args()
 

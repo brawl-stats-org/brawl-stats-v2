@@ -38,25 +38,26 @@ class BattleLogColumnar(BaseModel):
     NOTE: This core artifact does NOT include teammate/opponent data (brawlers, tags, names).
     That information will be stored in a separate meta artifact for matchup/synergy analysis.
     """
+
     n: int = 0
 
     # Dictionaries for encoding
-    mode_dict: list[str] =          Field(default_factory=list)
-    map_dict: list[str] =           Field(default_factory=list)
-    battle_type_dict: list[str] =   Field(default_factory=list)
-    brawler_dict: list[str] =       Field(default_factory=list)
-    player_dict: list[str] =        Field(default_factory=list)
+    mode_dict: list[str] = Field(default_factory=list)
+    map_dict: list[str] = Field(default_factory=list)
+    battle_type_dict: list[str] = Field(default_factory=list)
+    brawler_dict: list[str] = Field(default_factory=list)
+    player_dict: list[str] = Field(default_factory=list)
 
     # Column arrays (all length = n)
-    battle_time: list[int] =                Field(default_factory=list)
-    player: list[int] =                     Field(default_factory=list)
-    mode: list[int] =                       Field(default_factory=list)
-    map: list[int] =                        Field(default_factory=list)
-    battle_type: list[int] =                Field(default_factory=list)
-    brawler: list[int] =                    Field(default_factory=list)
-    result: list[Optional[int]] =           Field(default_factory=list)
-    trophy_change: list[Optional[int]] =    Field(default_factory=list)
-    is_star_player: list[int] =             Field(default_factory=list)
+    battle_time: list[int] = Field(default_factory=list)
+    player: list[int] = Field(default_factory=list)
+    mode: list[int] = Field(default_factory=list)
+    map: list[int] = Field(default_factory=list)
+    battle_type: list[int] = Field(default_factory=list)
+    brawler: list[int] = Field(default_factory=list)
+    result: list[Optional[int]] = Field(default_factory=list)
+    trophy_change: list[Optional[int]] = Field(default_factory=list)
+    is_star_player: list[int] = Field(default_factory=list)
 
     def _get_or_add_index(self, dict_list: list[str], value: str) -> int:
         """Get index of value in dict, add if not present"""
@@ -80,7 +81,7 @@ class BattleLogColumnar(BaseModel):
         ]
         return all(len(col) == expected_len for col in column_arrays)
 
-    def merge(self, other: 'BattleLogColumnar') -> 'BattleLogColumnar':
+    def merge(self, other: "BattleLogColumnar") -> "BattleLogColumnar":
         """Merge another BattleLogColumnar into this one.
 
         Remaps other's dictionary indices, deduplicates by (battle_time, player),
@@ -101,7 +102,9 @@ class BattleLogColumnar(BaseModel):
         # Build remapping for other's dict indices → self's dict indices
         mode_remap = [self._get_or_add_index(self.mode_dict, m) for m in other.mode_dict]
         map_remap = [self._get_or_add_index(self.map_dict, m) for m in other.map_dict]
-        battle_type_remap = [self._get_or_add_index(self.battle_type_dict, bt) for bt in other.battle_type_dict]
+        battle_type_remap = [
+            self._get_or_add_index(self.battle_type_dict, bt) for bt in other.battle_type_dict
+        ]
         brawler_remap = [self._get_or_add_index(self.brawler_dict, b) for b in other.brawler_dict]
         player_remap = [self._get_or_add_index(self.player_dict, p) for p in other.player_dict]
 
@@ -158,7 +161,9 @@ class BattleLogColumnar(BaseModel):
             self.player.append(self._get_or_add_index(self.player_dict, player.tag))
             self.mode.append(self._get_or_add_index(self.mode_dict, entry.mode))
             self.map.append(self._get_or_add_index(self.map_dict, entry.map or "unknown"))
-            self.battle_type.append(self._get_or_add_index(self.battle_type_dict, entry.battle_type))
+            self.battle_type.append(
+                self._get_or_add_index(self.battle_type_dict, entry.battle_type)
+            )
 
             # Handle duels mode (3 brawlers) vs normal modes (1 brawler)
             if entry.mode == "duels" and len(player.brawlers) == 3:
@@ -171,13 +176,15 @@ class BattleLogColumnar(BaseModel):
             self.brawler.append(self._get_or_add_index(self.brawler_dict, brawler_name))
 
             if entry.winning_team and entry.winning_team.contains_player(player.tag):
-                self.result.append(1) # win
-            elif entry.other_teams and any(team.contains_player(player.tag) for team in entry.other_teams):
-                self.result.append(0) # loss
+                self.result.append(1)  # win
+            elif entry.other_teams and any(
+                team.contains_player(player.tag) for team in entry.other_teams
+            ):
+                self.result.append(0)  # loss
             elif entry.result == "draw":
-                self.result.append(2) # draw
+                self.result.append(2)  # draw
             else:
-                self.result.append(None) # null for showdown or unknown
+                self.result.append(None)  # null for showdown or unknown
 
             self.trophy_change.append(trophy_change)
             if entry.star_player_tag and entry.star_player_tag.upper() == player.tag.upper():
@@ -188,7 +195,7 @@ class BattleLogColumnar(BaseModel):
         self.n += tracked_players
 
     @classmethod
-    def from_battlelog(cls, battlelog: BattleLog, tracked_tags: set[str]) -> 'BattleLogColumnar':
+    def from_battlelog(cls, battlelog: BattleLog, tracked_tags: set[str]) -> "BattleLogColumnar":
         """Convert BattleLog to columnar format"""
         result = cls()
         for entry in battlelog.entries:
@@ -203,4 +210,5 @@ class BattleLogColumnar(BaseModel):
     def to_json(self, indent: int = 2) -> str:
         """Serialize to JSON string"""
         import json
+
         return json.dumps(self.to_dict(), indent=indent)

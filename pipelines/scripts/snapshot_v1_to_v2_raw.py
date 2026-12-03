@@ -19,33 +19,27 @@ def convert_v1_to_v2(v1_data: dict) -> dict:
         ValueError: If timestamp is missing from v1 data
     """
     # Extract timestamp from v1 (required)
-    timestamp = v1_data.get('timestamp')
+    timestamp = v1_data.get("timestamp")
     if not timestamp:
         raise ValueError("v1 snapshot missing required 'timestamp' field")
 
     # Check if v1 has clubs/individual_players structure
-    if 'clubs' in v1_data and 'individual_players' in v1_data:
+    if "clubs" in v1_data and "individual_players" in v1_data:
         players = []
 
         # Extract players from clubs
-        for club in v1_data.get('clubs', []):
-            members = club.get('members', [])
+        for club in v1_data.get("clubs", []):
+            members = club.get("members", [])
             players.extend(members)
 
         # Add individual players
-        individual = v1_data.get('individual_players', [])
+        individual = v1_data.get("individual_players", [])
         players.extend(individual)
 
-        return {
-            "timestamp": timestamp,
-            "players": players
-        }
+        return {"timestamp": timestamp, "players": players}
 
     # Otherwise simple dict format {tag: player_data}
-    return {
-        "timestamp": timestamp,
-        "players": list(v1_data.values())
-    }
+    return {"timestamp": timestamp, "players": list(v1_data.values())}
 
 
 def convert_file(input_path: str, output_path: str = None, verbose: bool = False):
@@ -67,14 +61,14 @@ def convert_file(input_path: str, output_path: str = None, verbose: bool = False
         return False
 
     # Check if already v2 format (dict with "players" key)
-    if isinstance(v1_data, dict) and 'players' in v1_data and 'timestamp' in v1_data:
+    if isinstance(v1_data, dict) and "players" in v1_data and "timestamp" in v1_data:
         if verbose:
             print("  Already v2 format, skipping")
         return True
 
     if verbose:
-        clubs_count = len(v1_data.get('clubs', []))
-        indiv_count = len(v1_data.get('individual_players', []))
+        clubs_count = len(v1_data.get("clubs", []))
+        indiv_count = len(v1_data.get("individual_players", []))
         print(f"  v1 format: {clubs_count} clubs, {indiv_count} individual players")
 
     # Convert to v2
@@ -120,7 +114,7 @@ def convert_directory(dir_path: str, verbose: bool = False):
             v1_data = read_gzip_json(str(file_path))
 
             # Skip if already v2 format
-            if isinstance(v1_data, dict) and 'players' in v1_data and 'timestamp' in v1_data:
+            if isinstance(v1_data, dict) and "players" in v1_data and "timestamp" in v1_data:
                 skipped += 1
                 if verbose:
                     print(f"[SKIP] {file_path.name} - already v2 format")

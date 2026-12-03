@@ -10,14 +10,22 @@ from common.gzip_helpers import read_gzip_json, write_gzip_json
 from common.pipeline_monitor import PipelineMonitor
 
 from . import paths
-from .api import fetch_battlelog, fetch_club_data, fetch_player_data, get_club_members_tags, ApiMaintenanceError
+from .api import (
+    fetch_battlelog,
+    fetch_club_data,
+    fetch_player_data,
+    get_club_members_tags,
+    ApiMaintenanceError,
+)
 from .tracked import load_tracked
 
 BATTLELOGS = "[BATTLELOGS]"
 SNAPSHOTS = "[SNAPSHOTS]"
 
 
-def get_all_tracked_tags(verbose: bool = False, monitor: PipelineMonitor | None = None) -> list[str]:
+def get_all_tracked_tags(
+    verbose: bool = False, monitor: PipelineMonitor | None = None
+) -> list[str]:
     """Get all tracked player tags (clubs + individuals)
 
     Returns:
@@ -30,7 +38,9 @@ def get_all_tracked_tags(verbose: bool = False, monitor: PipelineMonitor | None 
     all_tags = set(tracked.players)
 
     if monitor:
-        monitor.log_info(f"Fetching tracked tags: {len(tracked.clubs)} clubs, {len(tracked.players)} individuals")
+        monitor.log_info(
+            f"Fetching tracked tags: {len(tracked.clubs)} clubs, {len(tracked.players)} individuals"
+        )
 
     club_failures = 0
     for club_tag in tracked.clubs:
@@ -52,7 +62,11 @@ def get_all_tracked_tags(verbose: bool = False, monitor: PipelineMonitor | None 
                 monitor.log_error(msg, e)
 
     # If ALL clubs failed but we have individual players, continue
-    if club_failures == len(tracked.clubs) and len(tracked.clubs) > 0 and len(all_tags) == len(tracked.players):
+    if (
+        club_failures == len(tracked.clubs)
+        and len(tracked.clubs) > 0
+        and len(all_tags) == len(tracked.players)
+    ):
         error_msg = f"All {len(tracked.clubs)} club fetch(es) failed: {', '.join(tracked.clubs)}"
         if monitor:
             monitor.log_error(error_msg)
@@ -67,7 +81,12 @@ def get_all_tracked_tags(verbose: bool = False, monitor: PipelineMonitor | None 
     return list(all_tags)
 
 
-def collect_battlelogs(all_tags: list[str], verbose: bool = False, monitor: PipelineMonitor | None = None, remote_fallback: bool = False):
+def collect_battlelogs(
+    all_tags: list[str],
+    verbose: bool = False,
+    monitor: PipelineMonitor | None = None,
+    remote_fallback: bool = False,
+):
     """
     Collect battlelogs from Brawl Stars API and write to local storage.
 
@@ -137,7 +156,9 @@ def collect_battlelogs(all_tags: list[str], verbose: bool = False, monitor: Pipe
             for item in new_items:
                 try:
                     battle_time_str = item.get("battleTime", "")[:15]
-                    battle_time = datetime.strptime(battle_time_str, "%Y%m%dT%H%M%S").replace(tzinfo=timezone.utc)
+                    battle_time = datetime.strptime(battle_time_str, "%Y%m%dT%H%M%S").replace(
+                        tzinfo=timezone.utc
+                    )
                     if battle_time >= cutoff_time:
                         filtered_items.append(item)
                 except Exception:
@@ -159,7 +180,9 @@ def collect_battlelogs(all_tags: list[str], verbose: bool = False, monitor: Pipe
                 skipped = new_count - filtered_count
                 total_count = len(seen)
                 added = total_count - len(old_items)
-                print(f"{BATTLELOGS}   {tag}: {new_count} fetched, {filtered_count} recent, {skipped} skipped (>48h), {added} new, {total_count} total")
+                print(
+                    f"{BATTLELOGS}   {tag}: {new_count} fetched, {filtered_count} recent, {skipped} skipped (>48h), {added} new, {total_count} total"
+                )
 
         except Exception as e:
             fetch_failures += 1
@@ -183,13 +206,19 @@ def collect_battlelogs(all_tags: list[str], verbose: bool = False, monitor: Pipe
 
     duration = time.perf_counter() - t0
     total_battles = sum(len(player["items"]) for player in battlelog_data.values())
-    print(f"{BATTLELOGS} Collected {len(battlelog_data)} players, {total_battles} total battles in {duration:.2f}s")
+    print(
+        f"{BATTLELOGS} Collected {len(battlelog_data)} players, {total_battles} total battles in {duration:.2f}s"
+    )
 
     if monitor:
-        monitor.log_info(f"Battlelog collection complete: {len(battlelog_data)} players, {total_battles} battles, saved to {local_path}")
+        monitor.log_info(
+            f"Battlelog collection complete: {len(battlelog_data)} players, {total_battles} battles, saved to {local_path}"
+        )
 
 
-def collect_snapshots(all_tags: list[str], verbose: bool = False, monitor: PipelineMonitor | None = None):
+def collect_snapshots(
+    all_tags: list[str], verbose: bool = False, monitor: PipelineMonitor | None = None
+):
     """
     Collect player snapshots from Brawl Stars API and write to local storage.
 
@@ -243,10 +272,7 @@ def collect_snapshots(all_tags: list[str], verbose: bool = False, monitor: Pipel
     now = datetime.now(timezone.utc)
     local_path = paths.snapshots_file(paths.utc_day(now))
 
-    snapshot_data = {
-        "timestamp": now.strftime('%Y-%m-%dT%H:%M:%S.%fZ'),
-        "players": snapshots
-    }
+    snapshot_data = {"timestamp": now.strftime("%Y-%m-%dT%H:%M:%S.%fZ"), "players": snapshots}
 
     write_gzip_json(local_path, snapshot_data, verbose=verbose)
 
@@ -257,7 +283,9 @@ def collect_snapshots(all_tags: list[str], verbose: bool = False, monitor: Pipel
     print(f"{SNAPSHOTS} Collected {len(snapshots)} players in {duration:.2f}s")
 
     if monitor:
-        monitor.log_info(f"Snapshot collection complete: {len(snapshots)} players, saved to {local_path}")
+        monitor.log_info(
+            f"Snapshot collection complete: {len(snapshots)} players, saved to {local_path}"
+        )
 
 
 def run(
@@ -275,11 +303,17 @@ def run(
     all_tags = get_all_tracked_tags(verbose=verbose, monitor=monitor)  # once, shared by both modes
 
     if battlelogs:
-        collect_battlelogs(all_tags, verbose=verbose, monitor=monitor, remote_fallback=remote_fallback)
+        collect_battlelogs(
+            all_tags, verbose=verbose, monitor=monitor, remote_fallback=remote_fallback
+        )
     if snapshots:
         collect_snapshots(all_tags, verbose=verbose, monitor=monitor)
 
     duration = time.perf_counter() - t0
     print(f"\n=> Collection complete in {duration:.2f}s")
-    modes = [mode for mode, selected in (("battlelogs", battlelogs), ("snapshots", snapshots)) if selected]
+    modes = [
+        mode
+        for mode, selected in (("battlelogs", battlelogs), ("snapshots", snapshots))
+        if selected
+    ]
     return {"Mode": ", ".join(modes), "Players": len(all_tags), "Duration": f"{duration:.2f}s"}

@@ -16,8 +16,12 @@ from common.pipeline_monitor import PipelineMonitor
 def pipeline_flags() -> argparse.ArgumentParser:
     """The flags every pipeline command takes, as a parent parser for `add_parser(parents=...)`."""
     flags = argparse.ArgumentParser(add_help=False)
-    flags.add_argument("--notify-errors", action="store_true", help="send ntfy notifications on errors")
-    flags.add_argument("--notify-success", action="store_true", help="send ntfy notifications on success")
+    flags.add_argument(
+        "--notify-errors", action="store_true", help="send ntfy notifications on errors"
+    )
+    flags.add_argument(
+        "--notify-success", action="store_true", help="send ntfy notifications on success"
+    )
     return flags
 
 

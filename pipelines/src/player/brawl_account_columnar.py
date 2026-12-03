@@ -41,21 +41,21 @@ class BrawlAccountColumnar(BaseModel):
     player_dict: list[str] = Field(default_factory=list)
 
     # Column arrays (all length = n)
-    timestamp: list[int] =                              Field(default_factory=list)
-    player: list[int] =                                 Field(default_factory=list)
-    trophies: list[int] =                               Field(default_factory=list)
-    highest_trophies: list[int] =                       Field(default_factory=list)
-    win_solo: list[int] =                               Field(default_factory=list)
-    win_duo: list[int] =                                Field(default_factory=list)
-    win_3v3: list[int] =                                Field(default_factory=list)
-    prestiges: list[int] =                              Field(default_factory=list)
-    brawler_count: list[int] =                          Field(default_factory=list)
-    ranked_current_rank: list[Optional[int]] =          Field(default_factory=list)
-    ranked_current_elo: list[Optional[int]] =           Field(default_factory=list)
-    ranked_highest_season_rank: list[Optional[int]] =   Field(default_factory=list)
-    ranked_highest_season_elo: list[Optional[int]] =    Field(default_factory=list)
-    ranked_highest_OAT_rank: list[Optional[int]] =      Field(default_factory=list)
-    ranked_highest_OAT_elo: list[Optional[int]] =       Field(default_factory=list)
+    timestamp: list[int] = Field(default_factory=list)
+    player: list[int] = Field(default_factory=list)
+    trophies: list[int] = Field(default_factory=list)
+    highest_trophies: list[int] = Field(default_factory=list)
+    win_solo: list[int] = Field(default_factory=list)
+    win_duo: list[int] = Field(default_factory=list)
+    win_3v3: list[int] = Field(default_factory=list)
+    prestiges: list[int] = Field(default_factory=list)
+    brawler_count: list[int] = Field(default_factory=list)
+    ranked_current_rank: list[Optional[int]] = Field(default_factory=list)
+    ranked_current_elo: list[Optional[int]] = Field(default_factory=list)
+    ranked_highest_season_rank: list[Optional[int]] = Field(default_factory=list)
+    ranked_highest_season_elo: list[Optional[int]] = Field(default_factory=list)
+    ranked_highest_OAT_rank: list[Optional[int]] = Field(default_factory=list)
+    ranked_highest_OAT_elo: list[Optional[int]] = Field(default_factory=list)
 
     def _get_or_add_index(self, dict_list: list[str], value: str) -> int:
         """Get index of value in dict, add if not present"""
@@ -64,7 +64,7 @@ class BrawlAccountColumnar(BaseModel):
         return dict_list.index(value)
 
     @classmethod
-    def from_brawl_accounts(cls, accounts: list[BrawlAccount]) -> 'BrawlAccountColumnar':
+    def from_brawl_accounts(cls, accounts: list[BrawlAccount]) -> "BrawlAccountColumnar":
         """Convert a list of BrawlAccount instances to columnar format"""
         result = cls()
         for account in accounts:
@@ -100,59 +100,70 @@ class BrawlAccountColumnar(BaseModel):
         Raises:
             ValueError: If the file is not v2 format or a player is missing required fields
         """
-        if not isinstance(snapshot_file, dict) or 'players' not in snapshot_file or 'timestamp' not in snapshot_file:
-            raise ValueError("Snapshot file is not v2 format (expected 'timestamp' and 'players' keys)")
+        if (
+            not isinstance(snapshot_file, dict)
+            or "players" not in snapshot_file
+            or "timestamp" not in snapshot_file
+        ):
+            raise ValueError(
+                "Snapshot file is not v2 format (expected 'timestamp' and 'players' keys)"
+            )
 
-        timestamp = int(datetime.fromisoformat(snapshot_file['timestamp']).timestamp())
+        timestamp = int(datetime.fromisoformat(snapshot_file["timestamp"]).timestamp())
 
-        for raw in snapshot_file['players']:
+        for raw in snapshot_file["players"]:
             try:
-                trophies = raw['trophies']
-                brawlers = raw.get('brawlers', [])
-                ranked = raw.get('ranked') or {}
+                trophies = raw["trophies"]
+                brawlers = raw.get("brawlers", [])
+                ranked = raw.get("ranked") or {}
 
                 self.timestamp.append(timestamp)
-                self.player.append(self._get_or_add_index(self.player_dict, raw['tag']))
+                self.player.append(self._get_or_add_index(self.player_dict, raw["tag"]))
                 self.trophies.append(trophies)
-                self.highest_trophies.append(raw.get('highestTrophies', trophies))
-                self.win_solo.append(raw.get('soloVictories', 0))
-                self.win_duo.append(raw.get('duoVictories', 0))
-                self.win_3v3.append(raw.get('3vs3Victories', 0))
-                self.prestiges.append(sum(b['trophies'] // 1000 for b in brawlers))
+                self.highest_trophies.append(raw.get("highestTrophies", trophies))
+                self.win_solo.append(raw.get("soloVictories", 0))
+                self.win_duo.append(raw.get("duoVictories", 0))
+                self.win_3v3.append(raw.get("3vs3Victories", 0))
+                self.prestiges.append(sum(b["trophies"] // 1000 for b in brawlers))
                 self.brawler_count.append(len(brawlers))
-                self.ranked_current_rank.append(ranked.get('rank'))
-                self.ranked_current_elo.append(ranked.get('elo'))
-                self.ranked_highest_season_rank.append(ranked.get('bestSeasonRank'))
-                self.ranked_highest_season_elo.append(ranked.get('bestSeasonElo'))
-                self.ranked_highest_OAT_rank.append(ranked.get('bestRank'))
-                self.ranked_highest_OAT_elo.append(ranked.get('bestElo'))
+                self.ranked_current_rank.append(ranked.get("rank"))
+                self.ranked_current_elo.append(ranked.get("elo"))
+                self.ranked_highest_season_rank.append(ranked.get("bestSeasonRank"))
+                self.ranked_highest_season_elo.append(ranked.get("bestSeasonElo"))
+                self.ranked_highest_OAT_rank.append(ranked.get("bestRank"))
+                self.ranked_highest_OAT_elo.append(ranked.get("bestElo"))
             except KeyError as e:
-                raise ValueError(f"Failed to parse player {raw.get('tag', 'unknown')}: missing {e}") from e
+                raise ValueError(
+                    f"Failed to parse player {raw.get('tag', 'unknown')}: missing {e}"
+                ) from e
 
             self.n += 1
 
     def validate(self) -> bool:
         """Validate all column arrays have length = n"""
         expected_len = self.n
-        return all(len(col) == expected_len for col in [
-            self.timestamp,
-            self.player,
-            self.trophies,
-            self.highest_trophies,
-            self.win_solo,
-            self.win_duo,
-            self.win_3v3,
-            self.prestiges,
-            self.brawler_count,
-            self.ranked_current_rank,
-            self.ranked_current_elo,
-            self.ranked_highest_season_rank,
-            self.ranked_highest_season_elo,
-            self.ranked_highest_OAT_rank,
-            self.ranked_highest_OAT_elo
-        ])
+        return all(
+            len(col) == expected_len
+            for col in [
+                self.timestamp,
+                self.player,
+                self.trophies,
+                self.highest_trophies,
+                self.win_solo,
+                self.win_duo,
+                self.win_3v3,
+                self.prestiges,
+                self.brawler_count,
+                self.ranked_current_rank,
+                self.ranked_current_elo,
+                self.ranked_highest_season_rank,
+                self.ranked_highest_season_elo,
+                self.ranked_highest_OAT_rank,
+                self.ranked_highest_OAT_elo,
+            ]
+        )
 
-    def merge(self, other: 'BrawlAccountColumnar') -> 'BrawlAccountColumnar':
+    def merge(self, other: "BrawlAccountColumnar") -> "BrawlAccountColumnar":
         """Merge another BrawlAccountColumnar into this one.
 
         Snapshots don't have duplicates (one per day per player), so just
@@ -195,4 +206,5 @@ class BrawlAccountColumnar(BaseModel):
     def to_json(self, indent: int = 2) -> str:
         """Serialize to JSON string"""
         import json
+
         return json.dumps(self.to_dict(), indent=indent)

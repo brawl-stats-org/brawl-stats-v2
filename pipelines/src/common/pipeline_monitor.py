@@ -24,7 +24,7 @@ class PipelineMonitor:
         self,
         log_file: str | Path = PIPELINE_LOG,
         ntfy_topic: str | None = None,
-        ntfy_server: str = "https://ntfy.sh"
+        ntfy_server: str = "https://ntfy.sh",
     ):
         """
         Initialize pipeline monitor (singleton pattern).
@@ -39,7 +39,7 @@ class PipelineMonitor:
 
         self.log_file = Path(log_file)
         self.ntfy_topic = ntfy_topic
-        self.ntfy_server = ntfy_server.rstrip('/')
+        self.ntfy_server = ntfy_server.rstrip("/")
 
         # Setup logging with unique logger name
         self.log_file.parent.mkdir(parents=True, exist_ok=True)
@@ -55,17 +55,13 @@ class PipelineMonitor:
         # File handler: all levels (INFO, WARNING, ERROR)
         file_handler = logging.FileHandler(self.log_file)
         file_handler.setLevel(logging.INFO)
-        file_handler.setFormatter(
-            logging.Formatter('%(asctime)s [%(levelname)s] %(message)s')
-        )
+        file_handler.setFormatter(logging.Formatter("%(asctime)s [%(levelname)s] %(message)s"))
         self.logger.addHandler(file_handler)
 
         # Stream handler: warnings and errors only
         stream_handler = logging.StreamHandler()
         stream_handler.setLevel(logging.WARNING)
-        stream_handler.setFormatter(
-            logging.Formatter('%(asctime)s [%(levelname)s] %(message)s')
-        )
+        stream_handler.setFormatter(logging.Formatter("%(asctime)s [%(levelname)s] %(message)s"))
         self.logger.addHandler(stream_handler)
 
         self._initialized = True
@@ -85,11 +81,7 @@ class PipelineMonitor:
             self.logger.error(traceback.format_exc())
 
     def send_ntfy(
-        self,
-        title: str,
-        message: str,
-        priority: str = "default",
-        tags: list[str] | None = None
+        self, title: str, message: str, priority: str = "default", tags: list[str] | None = None
     ):
         """
         Send ntfy notification.
@@ -112,7 +104,7 @@ class PipelineMonitor:
             if tags:
                 headers["Tags"] = ",".join(tags)
 
-            requests.post(url, data=message.encode('utf-8'), headers=headers, timeout=10)
+            requests.post(url, data=message.encode("utf-8"), headers=headers, timeout=10)
         except Exception as e:
             self.logger.error(f"Failed to send ntfy notification: {e}")
 

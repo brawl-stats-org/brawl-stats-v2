@@ -7,6 +7,7 @@ dir, then compares the two output trees byte-for-byte.
 
 Usage (from repo root): uv run pipelines/scripts/verify_determinism.py [--keep]
 """
+
 import argparse
 import filecmp
 import os
@@ -34,7 +35,10 @@ def run_once(out_dir: Path, seed: str, tz: str) -> None:
     env = {**os.environ, "PYTHONHASHSEED": seed, "TZ": tz}
     proc = subprocess.run(
         [sys.executable, __file__, "--_worker", str(out_dir)],
-        cwd=REPO_ROOT, env=env, capture_output=True, text=True,
+        cwd=REPO_ROOT,
+        env=env,
+        capture_output=True,
+        text=True,
     )
     if proc.returncode != 0:
         print(proc.stdout, proc.stderr, sep="\n")
@@ -47,7 +51,9 @@ def list_files(root: Path) -> set[str]:
 
 def first_diff_offset(a: Path, b: Path) -> int:
     da, db = a.read_bytes(), b.read_bytes()
-    return next((i for i, (x, y) in enumerate(zip(da, db, strict=False)) if x != y), min(len(da), len(db)))
+    return next(
+        (i for i, (x, y) in enumerate(zip(da, db, strict=False)) if x != y), min(len(da), len(db))
+    )
 
 
 def compare(a: Path, b: Path) -> bool:
@@ -64,8 +70,8 @@ def compare(a: Path, b: Path) -> bool:
         fa, fb = a / name, b / name
         if not filecmp.cmp(fa, fb, shallow=False):
             off = first_diff_offset(fa, fb)
-            ctx_a = fa.read_bytes()[max(0, off - 40):off + 40]
-            ctx_b = fb.read_bytes()[max(0, off - 40):off + 40]
+            ctx_a = fa.read_bytes()[max(0, off - 40) : off + 40]
+            ctx_b = fb.read_bytes()[max(0, off - 40) : off + 40]
             print(f"  DIFF {name} @ byte {off}\n    run1: {ctx_a!r}\n    run2: {ctx_b!r}")
             ok = False
 

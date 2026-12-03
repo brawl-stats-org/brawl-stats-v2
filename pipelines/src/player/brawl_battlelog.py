@@ -2,29 +2,37 @@ from pydantic import BaseModel, Field
 from typing import Optional
 from datetime import datetime
 
+
 class BrawlerInBattle(BaseModel):
     """Brawler used in a battle"""
+
     name: str
     power: int = Field(ge=-1, le=11)  # API sometimes returns -1 for unknown
     trophies: int = Field(ge=-1)  # API sometimes returns -1 for unknown
     trophy_change: Optional[int] = None
 
+
 class PlayerBattleLogEntry(BaseModel):
     """Individual player in a battle log entry"""
+
     tag: str
     name: str
     brawlers: list[BrawlerInBattle]  # len=1 normal, len=3 duels
 
+
 class TeamBattleLogEntry(BaseModel):
     """Team information in a battle log entry"""
+
     players: list[PlayerBattleLogEntry]
 
     def contains_player(self, player_tag: str) -> bool:
         """Check if a player is in this team"""
         return any(player.tag.upper() == player_tag.upper() for player in self.players)
 
+
 class BattleLogEntry(BaseModel):
     """Individual battle log entry information"""
+
     battle_time: datetime
 
     battle_type: str  # ranked / soloRanked / friendly / ...
@@ -36,7 +44,9 @@ class BattleLogEntry(BaseModel):
 
     star_player_tag: Optional[str] = None
     winning_team: Optional[TeamBattleLogEntry] = None  # winner or rank 1
-    other_teams: Optional[list[TeamBattleLogEntry]] = None  # ordered by rank (showdown) or just loser (team/duels)
+    other_teams: Optional[list[TeamBattleLogEntry]] = (
+        None  # ordered by rank (showdown) or just loser (team/duels)
+    )
 
     @property
     def battle_key(self) -> tuple[datetime, frozenset[str]]:
@@ -45,9 +55,12 @@ class BattleLogEntry(BaseModel):
         battle_time alone is not unique: distinct battles can start in the same second.
         The participant set tells them apart, and is the same from every perspective.
         """
-        return (self.battle_time, frozenset(player.tag.upper() for player in self.get_all_players()))
+        return (
+            self.battle_time,
+            frozenset(player.tag.upper() for player in self.get_all_players()),
+        )
 
-    def merge(self, other: 'BattleLogEntry') -> 'BattleLogEntry':
+    def merge(self, other: "BattleLogEntry") -> "BattleLogEntry":
         """Merge trophy changes from another battle entry (same battle, different perspective).
 
         Trophy changes are matched per (player, brawler): duels players have 3 brawlers,
@@ -93,79 +106,91 @@ class BattleLogEntry(BaseModel):
         """Serialize to dictionary"""
         data = self.model_dump(exclude_none=True)
         # Convert datetime to ISO string
-        if 'battle_time' in data and isinstance(data['battle_time'], datetime):
-            data['battle_time'] = data['battle_time'].isoformat()
+        if "battle_time" in data and isinstance(data["battle_time"], datetime):
+            data["battle_time"] = data["battle_time"].isoformat()
         return data
 
     def to_json(self, indent: int = 2) -> str:
         """Serialize to JSON string"""
         import json
+
         return json.dumps(self.to_dict(), indent=indent)
 
 
 # Parsing helpers for battlelog transformation
 
+
 def _parse_player(player_raw: dict, trophy_change: int = None) -> PlayerBattleLogEntry:
     """Parse a single player (standard modes)."""
-    brawler_raw = player_raw['brawler']
+    brawler_raw = player_raw["brawler"]
     brawler = BrawlerInBattle(
-        name=brawler_raw['name'],
-        power=brawler_raw['power'],
-        trophies=brawler_raw['trophies'],
+        name=brawler_raw["name"],
+        power=brawler_raw["power"],
+        trophies=brawler_raw["trophies"],
         trophy_change=trophy_change,
     )
 
     return PlayerBattleLogEntry(
-        tag=player_raw['tag'],
-        name=player_raw['name'],
+        tag=player_raw["tag"],
+        name=player_raw["name"],
         brawlers=[brawler],
     )
 
 
 def _parse_duels_player(player_raw: dict) -> PlayerBattleLogEntry:
     """Parse a duels player (has multiple brawlers)."""
-    brawlers_raw = player_raw.get('brawlers', [])
+    brawlers_raw = player_raw.get("brawlers", [])
     brawlers = []
 
     for b_raw in brawlers_raw:
         brawler = BrawlerInBattle(
-            name=b_raw['name'],
-            power=b_raw['power'],
-            trophies=b_raw['trophies'],
-            trophy_change=b_raw.get('trophyChange'),
+            name=b_raw["name"],
+            power=b_raw["power"],
+            trophies=b_raw["trophies"],
+            trophy_change=b_raw.get("trophyChange"),
         )
         brawlers.append(brawler)
 
     return PlayerBattleLogEntry(
-        tag=player_raw['tag'],
-        name=player_raw['name'],
+        tag=player_raw["tag"],
+        name=player_raw["name"],
         brawlers=brawlers,
     )
 
 
-def _parse_team(team_raw: list, trophy_change: int, owner_tag: str = None, owner_tc: int = None) -> TeamBattleLogEntry:
+def _parse_team(
+    team_raw: list, trophy_change: int, owner_tag: str = None, owner_tc: int = None
+) -> TeamBattleLogEntry:
     """Parse a team of players."""
     players = []
     for player_raw in team_raw:
         # For showdown: only owner gets trophyChange
-        tc = owner_tc if owner_tag and player_raw['tag'] == owner_tag else trophy_change
+        tc = owner_tc if owner_tag and player_raw["tag"] == owner_tag else trophy_change
         players.append(_parse_player(player_raw, tc))
     return TeamBattleLogEntry(players=players)
 
 
-def _parse_team_battle(battle: dict, event: dict, battle_time: datetime, mode: str, battle_type: str, map_name: str, owner_tag: str = None) -> BattleLogEntry:
+def _parse_team_battle(
+    battle: dict,
+    event: dict,
+    battle_time: datetime,
+    mode: str,
+    battle_type: str,
+    map_name: str,
+    owner_tag: str = None,
+) -> BattleLogEntry:
     """Parse standard team battle (3v3, 5v5).
 
     battle.trophyChange is the owner's own change, not the team's: teammates' changes differ
     (they depend on each brawler's trophies). Only the owner gets it; other players get theirs
     when their own copy of the battle is merged in (BattleLogEntry.merge).
     """
-    teams_raw = battle.get('teams', [])
-    result = battle.get('result')
+    teams_raw = battle.get("teams", [])
+    result = battle.get("result")
 
     # Determine winner based on result
     # teams[0] is winning team if result == "victory", else teams[1] is winner
-    if result == 'victory':
+    if result == "victory":
         winning_idx = 0
         losing_idx = 1
     else:
@@ -173,22 +198,25 @@ def _parse_team_battle(battle: dict, event: dict, battle_time: datetime, mode: s
         losing_idx = 0
 
     # Parse teams
-    owner_tc = battle.get('trophyChange', 0)
-    all_teams = [_parse_team(team_raw, trophy_change=None, owner_tag=owner_tag, owner_tc=owner_tc) for team_raw in teams_raw]
+    owner_tc = battle.get("trophyChange", 0)
+    all_teams = [
+        _parse_team(team_raw, trophy_change=None, owner_tag=owner_tag, owner_tc=owner_tc)
+        for team_raw in teams_raw
+    ]
 
     winning_team = all_teams[winning_idx] if len(all_teams) > winning_idx else None
     other_teams = [all_teams[losing_idx]] if len(all_teams) > losing_idx else None
 
     # Star player
-    star_player = battle.get('starPlayer')
-    star_player_tag = star_player.get('tag') if star_player else None
+    star_player = battle.get("starPlayer")
+    star_player_tag = star_player.get("tag") if star_player else None
 
     return BattleLogEntry(
         battle_time=battle_time,
         battle_type=battle_type,
         mode=mode,
         map=map_name,
-        duration=battle.get('duration'),
+        duration=battle.get("duration"),
         result=result,
         star_player_tag=star_player_tag,
         winning_team=winning_team,
@@ -196,21 +224,38 @@ def _parse_team_battle(battle: dict, event: dict, battle_time: datetime, mode: s
     )
 
 
-def _parse_showdown_battle(battle: dict, event: dict, battle_time: datetime, mode: str, battle_type: str, map_name: str, owner_tag: str = None) -> BattleLogEntry:
+def _parse_showdown_battle(
+    battle: dict,
+    event: dict,
+    battle_time: datetime,
+    mode: str,
+    battle_type: str,
+    map_name: str,
+    owner_tag: str = None,
+) -> BattleLogEntry:
     """Parse showdown battle (solo/duo/trio)."""
-    trophy_change = battle.get('trophyChange')
+    trophy_change = battle.get("trophyChange")
 
     # Showdown can have 'teams' (duo/trio) or 'players' (solo)
-    if 'teams' in battle:
+    if "teams" in battle:
         # Duo/Trio showdown - teams ranked
-        teams_raw = battle.get('teams', [])
-        all_teams = [_parse_team(team_raw, trophy_change=None, owner_tag=owner_tag, owner_tc=trophy_change)
-                     for team_raw in teams_raw]
+        teams_raw = battle.get("teams", [])
+        all_teams = [
+            _parse_team(team_raw, trophy_change=None, owner_tag=owner_tag, owner_tc=trophy_change)
+            for team_raw in teams_raw
+        ]
     else:
         # Solo showdown - individual players
-        players_raw = battle.get('players', [])
-        all_teams = [[_parse_player(player_raw, trophy_change=trophy_change if player_raw['tag'] == owner_tag else None)]
-                     for player_raw in players_raw]
+        players_raw = battle.get("players", [])
+        all_teams = [
+            [
+                _parse_player(
+                    player_raw,
+                    trophy_change=trophy_change if player_raw["tag"] == owner_tag else None,
+                )
+            ]
+            for player_raw in players_raw
+        ]
         all_teams = [TeamBattleLogEntry(players=team) for team in all_teams]
 
     # Rank 1 is winner, rest in other_teams
@@ -230,17 +275,21 @@ def _parse_showdown_battle(battle: dict, event: dict, battle_time: datetime, mod
     )
 
 
-def _parse_duels_battle(battle: dict, event: dict, battle_time: datetime, mode: str, battle_type: str, map_name: str) -> BattleLogEntry:
+def _parse_duels_battle(
+    battle: dict, event: dict, battle_time: datetime, mode: str, battle_type: str, map_name: str
+) -> BattleLogEntry:
     """Parse duels battle (1v1 with 3 brawlers each)."""
-    players_raw = battle.get('players', [])
-    result = battle.get('result')
+    players_raw = battle.get("players", [])
+    result = battle.get("result")
 
     # Parse both players
-    all_teams = [TeamBattleLogEntry(players=[_parse_duels_player(player_raw)]) for player_raw in players_raw]
+    all_teams = [
+        TeamBattleLogEntry(players=[_parse_duels_player(player_raw)]) for player_raw in players_raw
+    ]
 
     # Determine winner - in duels, typically players[0] is the queried player
     # Use result to determine which team won
-    if result == 'victory':
+    if result == "victory":
         winning_team = all_teams[0] if len(all_teams) > 0 else None
         other_teams = [all_teams[1]] if len(all_teams) > 1 else None
     else:
@@ -252,7 +301,7 @@ def _parse_duels_battle(battle: dict, event: dict, battle_time: datetime, mode: 
         battle_type=battle_type,
         mode=mode,
         map=map_name,
-        duration=battle.get('duration'),
+        duration=battle.get("duration"),
         result=result,
         star_player_tag=None,  # Duels has no star player
         winning_team=winning_team,
@@ -262,35 +311,40 @@ def _parse_duels_battle(battle: dict, event: dict, battle_time: datetime, mode: 
 
 def _parse_battle_item(item: dict, owner_tag: str = None) -> BattleLogEntry:
     """Parse a single battle item from the API response."""
-    battle = item['battle']
-    event = item['event']
+    battle = item["battle"]
+    event = item["event"]
 
     # Parse battle time
-    battle_time = datetime.strptime(item['battleTime'], "%Y%m%dT%H%M%S.%f%z")
+    battle_time = datetime.strptime(item["battleTime"], "%Y%m%dT%H%M%S.%f%z")
 
     # Common fields
-    mode = battle['mode']
-    battle_type = battle.get('type', 'unknown')
-    map_name = event.get('map')
+    mode = battle["mode"]
+    battle_type = battle.get("type", "unknown")
+    map_name = event.get("map")
 
     # Mode-specific parsing
-    if 'rank' in battle:
+    if "rank" in battle:
         # Showdown modes (solo/duo/trio)
-        return _parse_showdown_battle(battle, event, battle_time, mode, battle_type, map_name, owner_tag)
-    elif mode == 'duels':
+        return _parse_showdown_battle(
+            battle, event, battle_time, mode, battle_type, map_name, owner_tag
+        )
+    elif mode == "duels":
         # Duels mode
         return _parse_duels_battle(battle, event, battle_time, mode, battle_type, map_name)
     else:
         # Team modes (3v3, 5v5)
-        return _parse_team_battle(battle, event, battle_time, mode, battle_type, map_name, owner_tag)
+        return _parse_team_battle(
+            battle, event, battle_time, mode, battle_type, map_name, owner_tag
+        )
 
 
 class BattleLog(BaseModel):
     """A collection of battle log entries"""
+
     entries: list[BattleLogEntry] = Field(default_factory=list)
 
     @classmethod
-    def from_api(cls, raw: list, owner_tag: str = None) -> 'BattleLog':
+    def from_api(cls, raw: list, owner_tag: str = None) -> "BattleLog":
         """Create BattleLog from raw API response.
 
         Args:
@@ -314,7 +368,7 @@ class BattleLog(BaseModel):
         return cls(entries=entries)
 
     @classmethod
-    def from_raw_battlelog_v1(cls, raw: list, owner_tag: str = None) -> 'BattleLog':
+    def from_raw_battlelog_v1(cls, raw: list, owner_tag: str = None) -> "BattleLog":
         """Create BattleLog from raw battlelog file (v1 storage format - per-player).
 
         Args:
@@ -330,7 +384,7 @@ class BattleLog(BaseModel):
         return cls.from_api(raw, owner_tag)
 
     @classmethod
-    def from_raw_battlelog(cls, raw: dict) -> 'BattleLog':
+    def from_raw_battlelog(cls, raw: dict) -> "BattleLog":
         """Create BattleLog from raw battlelog file (v2 storage format - daily).
 
         Args:
@@ -359,7 +413,7 @@ class BattleLog(BaseModel):
         return result
 
     @classmethod
-    def from_stored(cls, data: dict) -> 'BattleLog':
+    def from_stored(cls, data: dict) -> "BattleLog":
         """Create BattleLog from stored JSON format.
 
         Args:
@@ -368,17 +422,17 @@ class BattleLog(BaseModel):
         Returns:
             New BattleLog instance
         """
-        entries_data = data.get('entries', [])
+        entries_data = data.get("entries", [])
         entries = []
         for entry_dict in entries_data:
             # Parse datetime from ISO string if needed
-            if 'battle_time' in entry_dict and isinstance(entry_dict['battle_time'], str):
-                entry_dict['battle_time'] = datetime.fromisoformat(entry_dict['battle_time'])
+            if "battle_time" in entry_dict and isinstance(entry_dict["battle_time"], str):
+                entry_dict["battle_time"] = datetime.fromisoformat(entry_dict["battle_time"])
             entries.append(BattleLogEntry(**entry_dict))
         return cls(entries=entries)
 
     @classmethod
-    def from_entries(cls, entries: list[BattleLogEntry]) -> 'BattleLog':
+    def from_entries(cls, entries: list[BattleLogEntry]) -> "BattleLog":
         """Create BattleLog from list of BattleLogEntry objects.
 
         Args:
@@ -389,7 +443,7 @@ class BattleLog(BaseModel):
         """
         return cls(entries=entries)
 
-    def merge(self, other: 'BattleLog') -> 'BattleLog':
+    def merge(self, other: "BattleLog") -> "BattleLog":
         """Merge another BattleLog into this one, matching entries by battle_key.
 
         Args:
@@ -430,4 +484,5 @@ class BattleLog(BaseModel):
     def to_json(self, indent: int = 2) -> str:
         """Serialize to JSON string"""
         import json
+
         return json.dumps(self.to_dict(), indent=indent)
