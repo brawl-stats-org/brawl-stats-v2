@@ -22,10 +22,10 @@ ROLL_COLUMNS = {
 def reward_entry(dump: Dump, row: dict, tickets: int) -> dict:
     entry = {
         "id": row["id"],
-        "name":  row["Name"],
+        "name": row["Name"],
         "type": row["TypeName"],
         "tickets": tickets,
-        "amount": { "min": row["AmountMin"], "max": row["AmountMax"] },
+        "amount": {"min": row["AmountMin"], "max": row["AmountMax"]},
         "premium": row["InPremiumDraw"],
     }
     if row.get("TypeValue"):
