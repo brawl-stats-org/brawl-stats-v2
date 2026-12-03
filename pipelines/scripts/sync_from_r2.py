@@ -18,7 +18,7 @@ from enum import Enum
 from pathlib import Path
 
 from common import storage
-from upload_to_r2 import HISTORY_INDEX_KEY, HISTORY_PREFIX, REFERENCE_PREFIX
+from reference.core.paths import HISTORY_INDEX_KEY, HISTORY_PREFIX, REFERENCE_PREFIX
 
 DATA_ROOT = Path("data")
 

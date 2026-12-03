@@ -9,7 +9,7 @@ from sync_from_r2 import (
     list_local_files,
     synced_prefix,
 )
-from upload_to_r2 import HISTORY_INDEX_KEY, HISTORY_PREFIX, REFERENCE_PREFIX
+from reference.core.paths import HISTORY_INDEX_KEY, HISTORY_PREFIX, REFERENCE_PREFIX
 
 BATTLELOG = "raw/battlelogs/2026-11-20.json.gz"
 SNAPSHOT = "raw/snapshots/2026-11-20.json.gz"

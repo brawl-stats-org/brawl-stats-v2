@@ -1,24 +1,30 @@
-"""Filesystem layout of the repository."""
+"""Where the reference pipeline reads and writes, built from the common roots.
 
-from pathlib import Path
+Raw data stays named by its source (`brawlify`), derived data by its domain.
+"""
 
-ROOT = Path(__file__).resolve().parents[4]
+from common import paths
 
-DATA = ROOT / "data" / "raw" / "brawlify"
+DATA = paths.RAW / "brawlify"
 """Layer [1]: the raw BrawlAPI dump. Written by `fetch` only."""
 
 CSV = DATA / "csv"
 HISTORY = DATA / "history"
+HISTORY_INDEX = HISTORY / "index.json"
 ETAGS = DATA / "etags.json"
 
-DERIVED = ROOT / "data" / "reference"
+DERIVED = paths.REFERENCE
 """Layer [2]: every file here is served to the front, and nothing else is."""
 
-BUILD = ROOT / "data" / "build" / "brawlify"
+BUILD = paths.BUILD / "brawlify"
 """Intermediates read by other steps, never served."""
 
-INPUTS = ROOT / "pipelines" / "inputs" / "reference"
+INPUTS = paths.INPUTS / "reference"
 """Hand-written, versioned inputs."""
 
 REVIEW = INPUTS / "review"
 LITERALS = INPUTS / "literals.json"
+
+REFERENCE_PREFIX = paths.remote_prefix(DERIVED)
+HISTORY_PREFIX = paths.remote_prefix(HISTORY)
+HISTORY_INDEX_KEY = paths.remote_key(HISTORY_INDEX)
