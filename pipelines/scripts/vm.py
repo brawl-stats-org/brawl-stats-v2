@@ -3,13 +3,19 @@ import sys
 import os
 import time
 import argparse
+import io
 import subprocess
+from datetime import datetime, timezone
 from dotenv import load_dotenv
 from common.paths import ENV
 from common import storage
 from common.pipeline_monitor import PipelineMonitor
 
 load_dotenv(ENV)
+
+
+def now_utc() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
 
 
 def run_command(
@@ -194,7 +200,7 @@ def run_collection(args: argparse.Namespace, monitor: PipelineMonitor) -> int:
                 print(skip_upload_msg)
 
         duration = time.perf_counter() - t0
-        print(f"\n=> VM pipeline complete in {duration:.2f}s\n")
+        print(f"\n=> Collection and artifacts complete in {duration:.2f}s\n")
 
         # Success notification (only if enabled)
         if args.notify_success:
@@ -279,11 +285,23 @@ def main():
     ntfy_topic = os.getenv("NTFY_TOPIC") if args.notify_errors or args.notify_success else None
     monitor = PipelineMonitor(ntfy_topic=ntfy_topic)
 
-    exit_code = run_collection(args, monitor) if args.battlelogs or args.snapshots else 0
-    if args.reference:
-        exit_code = max(exit_code, run_reference(args, monitor))
+    steps = [name for name in ("battlelogs", "snapshots", "reference") if getattr(args, name)]
+    print(f"=== VM run {now_utc()}: {', '.join(steps)} ===")
+    t0 = time.perf_counter()
+    exit_code = 1
+    try:
+        exit_code = run_collection(args, monitor) if args.battlelogs or args.snapshots else 0
+        if args.reference:
+            exit_code = max(exit_code, run_reference(args, monitor))
+    finally:
+        result = "complete" if exit_code == 0 else "FAILED"
+        print(f"\n=> VM run {result} at {now_utc()}, in {time.perf_counter() - t0:.2f}s\n")
     return exit_code
 
 
 if __name__ == "__main__":
+    # Cron sends stdout to a file, where Python buffers it: without this, these lines land
+    # after the output of the steps, which run as separate processes and write straight away.
+    if isinstance(sys.stdout, io.TextIOWrapper):
+        sys.stdout.reconfigure(line_buffering=True)
     sys.exit(main())
