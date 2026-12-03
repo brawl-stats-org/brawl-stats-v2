@@ -59,8 +59,15 @@ class ComparisonResult:
     r2: FileInfo | None
 
     @property
+    def known(self) -> FileInfo:
+        """The local side, else the R2 side: a file is always on at least one of them."""
+        info = self.local or self.r2
+        assert info is not None
+        return info
+
+    @property
     def path(self) -> str:
-        return self.local.path if self.local else self.r2.path
+        return self.known.path
 
 
 def format_size(size_bytes: int) -> str:
@@ -228,19 +235,18 @@ def print_results(results: list[ComparisonResult], skipped: list[str], verbose: 
 
             print(f"\n{status.value} ({len(status_results)}):")
             max_path_len = max(len(res.path) for res in status_results)
-            max_size_fmt_len = max(
-                len(format_size((res.local or res.r2).size)) for res in status_results
-            )
+            max_size_fmt_len = max(len(format_size(res.known.size)) for res in status_results)
             for res in status_results:
                 if status == DiffStatus.MISSING:
                     print(
-                        f"    {res.path:<{max_path_len}}  R2: {format_size(res.r2.size):<{max_size_fmt_len}} ({res.r2.mtime})"
+                        f"    {res.path:<{max_path_len}}  R2: {format_size(res.known.size):<{max_size_fmt_len}} ({res.known.mtime})"
                     )
                 elif status == DiffStatus.EXTRA:
                     print(
-                        f"    {res.path:<{max_path_len}}  Local: {format_size(res.local.size):<{max_size_fmt_len}} ({res.local.mtime})"
+                        f"    {res.path:<{max_path_len}}  Local: {format_size(res.known.size):<{max_size_fmt_len}} ({res.known.mtime})"
                     )
                 elif status == DiffStatus.DIFFERENT:
+                    assert res.local and res.r2
                     print(
                         f"    {res.path:<{max_path_len}}  Local: {format_size(res.local.size):<{max_size_fmt_len}} | R2: {format_size(res.r2.size)}"
                     )
