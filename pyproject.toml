@@ -53,3 +53,7 @@ ignore = ["E402", "E501"]
 testpaths = ["pipelines/tests"]
 # regenerate_golden.py imports test_golden.py; tests import the scripts.
 pythonpath = ["pipelines/tests/reference", "pipelines/scripts"]
+
+[tool.coverage.report]
+# Empty files (__init__.py) count 0 lines either way: hide their rows.
+skip_empty = true

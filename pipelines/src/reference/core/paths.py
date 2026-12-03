@@ -19,6 +19,9 @@ DERIVED = paths.REFERENCE
 BUILD = paths.BUILD / "brawlify"
 """Intermediates read by other steps, never served."""
 
+TEST = paths.DATA / "test" / "brawlify"
+"""Dump versions pinned for the tests, rebuilt from the history. Never served."""
+
 INPUTS = paths.INPUTS / "reference"
 """Hand-written, versioned inputs."""
 

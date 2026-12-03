@@ -70,6 +70,17 @@ def cmd_literals(args: argparse.Namespace) -> None:
         literals.scale(args.card, args.token, args.number, args.why)
 
 
+def cmd_history(args: argparse.Namespace) -> None:
+    from pathlib import Path
+
+    from reference.core import log, paths
+    from reference.fetch.history import checkout
+
+    log.header("history checkout", args.run_name)
+    count = checkout(paths.HISTORY, args.run_name, Path(args.out))
+    log.done(f"{count} files written to {args.out}")
+
+
 def parser() -> argparse.ArgumentParser:
     locales = Dump().locales()
     root = argparse.ArgumentParser(
@@ -136,6 +147,17 @@ def parser() -> argparse.ArgumentParser:
         sub.add_argument("number", type=float, metavar=number)
         sub.add_argument("--why")
     literals.set_defaults(run=cmd_literals)
+
+    history = commands.add_parser("history", help="past dump versions archived by fetch")
+    history_actions = history.add_subparsers(dest="action", required=True)
+    history_checkout = history_actions.add_parser(
+        "checkout", help="rebuild the dump as of one run of data/raw/brawlify/history/"
+    )
+    history_checkout.add_argument(
+        "run_name", metavar="RUN", help="a run name from history/index.json"
+    )
+    history_checkout.add_argument("out", metavar="OUT", help="directory to write the dump into")
+    history.set_defaults(run=cmd_history)
     return root
 
 
