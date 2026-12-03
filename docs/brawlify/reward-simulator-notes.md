@@ -71,7 +71,7 @@ Unknown or player-dependent:
 
 No server: the frontend only reads static files from the R2 CDN, so the simulator runs
 in the browser as pure functions.
-- Pipeline (#104): `brawlify derive` writes `data/reference/reward_odds.json`
+- Pipeline (#104): `brawlify derive` writes `data/reference/reward_containers.json` and `reward_rolls.json`
   (normalized odds per container, fallbacks, `MultiDropCount`, premium flag, dump date).
   Python also checks the odds (pytest).
 - Simulator (#105): framework-free TS module in `web/sim/`, the only copy of the rules.

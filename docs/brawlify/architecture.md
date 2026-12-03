@@ -63,7 +63,8 @@ Modifiers need the walker only through `ctx.walker`, so there is no cycle.
 
 1. `tokens` — resolves every description token of the corpus -> `data/build/brawlify/tokens.json`
 2. entity steps — `brawler_stats`, `brawler_kits`, `buffies`, `prices` (3 files),
-   `gears`, `maps` (2 files) -> `data/reference/`
+   `gears`, `maps` (2 files), `reward_odds` (`reward_containers`, `reward_rolls`)
+   -> `data/reference/`
 3. one `tid <locale>` step per locale — translates every TID referenced by the
    artifacts of step 2 (any top-level key ending in `tid`) and substitutes tokens
 
@@ -81,6 +82,12 @@ the golden tests use it without writing anything.
 - **No module-level mutable state.** The pipeline owns its counters; literal use is
   tracked on the `Resolver` instance.
 - **`Dump` objects are shared.** Every step reads the same parsed tables. Never mutate them.
+- **A served artifact is a list of dicts.** `texts.referenced_tids` walks every served
+  payload as `for entry in payload: entry.items()`, so a dict payload (e.g.
+  `{"rolls": [...], "containers": [...]}`) crashes the `tid` steps. Two related lists
+  are two artifacts from the same `build()` (`reward_odds.py` returns
+  `reward_containers` and `reward_rolls`). Only top-level keys of an entry are scanned
+  for TIDs: a TID nested deeper is not translated.
 - **Behaviour changes are separate from refactors.** A refactor keeps `pytest` green
   byte for byte; an intended output change regenerates the goldens in its own commit.
 
@@ -94,5 +101,5 @@ the golden tests use it without writing anything.
 | a card's `<VALUEn>` | `tokens/recipes.py` `RECIPES`; reasoning in `docs/brawlify/tokens/recipe-notes.md` |
 | a `<!path>` the csv answers wrongly | `tokens/recipes.py` `OVERRIDES` |
 | a number the csv does not hold | `brawlify literals set` (last resort, `docs/brawlify/tokens/literals.md`) |
-| a new artifact | a `derive/` module with `build()`, registered in `pipeline.ENTITY_STEPS` |
+| a new artifact | a `derive/` module with `build()` returning lists (see Rules), registered in `pipeline.ENTITY_STEPS` |
 | a new command | `cli.py` |
