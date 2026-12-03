@@ -54,4 +54,4 @@ A wrong value is usually found in this order:
 - `pipelines/inputs/reference/review/*.done` (in-game measurements) and
   `pipelines/inputs/reference/literals.json`: versioned, never regenerated.
 - `data/raw/brawlify/history/`: archived dumps, they exist nowhere upstream. Git-ignored,
-  backed up to R2 `raw/brawlify/history/` (add-only) by `vm.py --brawlify --upload-r2`.
+  backed up to R2 `raw/brawlify/history/` (add-only) by `vm.py --reference --upload-r2`.

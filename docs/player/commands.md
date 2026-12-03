@@ -41,7 +41,7 @@ The crontab (`docs/VM_DEPLOYMENT.md`) runs `pipelines/scripts/vm.py`:
 
 ```
 */30 * * * *   vm.py --battlelogs --upload-r2 --notify-errors    (skipped during hour 21)
-0 21 * * *     vm.py --battlelogs --snapshots --brawlify --upload-r2 --notify-errors
+0 21 * * *     vm.py --battlelogs --snapshots --reference --upload-r2 --notify-errors
 ```
 
 So battlelogs are collected every 30 minutes, and snapshots once a day at 21:00 UTC, in

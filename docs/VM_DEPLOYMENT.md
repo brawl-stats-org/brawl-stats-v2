@@ -19,7 +19,7 @@ vm.py
   ├─> player fetch --battlelogs [--remote-fallback]   then  player upload --battlelogs
   ├─> player fetch --snapshots                        then  player upload --snapshots
   ├─> player derive                                   then  player upload --artifacts
-  └─> reference fetch/derive  # Reference data (--brawlify), runs even if collection failed
+  └─> reference fetch/derive  # Reference data (--reference), runs even if collection failed
         └─> reference upload  # (--upload-r2)
 ```
 
@@ -60,8 +60,8 @@ The checkout is `/home/ubuntu/brawl-stats-v2-git` (a git clone of `main`; the cr
 # Battlelogs every 30 minutes, except 21:xx (the daily run covers it)
 */30 * * * * [ $(date +\%H) -ne 21 ] && cd /home/ubuntu/brawl-stats-v2-git && uv run pipelines/scripts/vm.py --battlelogs --upload-r2 --notify-errors >> /home/ubuntu/cron-v2.log 2>&1
 
-# Daily battlelogs + snapshots + Brawlify reference data at 21:00 UTC
-0 21 * * * cd /home/ubuntu/brawl-stats-v2-git && uv run pipelines/scripts/vm.py --battlelogs --snapshots --brawlify --upload-r2 --notify-errors >> /home/ubuntu/cron-v2.log 2>&1
+# Daily battlelogs + snapshots + reference data at 21:00 UTC
+0 21 * * * cd /home/ubuntu/brawl-stats-v2-git && uv run pipelines/scripts/vm.py --battlelogs --snapshots --reference --upload-r2 --notify-errors >> /home/ubuntu/cron-v2.log 2>&1
 
 # Deploy: fast-forward to origin/deploy between collection runs
 25,55 * * * * /home/ubuntu/brawl-stats-v2-git/pipelines/scripts/vm_deploy.sh >> /home/ubuntu/cron-v2.log 2>&1
@@ -105,7 +105,7 @@ ssh -i ~/Downloads/ssh-key-2026-03-14.key ubuntu@129.151.245.132 'crontab -l'
 ### Required Environment Variables
 
 `/home/ubuntu/brawl-stats-v2-git/.env` (git-ignored: recreating the checkout means copying
-it over). Template: `.env.template`. `vm.py` and the `player` commands read it from the
+it over). Template: `.env.template`. `vm.py` and every pipeline command (`player`, `reference`) read it from the
 repository root, whatever the working directory.
 
 ```bash
@@ -161,7 +161,7 @@ uv run pipelines/scripts/vm.py [FLAGS]
 At least one:
   --battlelogs         Collect battlelogs
   --snapshots          Collect snapshots
-  --brawlify           Fetch and derive the Brawlify reference data (last, even if collection failed)
+  --reference          Fetch and derive the reference data (BrawlAPI dump), even if collection failed
 
 Optional:
   --upload-r2          Upload raw files and artifacts to R2 (off by default)
@@ -185,9 +185,9 @@ uv run pipelines/scripts/vm.py --battlelogs -v
 uv run pipelines/scripts/vm.py --battlelogs --upload-r2 --notify-errors
 ```
 
-**Full pipeline (snapshots + battlelogs + Brawlify), as the daily run:**
+**Full pipeline (snapshots + battlelogs + reference), as the daily run:**
 ```bash
-uv run pipelines/scripts/vm.py --battlelogs --snapshots --brawlify --upload-r2 --notify-errors
+uv run pipelines/scripts/vm.py --battlelogs --snapshots --reference --upload-r2 --notify-errors
 ```
 
 **Manual trigger from local machine:**

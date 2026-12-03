@@ -25,7 +25,7 @@ Everything goes through one CLI: `uv run reference <command>`.
 exit code. The other commands are interactive tools: their exceptions surface as plain
 tracebacks.
 
-On the VM, `vm.py --brawlify --upload-r2` runs `fetch`, `derive`, then `upload --execute`:
+On the VM, `vm.py --reference --upload-r2` runs `fetch`, `derive`, then `upload --execute`:
 `data/reference/` is mirrored to `reference/`, and new archives of
 `data/raw/brawlify/history/` are copied to `raw/brawlify/history/` (add-only, the index
 last).

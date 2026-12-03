@@ -216,13 +216,13 @@ def run_collection(args: argparse.Namespace, monitor: PipelineMonitor) -> int:
         return 1
 
 
-def run_brawlify(args: argparse.Namespace, monitor: PipelineMonitor) -> int:
+def run_reference(args: argparse.Namespace, monitor: PipelineMonitor) -> int:
     """Fetch the Brawlify dump, derive the reference data, then upload both. Returns the exit code.
 
     Independent of collection: runs even if collection failed. With --upload-r2, uploads
     data/reference/ and the new dump archives.
     """
-    print("\n=== Brawlify reference data ===")
+    print("\n=== Reference data ===")
     steps = [(["uv", "run", "reference", command], f"Reference {command}") for command in ("fetch", "derive")]
     if args.upload_r2:
         upload = ["uv", "run", "reference", "upload", "--execute"]
@@ -245,7 +245,7 @@ def main():
     parser = argparse.ArgumentParser(description="VM orchestrator for Brawl Stars data pipeline")
     parser.add_argument("--battlelogs", action="store_true", help="Collect battlelogs")
     parser.add_argument("--snapshots", action="store_true", help="Collect snapshots")
-    parser.add_argument("--brawlify", action="store_true", help="Fetch and derive the Brawlify reference data, even if collection failed")
+    parser.add_argument("--reference", action="store_true", help="Fetch and derive the reference data (BrawlAPI dump), even if collection failed")
     parser.add_argument("-v", "--verbose", action="store_true", help="Verbose output")
     parser.add_argument("--notify-errors", action="store_true", help="Send ntfy notifications on errors")
     parser.add_argument("--notify-success", action="store_true", help="Send ntfy notifications on success")
@@ -253,8 +253,8 @@ def main():
     args = parser.parse_args()
 
     # Validate at least one mode specified
-    if not args.battlelogs and not args.snapshots and not args.brawlify:
-        print("Error: Specify --battlelogs, --snapshots and/or --brawlify")
+    if not args.battlelogs and not args.snapshots and not args.reference:
+        print("Error: Specify --battlelogs, --snapshots and/or --reference")
         parser.print_help()
         return 1
 
@@ -263,8 +263,8 @@ def main():
     monitor = PipelineMonitor(ntfy_topic=ntfy_topic)
 
     exit_code = run_collection(args, monitor) if args.battlelogs or args.snapshots else 0
-    if args.brawlify:
-        exit_code = max(exit_code, run_brawlify(args, monitor))
+    if args.reference:
+        exit_code = max(exit_code, run_reference(args, monitor))
     return exit_code
 
 
