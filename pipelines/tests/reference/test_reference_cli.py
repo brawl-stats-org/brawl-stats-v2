@@ -1,0 +1,112 @@
+"""`uv run reference ...`: every documented command (docs/reference/commands.md) reaches
+its own function, and the pipeline commands follow the common.cli contract."""
+
+import sys
+
+import pytest
+
+from common import cli as common_cli
+from reference import cli
+
+
+class FakeDump:
+    """The parser only asks the dump for its locales."""
+
+    def locales(self) -> list[str]:
+        return ["en", "fr"]
+
+
+class SilentMonitor:
+    def __init__(self, ntfy_topic: str | None = None):
+        pass
+
+    def log_info(self, message: str):
+        pass
+
+    def log_error(self, message: str, error: Exception | None = None):
+        pass
+
+
+@pytest.fixture(autouse=True)
+def no_dump(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr(cli, "Dump", FakeDump)
+
+
+def parse(*argv: str):
+    return cli.parser().parse_args(argv)
+
+
+# E3.1, E3.2: one row per command of docs/reference/commands.md
+@pytest.mark.parametrize(
+    ("argv", "handler", "pipeline"),
+    [
+        (["fetch", "--full"], "cmd_fetch", True),
+        (["derive", "fr"], "cmd_derive", True),
+        (["upload", "--execute"], "cmd_upload", True),
+        (["review", "shelly", "--positional"], "cmd_review", False),
+        (["review", "--check"], "cmd_review", False),
+        (["trace", "TID_X_DESC", "card.Value"], "cmd_trace", False),
+        (["coverage"], "cmd_coverage", False),
+        (["check-texts", "en"], "cmd_check_texts", False),
+        (["literals", "list"], "cmd_literals", False),
+        (["literals", "set", "Card", "VALUE1", "50", "--why", "x"], "cmd_literals", False),
+        (["literals", "scale", "Card", "VALUE1", "1.5"], "cmd_literals", False),
+        (["history", "checkout", "2026-11-13T151935Z", "out"], "cmd_history", False),
+    ],
+)
+def test_each_command_reaches_its_function(argv, handler, pipeline):
+    args = parse(*argv)
+    assert args.run is getattr(cli, handler)
+    assert args.pipeline is pipeline
+
+
+def test_history_checkout_arguments_do_not_shadow_the_dispatch():
+    """Regression: a positional named `run` once replaced args.run, the function to call."""
+    args = parse("history", "checkout", "2026-11-13T151935Z", "out")
+    assert (args.run_name, args.out) == ("2026-11-13T151935Z", "out")
+    assert callable(args.run)
+
+
+# E3.3
+def test_upload_is_a_dry_run_unless_execute():
+    assert parse("upload").execute is False
+    assert parse("upload", "--execute").execute is True
+
+
+# E3.4
+def test_derive_rejects_an_unknown_locale():
+    with pytest.raises(SystemExit):
+        parse("derive", "xx")
+
+
+def test_pipeline_commands_take_the_notification_flags():
+    args = parse("fetch", "--notify-errors", "--notify-success")
+    assert (args.notify_errors, args.notify_success) == (True, True)
+
+
+# E3.5
+def test_a_failing_pipeline_command_exits_1(monkeypatch: pytest.MonkeyPatch):
+    def broken(args, monitor):
+        raise RuntimeError("BrawlAPI down")
+
+    monkeypatch.setattr(cli, "cmd_fetch", broken)
+    monkeypatch.setattr(common_cli, "PipelineMonitor", SilentMonitor)
+    monkeypatch.setattr(sys, "argv", ["reference", "fetch"])
+    assert cli.main() == 1
+
+
+def test_a_successful_pipeline_command_exits_0(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr(cli, "cmd_derive", lambda args, monitor: {"Steps": 9})
+    monkeypatch.setattr(common_cli, "PipelineMonitor", SilentMonitor)
+    monkeypatch.setattr(sys, "argv", ["reference", "derive"])
+    assert cli.main() == 0
+
+
+def test_a_failing_interactive_tool_raises(monkeypatch: pytest.MonkeyPatch):
+    def broken(args):
+        raise ValueError("unknown run")
+
+    monkeypatch.setattr(cli, "cmd_history", broken)
+    monkeypatch.setattr(sys, "argv", ["reference", "history", "checkout", "nope", "out"])
+    with pytest.raises(ValueError, match="unknown run"):
+        cli.main()

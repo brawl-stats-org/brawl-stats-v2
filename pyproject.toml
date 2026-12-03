@@ -38,7 +38,7 @@ pythonVersion = "3.14"
 venvPath = "."
 venv = ".venv"
 # Tests import the scripts, regenerate_golden.py imports test_golden.py.
-extraPaths = ["pipelines/scripts", "pipelines/tests/reference"]
+extraPaths = ["pipelines/scripts", "pipelines/tests", "pipelines/tests/reference"]
 strictParameterNoneValue = false
 reportOptionalMemberAccess = "warning"
 
@@ -52,7 +52,7 @@ ignore = ["E402", "E501"]
 [tool.pytest.ini_options]
 testpaths = ["pipelines/tests"]
 # regenerate_golden.py imports test_golden.py; tests import the scripts.
-pythonpath = ["pipelines/tests/reference", "pipelines/scripts"]
+pythonpath = ["pipelines/tests", "pipelines/tests/reference", "pipelines/scripts"]
 
 [tool.coverage.report]
 # Empty files (__init__.py) count 0 lines either way: hide their rows.
