@@ -19,6 +19,14 @@ def cmd_derive(args: argparse.Namespace, monitor: PipelineMonitor) -> dict[str, 
     return run(args.locales or DEFAULT_LOCALES)
 
 
+def cmd_upload(args: argparse.Namespace, monitor: PipelineMonitor) -> dict[str, str | int]:
+    from reference import upload
+
+    if not args.execute:
+        print("[DRY-RUN MODE] Use --execute to actually upload\n")
+    return upload.run(dry_run=not args.execute, verbose=args.verbose, monitor=monitor)
+
+
 def cmd_review(args: argparse.Namespace) -> None:
     from reference.core import log
     from reference.tools import review
@@ -87,6 +95,15 @@ def parser() -> argparse.ArgumentParser:
         "locales", nargs="*", choices=locales, metavar="LOCALE", help="default: fr en"
     )
     derive.set_defaults(run=cmd_derive)
+
+    upload = commands.add_parser(
+        "upload",
+        parents=[flags],
+        help="send data/reference/ and new dump archives to remote storage (dry run by default)",
+    )
+    upload.add_argument("--execute", action="store_true", help="actually upload")
+    upload.add_argument("-v", "--verbose", action="store_true", help="verbose output")
+    upload.set_defaults(run=cmd_upload)
 
     review = commands.add_parser(
         "review", help="write pipelines/inputs/reference/review/<brawler>.txt, or --check them"
