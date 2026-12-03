@@ -1,0 +1,155 @@
+[
+  {
+    "draw": "winGames",
+    "containers": [
+      {
+        "id": 71000000,
+        "name": "RareStar",
+        "tickets": 50
+      },
+      {
+        "id": 71000001,
+        "name": "SuperRareStar",
+        "tickets": 28
+      },
+      {
+        "id": 71000002,
+        "name": "EpicStar",
+        "tickets": 15
+      },
+      {
+        "id": 71000003,
+        "name": "MythicStar",
+        "tickets": 5
+      },
+      {
+        "id": 71000004,
+        "name": "LegendaryStar",
+        "tickets": 2
+      }
+    ],
+    "totalTickets": 100
+  },
+  {
+    "draw": "collab",
+    "containers": [
+      {
+        "id": 71000008,
+        "name": "RareCollabDrop",
+        "tickets": 50
+      },
+      {
+        "id": 71000009,
+        "name": "SuperRareCollabDrop",
+        "tickets": 25
+      },
+      {
+        "id": 71000010,
+        "name": "EpicCollabDrop",
+        "tickets": 16
+      },
+      {
+        "id": 71000011,
+        "name": "MythicCollabDrop",
+        "tickets": 6
+      },
+      {
+        "id": 71000012,
+        "name": "LegendaryCollabDrop",
+        "tickets": 3
+      }
+    ],
+    "totalTickets": 100
+  },
+  {
+    "draw": "present",
+    "collabId": 7,
+    "containers": [
+      {
+        "id": 71000021,
+        "name": "RarePresentDrop",
+        "tickets": 40
+      },
+      {
+        "id": 71000022,
+        "name": "SuperRarePresentDrop",
+        "tickets": 25
+      },
+      {
+        "id": 71000023,
+        "name": "EpicPresentDrop",
+        "tickets": 20
+      },
+      {
+        "id": 71000024,
+        "name": "MythicPresentDrop",
+        "tickets": 10
+      },
+      {
+        "id": 71000025,
+        "name": "LegendaryPresentDrop",
+        "tickets": 5
+      }
+    ],
+    "totalTickets": 100
+  },
+  {
+    "draw": "collab",
+    "collabId": 8,
+    "containers": [
+      {
+        "id": 71000026,
+        "name": "SplitterRare",
+        "tickets": 35
+      },
+      {
+        "id": 71000027,
+        "name": "SplitterSuperRare",
+        "tickets": 22
+      },
+      {
+        "id": 71000028,
+        "name": "SplitterEpic",
+        "tickets": 2
+      },
+      {
+        "id": 71000029,
+        "name": "SplitterMythic",
+        "tickets": 1
+      }
+    ],
+    "totalTickets": 60
+  },
+  {
+    "draw": "winGames",
+    "group": "SPLITTING_STAR",
+    "containers": [
+      {
+        "id": 71000036,
+        "name": "SuperRareSplittingStar",
+        "tickets": 52
+      },
+      {
+        "id": 71000037,
+        "name": "EpicSplittingStar",
+        "tickets": 28
+      },
+      {
+        "id": 71000038,
+        "name": "MythicSplittingStar",
+        "tickets": 12
+      },
+      {
+        "id": 71000039,
+        "name": "LegendarySplittingStar",
+        "tickets": 6
+      },
+      {
+        "id": 71000040,
+        "name": "UltraSplittingStar",
+        "tickets": 2
+      }
+    ],
+    "totalTickets": 100
+  }
+]
