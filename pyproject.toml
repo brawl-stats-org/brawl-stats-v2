@@ -1,7 +1,7 @@
 [project]
-name = "brawl"
+name = "brawl-stats"
 version = "0.1.0"
-description = "Add your description here"
+description = "Pipelines feeding the Brawl Stats site: player data from the official Brawl Stars API, reference data from the BrawlAPI dump."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
