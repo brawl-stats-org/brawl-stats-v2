@@ -48,3 +48,31 @@ class History:
         self._entry["files"] = sorted(self.archived)
         self._entry["generatedAt"] = sorted(self.generated_at)
         write_atomic(self.index_path, json.dumps(self.index, indent=2).encode("utf-8"))
+
+
+def files_at(index: dict, run_name: str) -> dict[str, str]:
+    """For each file, the run holding its version as of `run_name`: the latest run at or
+    before it that archived the file. Raises ValueError if `run_name` is not in the index.
+
+    The index records additions and changes, never removals: a file dropped from the dump
+    still appears in every later version.
+    """
+    files: dict[str, str] = {}
+    for run in sorted(index["runs"], key=lambda r: r["run"]):
+        for label in run["files"]:
+            files[label] = run["run"]
+        if run["run"] == run_name:
+            break
+    else:
+        raise ValueError(f"unknown run {run_name!r}")
+    return files
+
+
+def checkout(root: Path, run_name: str, out: Path) -> int:
+    """Rebuilds the dump as of `run_name` from the history at `root` into `out`, with the
+    layout of data/raw/brawlify/. Returns the number of files written."""
+    index = json.loads((root / "index.json").read_text(encoding="utf-8"))
+    files = files_at(index, run_name)
+    for label, source in files.items():
+        write_atomic(out / label, gzip.decompress((root / source / f"{label}.gz").read_bytes()))
+    return len(files)
