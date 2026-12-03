@@ -31,7 +31,7 @@ On the VM, `vm.py --reference --upload-r2` runs `fetch`, `derive`, then `upload 
 `data/raw/brawlify/history/` are copied to `raw/brawlify/history/` (add-only, the index
 last).
 
-`uv run pytest` runs the tests. The golden tests need `data/raw/brawlify/` (they skip without it).
+`uv run pytest` runs the tests, on a pinned dump version: "Tests" in `architecture.md`.
 
 ## Where the numbers stand (2026-11-12)
 

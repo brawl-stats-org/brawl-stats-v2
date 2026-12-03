@@ -11,7 +11,7 @@ serves: `docs/README.md`.
   (`commands.md`).
 - Package layout, pipeline order, where to add things: `architecture.md`.
 - Every other doc: `README.md`.
-- Stack: Python >=3.12, `uv`, `httpx`; dev: `ruff`, `pytest`.
+- Stack: Python 3.14, `uv`, `httpx`; dev: `ruff`, `basedpyright`, `pytest`.
 
 ## Code conventions
 

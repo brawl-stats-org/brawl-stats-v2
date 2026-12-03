@@ -3,14 +3,15 @@
 ## Layers
 
 ```
-data/raw/reference/      [1] raw BrawlAPI dump. Written by `reference fetch` only. Git-ignored.
-data/build/reference/    intermediates read by other steps, never served. Git-ignored.
+data/raw/brawlify/      [1] raw BrawlAPI dump. Written by `reference fetch` only. Git-ignored.
+data/build/brawlify/    intermediates read by other steps, never served. Git-ignored.
 data/reference/         [2] what the front receives, and only that. Git-ignored, served from R2
                         (`reference/`).
+data/test/brawlify/     the dump version pinned for the tests (see Tests). Git-ignored.
 pipelines/inputs/reference/   hand-written inputs: review/*.done, literals.json. Versioned.
 ```
 
-`data/reference/` is fully regenerable from `data/raw/reference/` with `reference derive`.
+`data/reference/` is fully regenerable from `data/raw/brawlify/` with `reference derive`.
 Entities carry IDs and TIDs, never text; the resolved text lives in `tid.<locale>.json`.
 A number is computed in exactly one place. Its expected content for the current dump is
 versioned as a test fixture in `pipelines/tests/reference/golden/derived/`.
@@ -25,12 +26,12 @@ pipelines/src/reference/
     paths.py        layout below the `common.paths` roots, remote prefixes
     log.py          terminal output (header / done / warn / fail / progress)
     store.py        JSON read, canonical serialisation, atomic write
-    dump.py         Dump: read-only, cached access to data/raw/reference/; cdn_url()
+    dump.py         Dump: read-only, cached access to data/raw/brawlify/; cdn_url()
     game.py         shared game facts: MetaType, kit kinds, colour tags, buffie owners
   fetch/
     http.py         conditional GET, CDN listing
     schema.py       column changes between two /v2/raw payloads
-    history.py      data/raw/reference/history/ archive and its index
+    history.py      data/raw/brawlify/history/ archive and its index
     run.py          FetchRun: download, archive, write, report
   tokens/           description token engine (docs/reference/tokens/engine.md)
     primitives.py   Unresolved, Roots/Tables, cell helpers. Leaf module.
@@ -51,8 +52,26 @@ pipelines/tests/reference/
   test_golden.py    byte-for-byte regression on golden/ (derived/, corpus, tokens) + review answers
   test_walker.py    engine unit tests on synthetic tables
   test_fetch.py     schema diff and history archive
+  test_history.py   rebuilding a past dump version from the history
+  pinned.py         the dump version the tests run on (TEST_RUN), rebuilt on first use
   regenerate_golden.py  rewrites golden/ after an intended output change
 ```
+
+## Tests
+
+The tests that need the dump (goldens, review answers, reward odds) run on one pinned
+version, `TEST_RUN` in `pipelines/tests/reference/pinned.py`: a run of R2's history,
+add-only, so it never changes. Local runs and CI use the same data.
+
+On first use, `pinned_dump()` rebuilds it into `data/test/brawlify/<run>/` with
+`history checkout`: from the local history when it has the run, otherwise from the history
+downloaded from R2. Without the run locally and without R2 credentials, those tests skip.
+In CI, a read-only R2 token comes from the repo secrets and the dump is cached by the pin.
+
+**Bumping the version** is its own PR: set `TEST_RUN` to the new run, regenerate the
+goldens (`regenerate_golden.py`), review the diff. The in-game review answers
+(`review/*.done`) describe one version of the game: update them in the same PR, so the
+pin, the goldens and the answers always agree.
 
 Imports only go downward: `cli` -> `tools` / `derive` / `fetch` -> `tokens` -> `core`.
 Inside `tokens`: `walker` -> `modifiers`, `virtual_reads` -> `schema`, `primitives`.
@@ -62,7 +81,7 @@ Modifiers need the walker only through `ctx.walker`, so there is no cycle.
 
 `derive/pipeline.py` runs, in order:
 
-1. `tokens` — resolves every description token of the corpus -> `data/build/reference/tokens.json`
+1. `tokens` — resolves every description token of the corpus -> `data/build/brawlify/tokens.json`
 2. entity steps — `brawler_stats`, `brawler_kits`, `buffies`, `prices` (3 files),
    `gears`, `maps` (2 files), `reward_odds` (`reward_containers`, `reward_rolls`)
    -> `data/reference/`
