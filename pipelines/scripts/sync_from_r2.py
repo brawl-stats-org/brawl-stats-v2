@@ -7,7 +7,8 @@ Only the prefixes in SYNCED_PREFIXES are synced; any other key (e.g. a leftover
 `artifacts-backup-*/`) is skipped and reported.
 
 Comparison: size for .gz files (their R2 ETag never matches a local hash), size + MD5 otherwise.
-Output: grouped by prefix, then status (MISSING -> EXTRA -> DIFFERENT -> EQUAL).
+Output: grouped by prefix, then status (MISSING -> EXTRA -> DIFFERENT -> EQUAL), at most
+10 files per status unless --all.
 """
 
 import argparse
@@ -30,6 +31,9 @@ SYNCED_PREFIXES = (
     REFERENCE_PREFIX,
 )
 """R2 prefixes mirrored under data/, in display order."""
+
+DEFAULT_LIMIT = 10
+"""Files listed per status in each prefix (and skipped keys) unless --all."""
 
 
 class DiffStatus(Enum):
@@ -196,11 +200,29 @@ def skipped_summary(skipped: list[str]) -> str:
     return f"skipped {len(skipped)} R2 keys outside the synced prefixes"
 
 
-def print_results(results: list[ComparisonResult], skipped: list[str], verbose: bool = False):
+def capped[T](items: list[T], limit: int | None) -> tuple[list[T], int]:
+    """The first `limit` items (all of them if None), and how many were left out."""
+    if limit is None:
+        return items, 0
+    return items[:limit], max(len(items) - limit, 0)
+
+
+def print_hidden(hidden: int):
+    if hidden:
+        print(f"    ... and {hidden} more")
+
+
+def print_results(
+    results: list[ComparisonResult],
+    skipped: list[str],
+    verbose: bool = False,
+    limit: int | None = DEFAULT_LIMIT,
+):
     """
     Print comparison results grouped by prefix, then status.
 
-    Within each prefix: MISSING -> EXTRA -> DIFFERENT -> EQUAL (if verbose)
+    Within each prefix: MISSING -> EXTRA -> DIFFERENT -> EQUAL (if verbose).
+    Each list shows at most `limit` files (all if None); the headers keep the full counts.
     """
     groups: dict[str, list[ComparisonResult]] = {}
     for result in results:
@@ -234,9 +256,10 @@ def print_results(results: list[ComparisonResult], skipped: list[str], verbose: 
                 continue
 
             print(f"\n{status.value} ({len(status_results)}):")
-            max_path_len = max(len(res.path) for res in status_results)
-            max_size_fmt_len = max(len(format_size(res.known.size)) for res in status_results)
-            for res in status_results:
+            shown, hidden = capped(status_results, limit)
+            max_path_len = max(len(res.path) for res in shown)
+            max_size_fmt_len = max(len(format_size(res.known.size)) for res in shown)
+            for res in shown:
                 if status == DiffStatus.MISSING:
                     print(
                         f"    {res.path:<{max_path_len}}  R2: {format_size(res.known.size):<{max_size_fmt_len}} ({res.known.mtime})"
@@ -252,13 +275,16 @@ def print_results(results: list[ComparisonResult], skipped: list[str], verbose: 
                     )
                 elif status == DiffStatus.EQUAL:
                     print(f"    {res.path}")
+            print_hidden(hidden)
 
     if skipped:
         summary = skipped_summary(skipped)
         print(f"\n{summary[0].upper()}{summary[1:]}")
         if verbose:
-            for key in skipped:
+            shown_keys, hidden = capped(skipped, limit)
+            for key in shown_keys:
                 print(f"    {key}")
+            print_hidden(hidden)
 
 
 def download_files(to_download: list[FileInfo], data_root: Path = DATA_ROOT):
@@ -288,6 +314,11 @@ def main():
         action="store_true",
         help="Show EQUAL files and skipped R2 keys in output",
     )
+    parser.add_argument(
+        "--all",
+        action="store_true",
+        help=f"List every file (default: at most {DEFAULT_LIMIT} per status in each prefix)",
+    )
 
     args = parser.parse_args()
     dry_run = not args.execute
@@ -310,7 +341,7 @@ def main():
         print(f"{line} ({skipped_summary(skipped)})" if skipped else line)
         return
 
-    print_results(results, skipped, verbose=verbose)
+    print_results(results, skipped, verbose=verbose, limit=None if args.all else DEFAULT_LIMIT)
 
     if dry_run:
         print("\n[DRY RUN] Use --execute to actually download files")
