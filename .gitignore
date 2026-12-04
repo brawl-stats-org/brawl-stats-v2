@@ -48,6 +48,8 @@ htmlcov/
 .cache
 nosetests.xml
 coverage.xml
+# mutmut's working copy (pipelines/setup.cfg)
+/.mutants/
 *.cover
 *.py.cover
 .hypothesis/
