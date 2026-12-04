@@ -1,6 +1,6 @@
 # 0003: Player artifact format
 
-- **Status**: Proposed
+- **Status**: Accepted
 - **Date**: 2026-12-04
 - **Deciders**: Louis, Lucas
 - **Implemented by**: #128, #129, #130 (epic #125)
