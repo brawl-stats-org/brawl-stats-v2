@@ -70,7 +70,26 @@ def run_command(
         return False
 
 
-def run_collection(args: argparse.Namespace, monitor: PipelineMonitor) -> int:
+def check_r2(args: argparse.Namespace, monitor: PipelineMonitor) -> bool:
+    """R2 preflight. Returns False, after a warning, if R2 is unreachable.
+
+    R2 down must not block collection (API only returns recent battles, a skipped run loses data),
+    so the run degrades to local-only: no R2 fallback in collection, no uploads.
+    """
+    try:
+        storage.check_connection()
+        return True
+    except Exception as e:
+        msg = f"R2 unreachable, running local-only (no R2 fallback, no uploads): {e}"
+        print(f"Warning: {msg}")
+        if args.notify_errors:
+            monitor.notify_warning("R2 Unreachable", f"Script: vm.py\n{msg}")
+        else:
+            monitor.log_warning(msg)
+        return False
+
+
+def run_collection(args: argparse.Namespace, monitor: PipelineMonitor, r2_available: bool) -> int:
     """Collect, upload and generate artifacts. Returns the exit code."""
     try:
         monitor.log_info("VM orchestrator started")
@@ -78,21 +97,6 @@ def run_collection(args: argparse.Namespace, monitor: PipelineMonitor) -> int:
 
         # Track what was collected
         collected = []
-
-        # --- R2 preflight ---
-        # R2 down must not block collection (API only returns recent battles, a skipped run loses data),
-        # so degrade to local-only: no R2 fallback in collection, no uploads
-        r2_available = True
-        try:
-            storage.check_connection()
-        except Exception as e:
-            r2_available = False
-            msg = f"R2 unreachable, running local-only (no R2 fallback, no uploads): {e}"
-            print(f"Warning: {msg}")
-            if args.notify_errors:
-                monitor.notify_warning("R2 Unreachable", f"Script: vm.py\n{msg}")
-            else:
-                monitor.log_warning(msg)
 
         upload_r2 = args.upload_r2 and r2_available
         skip_upload_msg = (
@@ -224,18 +228,18 @@ def run_collection(args: argparse.Namespace, monitor: PipelineMonitor) -> int:
         return 1
 
 
-def run_reference(args: argparse.Namespace, monitor: PipelineMonitor) -> int:
+def run_reference(args: argparse.Namespace, monitor: PipelineMonitor, r2_available: bool) -> int:
     """Fetch the Brawlify dump, derive the reference data, then upload both. Returns the exit code.
 
-    Independent of collection: runs even if collection failed. With --upload-r2, uploads
-    data/reference/ and the new dump archives.
+    Independent of collection: runs even if collection failed. With --upload-r2 and R2
+    reachable, uploads data/reference/ and the new dump archives.
     """
     print("\n=== Reference data ===")
     steps = [
         (["uv", "run", "reference", command], f"Reference {command}")
         for command in ("fetch", "derive")
     ]
-    if args.upload_r2:
+    if args.upload_r2 and r2_available:
         upload = ["uv", "run", "reference", "upload", "--execute"]
         if args.verbose:
             upload.append("-v")
@@ -290,9 +294,11 @@ def main():
     t0 = time.perf_counter()
     exit_code = 1
     try:
-        exit_code = run_collection(args, monitor) if args.battlelogs or args.snapshots else 0
+        r2_available = check_r2(args, monitor)
+        collect = args.battlelogs or args.snapshots
+        exit_code = run_collection(args, monitor, r2_available) if collect else 0
         if args.reference:
-            exit_code = max(exit_code, run_reference(args, monitor))
+            exit_code = max(exit_code, run_reference(args, monitor, r2_available))
     finally:
         result = "complete" if exit_code == 0 else "FAILED"
         print(f"\n=> VM run {result} at {now_utc()}, in {time.perf_counter() - t0:.2f}s\n")
