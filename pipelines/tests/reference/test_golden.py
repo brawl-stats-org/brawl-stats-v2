@@ -1,12 +1,14 @@
 """Byte-for-byte regression against the committed fixtures in golden/.
 
-golden/derived/ is the expected served output for the dump in data/raw/brawlify/.
+golden/derived/ is the expected served output for the pinned dump (pinned.py).
 After an intended change, regenerate the goldens and review their diff:
 `uv run python pipelines/tests/reference/regenerate_golden.py`.
 """
 
 import json
+import sys
 from pathlib import Path
+from typing import Literal
 
 import pytest
 
@@ -34,7 +36,17 @@ def corpus_snapshot(dump) -> str:
     return json.dumps({"candidates": rows, "fired": fired}, indent=1, ensure_ascii=False)
 
 
-@pytest.fixture(scope="module")
+def artifacts_scope(fixture_name: str, config: pytest.Config) -> Literal["function", "module"]:
+    """Per test under mutmut, per module otherwise.
+
+    For each mutant, mutmut reruns only the tests that called the mutated code. A build shared
+    by the module is credited to its first test only, so the golden of each artifact would
+    never run against a mutant of the code that produces it.
+    """
+    return "function" if "mutmut" in sys.modules else "module"
+
+
+@pytest.fixture(scope=artifacts_scope)
 def artifacts(dump) -> dict:
     built = {}
     for _, step_artifacts, _ in build_all(dump, DEFAULT_LOCALES):

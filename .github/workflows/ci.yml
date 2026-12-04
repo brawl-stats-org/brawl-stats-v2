@@ -56,19 +56,31 @@ jobs:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_READONLY_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_READONLY_SECRET_ACCESS_KEY }}
           R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
-        run: uv run pytest -q --cov=pipelines/src --cov-report=term
-      # Coverage is reported, not enforced (yet).
+        # Scope (source, omitted files) and branch coverage come from [tool.coverage.run].
+        run: uv run pytest -q --cov --cov-report=term
+      # Per package (docs/decisions/0004-testing-policy.md). Total counts lines and branches
+      # together: the number fail_under checks. Reported, not enforced yet (#120).
       - name: Coverage report
         run: |
+          row() {
+            uv run coverage json -q "${@:2}" -o /dev/stdout | jq -r --arg name "$1" '.totals |
+              "| \($name) | \(100 * .covered_lines / .num_statements | round)% "
+              + "| \(100 * .covered_branches / .num_branches | round)% | \(.percent_covered_display)% |"'
+          }
           {
             echo "## Coverage"
             echo
-            if [ -z "${{ secrets.R2_ENDPOINT }}" ]; then
-              echo "No R2 secrets: the reference tests skipped, so this is lower than a local run."
-              echo
-            fi
-            uv run coverage report --format=markdown --sort=cover
+            echo "| package | lines | branches | total |"
+            echo "|---|---:|---:|---:|"
+            for package in common reference player; do
+              row "$package" --include="pipelines/src/$package/*"
+            done
+            row scripts --include="pipelines/scripts/*"
+            row "**all**"
           } > coverage.md
+          if [ -z "${{ secrets.R2_ENDPOINT }}" ]; then
+            printf '\n> No R2 secrets: the reference tests skipped, so this is lower than a local run.\n' >> coverage.md
+          fi
           cat coverage.md >> "$GITHUB_STEP_SUMMARY"
       - name: Coverage comment
         if: github.event_name == 'pull_request'

@@ -133,6 +133,8 @@ class FetchRun:
                     self.history.generated_at.add(payload["metadata"]["generatedAt"])
                 self.commit(local, path.split("/")[0], payload)
 
+        # The index once more, for the generatedAt dates of tables that did not change.
+        self.history.write_index()
         # Last: a crash before this only costs re-downloading files next run.
         write_atomic(paths.ETAGS, json.dumps(self.etags, indent=2, sort_keys=True).encode("utf-8"))
 
@@ -152,7 +154,6 @@ def run(full: bool = False) -> dict[str, str | int]:
 
     history = fetch.history
     if history.archived:
-        history.write_index()
         log.done(f"history  {len(history.archived)} files archived in {history.run_name}")
     else:
         log.done("history  nothing archived")

@@ -19,6 +19,7 @@ reference = "reference.cli:main"
 [dependency-groups]
 dev = [
     "basedpyright>=1.40.2",
+    "mutmut>=3.10.0",
     "pytest>=9.1.1",
     "pytest-cov>=7.1.0",
     "ruff>=0.16.6",
@@ -38,7 +39,7 @@ pythonVersion = "3.14"
 venvPath = "."
 venv = ".venv"
 # Tests import the scripts, regenerate_golden.py imports test_golden.py.
-extraPaths = ["pipelines/scripts", "pipelines/tests/reference"]
+extraPaths = ["pipelines/scripts", "pipelines/tests", "pipelines/tests/reference"]
 strictParameterNoneValue = false
 reportOptionalMemberAccess = "warning"
 
@@ -52,7 +53,23 @@ ignore = ["E402", "E501"]
 [tool.pytest.ini_options]
 testpaths = ["pipelines/tests"]
 # regenerate_golden.py imports test_golden.py; tests import the scripts.
-pythonpath = ["pipelines/tests/reference", "pipelines/scripts"]
+pythonpath = ["pipelines/tests", "pipelines/tests/reference", "pipelines/scripts"]
+
+# What is tested, what is not and why: docs/decisions/0004-testing-policy.md.
+# The files left out here are left out of mutation testing too (pipelines/setup.cfg).
+[tool.coverage.run]
+source = ["pipelines/src", "pipelines/scripts"]
+branch = true
+omit = [
+    "pipelines/src/common/mem_profiling.py",
+    "pipelines/src/reference/core/log.py",
+    "pipelines/src/reference/tools/check_texts.py",
+    "pipelines/src/reference/tools/coverage.py",
+    "pipelines/src/reference/tools/trace.py",
+    "pipelines/scripts/battlelog_v1_to_v2_raw.py",
+    "pipelines/scripts/snapshot_v1_to_v2_raw.py",
+    "pipelines/scripts/verify_determinism.py",
+]
 
 [tool.coverage.report]
 # Empty files (__init__.py) count 0 lines either way: hide their rows.
