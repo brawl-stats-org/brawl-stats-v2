@@ -2,6 +2,8 @@
 conditional GETs, what gets archived, write order, the report."""
 
 import json
+import re
+import time
 from pathlib import Path
 
 import httpx
@@ -78,14 +80,24 @@ def raw(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 def api(monkeypatch: pytest.MonkeyPatch) -> FakeApi:
     fake = FakeApi()
     real_client = httpx.Client
-    monkeypatch.setattr(
-        run_module.httpx,
-        "Client",
-        lambda **kw: real_client(transport=httpx.MockTransport(fake), **kw),
-    )
-    # A run is named after the second it starts: hand out distinct names to back-to-back runs.
+
+    def client(**kw):
+        assert kw.get("timeout"), "without a timeout, a stuck server hangs the VM run"
+        return real_client(transport=httpx.MockTransport(fake), **kw)
+
+    monkeypatch.setattr(run_module.httpx, "Client", client)
+
+    # A run is named after the second it starts: hand out distinct names to back-to-back runs,
+    # after checking the real name has the shape `history checkout RUN` and pinned.py use.
     names = iter(f"2026-12-0{day}T210000Z" for day in range(1, 10))
-    monkeypatch.setattr(run_module.time, "strftime", lambda fmt, t=None: next(names))
+    real_strftime = time.strftime
+
+    def strftime(fmt, t=None):
+        assert t is not None, "a run name from local time"
+        assert re.fullmatch(r"\d{4}-\d\d-\d\dT\d{6}Z", real_strftime(fmt, t))
+        return next(names)
+
+    monkeypatch.setattr(run_module.time, "strftime", strftime)
     return fake
 
 
@@ -115,6 +127,9 @@ def test_first_fetch_writes_and_archives_everything(raw: Path, api: FakeApi):
     assert sorted(run["files"]) == sorted([*files, "csv/csv_logic/cards.json"])
     assert run["generatedAt"] == ["2026-10-03"]
     assert (stats["Files"], stats["New"], stats["Changed"]) == (6, 6, 0)
+    assert stats["Schema changes"] == "none"
+    assert re.fullmatch(r"\d+\.\ds", str(stats["Duration"]))
+    assert float(str(stats["Duration"])[:-1]) < 60
     assert json.loads((raw / "cdn.json").read_text()) == {"files": ["brawlers/1.png"]}
 
 
@@ -225,5 +240,5 @@ def test_etags_are_written_last(raw: Path, api: FakeApi, monkeypatch: pytest.Mon
 
 def test_a_truncated_cdn_listing_fails_instead_of_hiding_images(raw: Path, api: FakeApi):
     api.cdn_truncated = True
-    with pytest.raises(RuntimeError, match="truncated"):
+    with pytest.raises(RuntimeError, match="CDN tree truncated by GitHub"):
         run_module.run()
