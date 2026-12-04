@@ -59,6 +59,8 @@ pipelines/tests/reference/
 
 ## Tests
 
+What is tested, what is not, and how it is measured: `docs/decisions/0004-testing-policy.md`.
+
 The tests that need the dump (goldens, review answers, reward odds) run on one pinned
 version, `TEST_RUN` in `pipelines/tests/reference/pinned.py`: a run of R2's history,
 add-only, so it never changes. Local runs and CI use the same data.
