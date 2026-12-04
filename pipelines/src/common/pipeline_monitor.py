@@ -78,7 +78,7 @@ class PipelineMonitor:
         """Log error message with optional exception traceback"""
         self.logger.error(message)
         if exc:
-            self.logger.error(traceback.format_exc())
+            self.logger.error("".join(traceback.format_exception(exc)).rstrip())
 
     def send_ntfy(
         self, title: str, message: str, priority: str = "default", tags: list[str] | None = None
