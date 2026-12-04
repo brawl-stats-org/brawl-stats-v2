@@ -7,6 +7,7 @@ from sync_from_r2 import (
     compare_files,
     files_to_download,
     list_local_files,
+    print_results,
     synced_prefix,
 )
 from reference.core.paths import HISTORY_INDEX_KEY, HISTORY_PREFIX, REFERENCE_PREFIX
@@ -107,6 +108,44 @@ def test_brawlify_local_files_keyed_like_r2(tmp_path):
     (tmp_path / REFERENCE).parent.mkdir(parents=True)
     (tmp_path / REFERENCE).write_text("{}")
     assert set(list_local_files(tmp_path)) == {ARCHIVE, REFERENCE}
+
+
+def missing_days(count: int) -> list[str]:
+    return [f"raw/battlelogs/2026-11-{day:02}.json.gz" for day in range(1, count + 1)]
+
+
+def printed_paths(capsys, keys: list[str], **kwargs) -> list[str]:
+    results, skipped = compare_files({}, {key: info(key) for key in keys})
+    print_results(results, skipped, **kwargs)
+    return [line.split()[0] for line in capsys.readouterr().out.splitlines() if line[:4] == "    "]
+
+
+def test_lists_capped_at_ten_per_status(capsys):
+    days = missing_days(12)
+    assert printed_paths(capsys, days) == days[:10] + ["..."]
+
+
+def test_hidden_count_printed(capsys):
+    results, skipped = compare_files({}, {key: info(key) for key in missing_days(12)})
+    print_results(results, skipped)
+    out = capsys.readouterr().out
+    assert "MISSING (12):" in out
+    assert "    ... and 2 more" in out
+
+
+def test_no_cap_lists_everything(capsys):
+    days = missing_days(12)
+    assert printed_paths(capsys, days, limit=None) == days
+
+
+def test_no_hidden_line_at_the_cap(capsys):
+    days = missing_days(10)
+    assert printed_paths(capsys, days) == days
+
+
+def test_skipped_keys_capped_too(capsys):
+    backups = [f"artifacts-backup-{n:02}/battlelog_core.json" for n in range(12)]
+    assert printed_paths(capsys, backups, verbose=True) == backups[:10] + ["..."]
 
 
 def test_history_index_downloaded_last():
