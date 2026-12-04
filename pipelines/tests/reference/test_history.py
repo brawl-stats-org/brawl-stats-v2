@@ -4,8 +4,9 @@ import gzip
 import json
 
 import pytest
+from fake_s3 import FakeS3
 
-from reference.fetch.history import checkout, files_at
+from reference.fetch.history import checkout, download, files_at
 
 INDEX = {
     "runs": [
@@ -31,7 +32,7 @@ def test_files_at_later_run_keeps_unchanged_files_from_earlier_runs():
 
 
 def test_files_at_unknown_run_raises():
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="unknown run '2026-11-20T000000Z'"):
         files_at(INDEX, "2026-11-20T000000Z")
 
 
@@ -55,3 +56,17 @@ def test_checkout_writes_each_file_from_the_right_run(tmp_path):
     assert (out / "a.json").read_bytes() == b'{"v": 2}'
     assert (out / "csv" / "b.json").read_bytes() == b'{"b": 1}'
     assert (out / "c.json").read_bytes() == b'{"c": 2}'
+
+
+def test_download_copies_the_remote_history_laid_out_like_the_local_one(s3: FakeS3, tmp_path):
+    """The recovery path: R2's history is the only copy of past dump versions."""
+    s3.objects = {
+        "raw/brawlify/history/index.json": b"{}",
+        "raw/brawlify/history/2026-11-13T151935Z/csv/b.json.gz": b"gz",
+        "raw/brawlify/cards.json": b"not history",
+    }
+    dest = tmp_path / "history"
+    assert download(dest) == 2
+    assert (dest / "index.json").read_bytes() == b"{}"
+    assert (dest / "2026-11-13T151935Z" / "csv" / "b.json.gz").read_bytes() == b"gz"
+    assert sorted(p.name for p in dest.iterdir()) == ["2026-11-13T151935Z", "index.json"]
