@@ -120,14 +120,16 @@ Three things make mutmut work here, all set up already:
 
 A full run: 7 082 mutants, ~2.5 minutes on 16 cores.
 
-## Measured on 2026-12-03
+## Measured on 2026-12-04
 
-| package | lines | branches | mutation score | mutants without a test |
-|---|---:|---:|---:|---:|
-| common | 75% | 67% | 76% | 136 |
-| reference | 88% | 79% | 83% | 333 |
-| player | 27% | 14% | 76% | 2 755 |
-| scripts | 32% | 20% | not mutated | |
+Coverage from CI on #133, mutation from a full local run on 2026-12-03.
+
+| package | lines | branches | total | mutation score | mutants without a test |
+|---|---:|---:|---:|---:|---:|
+| common | 75% | 67% | 74% | 76% | 136 |
+| reference | 88% | 79% | 86% | 83% | 333 |
+| player | 27% | 14% | 24% | 76% | 2 755 |
+| scripts | 22% | 12% | 19% | not mutated | |
 
 ## Alternatives considered
 
