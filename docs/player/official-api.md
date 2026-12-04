@@ -24,20 +24,55 @@ Tags go in the URL encoded: `#` becomes `%23`.
 
 ### GET /players/{tag}
 
-`{tag, name, nameColor, icon, trophies, highestTrophies, expLevel, 3vs3Victories,
-soloVictories, duoVictories, club: {tag, name}, brawlers: [...], ...}`, plus the ranked
-fields (`rankedElo`, `rankedRank`, `highestSeasonRankedElo`, `highestAllTimeRankedElo`, ...)
-and newer ones the pipeline does not read yet (`fame`, `totalPrestigeLevel`, ...).
+One player's profile, with every brawler they own. The tables below list every field, the
+first raw snapshot that has it, and how often it changes: the share of snapshots where the
+value differs from the player's previous snapshot. Measured on 2026-12-04 over all raw
+snapshots (2,949 player snapshots, 1,681 brawler histories).
+
+Before 2026-05-09, snapshots were collected by v1, which kept fewer fields: "since
+2026-05-09" means "since v2 collects", not "since the API has it".
+
+| field | since | changes |
+|---|---|---|
+| `tag` | 2026-03-14 | never |
+| `name` | 2026-03-14 | 1 time in total |
+| `trophies`, `highestTrophies` | 2026-03-14 | 50 to 53% |
+| `3vs3Victories` | 2026-03-14 | 55% |
+| `soloVictories`, `duoVictories` | 2026-03-14 | 8% |
+| `expLevel` | 2026-03-14 | 8% |
+| `expPoints` | 2026-05-09 | 56% |
+| `fame` (a number), `fameTierName` | 2026-09-05 | 34%, 2% |
+| `rankedElo`, `rankedRank`, `rankedRankName` | 2026-05-09 | 8 to 14% |
+| `highestSeasonRankedElo`, `highestSeasonRankedRank`, `highestSeasonRankedRankName` | 2026-05-09 | 8 to 13% |
+| `highestAllTimeRankedElo`, `highestAllTimeRankedRank`, `highestAllTimeRankedRankName` | 2026-05-09 | under 0.5% |
+| `rankedSeasonId` | 2026-05-09 | 5% |
+| `totalPrestigeLevel` | 2026-05-09 | 7% |
+| `icon: {id}`, `nameColor`, `club: {tag, name}` | 2026-05-09 | under 0.5% |
+| `bestRoboRumbleTime`, `bestTimeAsBigBrawler`, `isQualifiedFromChampionshipChallenge` | 2026-05-09 | never so far |
+| `bestBossFightSpeedrunTimes: [{difficulty, difficultyName, bestTimeInSeconds, event}]` | 2026-05-22 | present in 122 snapshots only |
+| `brawlers: [...]` | 2026-03-14 | |
+
+The `*RankName` fields repeat the matching rank number as text, and `fameTierName` the
+`fame` tier.
 
 A brawler:
 
-- `id, name, power, trophies, highestTrophies, rank, prestigeLevel, skin,
-  currentWinStreak, maxWinStreak`
-- `gadgets: [{id, name}]`, at most 2
-- `starPowers: [{id, name}]`, at most 2
-- `hyperCharges: [{id, name}]`, at most 1
-- `buffies: {gadget, starPower, hyperCharge}`, booleans
-- `gears: [{id, name, level}]`
+| field | since | changes |
+|---|---|---|
+| `id` | 2026-05-09 | never |
+| `name` | 2026-03-14 | on a rename (see the quirks) |
+| `trophies`, `highestTrophies` | 2026-03-14 | 2.3%, 1.7% |
+| `power`, `rank`, `prestigeLevel` | 2026-03-14 | 0.1 to 0.3% |
+| `gadgets: [{id, name}]`, at most 2 | 2026-03-14 | 0.1% |
+| `starPowers: [{id, name}]`, at most 2 | 2026-03-14 | 0.1% |
+| `hyperCharges: [{id, name}]`, at most 1 | 2026-03-14 | 0.1% |
+| `gears: [{id, name, level}]` | 2026-03-14 | 0.2% |
+| `buffies: {gadget, starPower, hyperCharge}`, booleans | 2026-05-09 | 0.1% |
+| `skin: {id, name}` | 2026-05-09 | 0.4% |
+| `currentWinStreak`, `maxWinStreak` | 2026-05-09 | 1.5%, 0.3% |
+
+Most brawler values change in fewer than 1 snapshot in 100: a brawler's history is long
+runs of the same value.
 
 ### GET /players/{tag}/battlelog
 
@@ -83,9 +118,21 @@ the mode.
 - `players: [...]`, `result`, `type: null`, no `trophyChange`
 - `event.mode` can be `"unknown"` while `battle.mode` holds the real mode
 
-A player in a battle: `{tag, name, brawler: {id, name, power, trophies}, stats: {...}}`.
-`stats` (kills, deaths, damage dealt and taken, healing, a mode stat) is recent and not
-read by the pipeline yet.
+**Boss fights** have `battle.level: {id, name}`, the difficulty.
+
+A player in a battle: `{tag, name, brawler: {id, name, power, trophies}}`, with `trophies`
+the brawler's trophies before the battle. A battle says nothing about builds or skins:
+those are only in snapshots.
+
+Two fields appeared on 2026-11-11:
+
+- `stats: {kills, deaths, damageDealt, damageTaken, healing, modeStat: {type, value}}`, on
+  **every player of the battle, both teams**, in 3v3 and 5v5 team modes (about 98% of
+  those battles). None in showdown, boss fights or gun game. `modeStat.type` follows the
+  mode: `goals` (brawl ball, hockey), `safeDamage` (heist), `hotZoneTime`, `bountyStars`,
+  `gemsHeld`; knockout, siege and wipeout have none.
+- `bannedBrawler: {id, name}` on each player, in solo ranked (`type: "soloRanked"`) only:
+  the brawler that player banned.
 
 ## Quirks
 
@@ -107,7 +154,8 @@ tag back in the profile, but battles list the real one. Real tags never contain 
 - `event.map` can be `null` (4 battles out of 9,149 in the last 30 days of raw data).
 - `battle.type` can be `null` (PvE).
 - `gadgets`, `starPowers`, `hyperCharges` and `gears` can be missing from a brawler
-  (1,157 times in the raw snapshots): read them with a default.
+  (only GLOWBERT, 280 times between 2026-03-14 and 2026-04-22, all four lists at once):
+  read them with a default.
 - `power` and `trophies` can be `-1` for another player's brawler (rare: 6 times in the
   same 30 days).
 
@@ -119,3 +167,8 @@ example) gets a 404 on their battlelog, not an empty list. It is not an error.
 
 **Ids.** Brawlers are `16000xxx`, gadgets, star powers and hypercharges `23000xxx`, gears
 `62000xxx`. They match the ids of the reference data: `docs/reference/data/brawlapi.md`.
+
+**Names change, ids do not.** GLOWBERT became GLOWY on 2026-04-22, with the same id
+(`16000101`). Anything keyed by name splits that brawler's history in two. Raw snapshots
+before 2026-05-09 have no brawler ids (v1 did not keep them): an id has to be found from
+the name, and a renamed brawler from its old name.
