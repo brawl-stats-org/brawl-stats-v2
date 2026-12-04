@@ -189,7 +189,7 @@ gears, skins, icons, maps (`event.id`) and modes (`modeId`). The ids are the ref
 data's ids, so the site can link everything to it (stats, descriptions, images, prices).
 
 ```
-brawler-names.json   every id the API has shown, with its official name(s) and when first seen
+names.json   every id the API has shown, with its official name(s) and when first seen
 ```
 
 - The site takes names from the reference data first, and falls back to this table. A new
