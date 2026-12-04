@@ -2,11 +2,12 @@
 
 import gzip
 import json
+import re
 from pathlib import Path
 
 import pytest
 from botocore.exceptions import ClientError
-from fake_s3 import FakeS3
+from fake_s3 import STAMP, FakeS3
 
 from common import storage
 
@@ -21,7 +22,9 @@ def write_files(root: Path, files: dict[str, str]) -> Path:
 # --- Basic operations ---
 
 
-def test_exists_is_false_on_404_and_true_otherwise(s3: FakeS3):
+@pytest.mark.parametrize("code", ["404", "NoSuchKey", "NotFound"])
+def test_exists_is_false_on_a_missing_key_and_true_otherwise(s3: FakeS3, code: str):
+    s3.missing_code = code
     s3.objects["a.json"] = b"{}"
     assert storage.exists("a.json")
     assert not storage.exists("missing.json")
@@ -36,11 +39,24 @@ def test_exists_raises_on_other_errors(s3: FakeS3, monkeypatch: pytest.MonkeyPat
         storage.exists("a.json")
 
 
+def test_list_files_describes_each_file(s3: FakeS3):
+    s3.objects = {"raw/a.json": b"abc", "other/b.json": b""}
+    assert storage.list_files("raw/") == [
+        storage.RemoteFile(key="raw/a.json", size=3, etag="etag-raw/a.json", last_modified=STAMP)
+    ]
+
+
+def test_list_files_of_an_empty_prefix_is_empty(s3: FakeS3):
+    assert storage.list_files("raw/") == []
+    assert storage.list_keys("raw/") == set()
+
+
 def test_download_file_writes_the_key_and_reports_a_missing_one(s3: FakeS3, tmp_path: Path):
-    s3.objects["raw/a.json"] = b'{"a": 1}'
-    target = tmp_path / "nested" / "a.json"
+    s3.objects = {"raw/a.json": b'{"a": 1}', "raw/b.json": b"{}"}
+    target = tmp_path / "two" / "levels" / "a.json"
     assert storage.download_file("raw/a.json", target)
     assert target.read_bytes() == b'{"a": 1}'
+    assert storage.download_file("raw/b.json", target.with_name("b.json"))
     assert not storage.download_file("raw/missing.json", tmp_path / "missing.json")
 
 
@@ -51,7 +67,7 @@ def test_read_gzip_json_decodes_and_returns_none_when_missing(s3: FakeS3):
 
 
 def test_upload_file_refuses_a_missing_file(s3: FakeS3, tmp_path: Path):
-    with pytest.raises(FileNotFoundError):
+    with pytest.raises(FileNotFoundError, match="missing.json"):
         storage.upload_file(tmp_path / "missing.json", "raw/missing.json")
     assert s3.objects == {}
 
@@ -89,9 +105,12 @@ def test_upload_new_adds_missing_files_refreshes_the_index_last_and_never_delete
 def test_dry_runs_change_nothing(s3: FakeS3, tmp_path: Path):
     s3.objects = {"artifacts/old.json": b"old"}
     root = write_files(tmp_path, {"new.json": "new"})
-    storage.mirror_dir(root, "artifacts/", dry_run=True)
-    storage.upload_new(root, "artifacts/", dry_run=True)
-    storage.replace_with_backup(root, "artifacts/", dry_run=True)
+    would = storage.SyncResult(uploaded=1)
+    assert storage.mirror_dir(root, "artifacts/", dry_run=True) == storage.SyncResult(
+        uploaded=1, deleted=1
+    )
+    assert storage.upload_new(root, "artifacts/", dry_run=True) == would
+    assert storage.replace_with_backup(root, "artifacts/", dry_run=True) == would
     assert s3.objects == {"artifacts/old.json": b"old"}
 
 
@@ -123,7 +142,10 @@ def test_failed_restore_is_reported_as_critical(s3: FakeS3, tmp_path: Path):
     s3.fail_copy_to = "artifacts/a.json"
     with pytest.raises(RuntimeError, match="AND restoring"):
         storage.replace_with_backup(root, "artifacts/")
-    assert any(key.startswith("artifacts-backup-") for key in s3.objects)
+    # The leftover backup docs/README.md tells the operator to look for, timestamped to the ms.
+    [backup] = [key for key in s3.objects if key.startswith("artifacts-backup-")]
+    assert re.fullmatch(r"artifacts-backup-\d{8}-\d{6}-\d{3}/a\.json", backup)
+    assert s3.objects[backup] == b"old a"
 
 
 def test_failed_upload_to_an_empty_prefix_raises_the_original_error(s3: FakeS3, tmp_path: Path):

@@ -57,7 +57,7 @@ def test_mirror_dir_deletes_only_keys_gone_locally(tmp_path: Path, monkeypatch: 
 
 
 def test_sync_helpers_refuse_an_empty_directory(tmp_path: Path):
-    with pytest.raises(FileNotFoundError):
+    with pytest.raises(FileNotFoundError, match="Nothing to upload"):
         storage.mirror_dir(tmp_path, "reference/", dry_run=True)
 
 

@@ -6,10 +6,23 @@ from pathlib import Path
 from botocore.exceptions import ClientError
 
 
+BUCKET = "bucket"
+"""The only bucket the fake holds: a call naming another one fails, like a missing bucket."""
+
+STAMP = datetime(2026, 12, 3, tzinfo=timezone.utc)
+"""LastModified of every object."""
+
+
+def _check_bucket(name: str) -> None:
+    if name != BUCKET:
+        raise ClientError({"Error": {"Code": "NoSuchBucket"}}, "Bucket")
+
+
 class FakeS3:
     """The subset of the boto3 S3 client that common.storage calls, over a dict.
 
     `fail_upload` and `fail_copy_to` make one upload or copy raise, to test recovery.
+    `missing_code` is the error code a missing key raises (R2 and S3 differ).
     """
 
     def __init__(self):
@@ -18,38 +31,44 @@ class FakeS3:
         self.delete_calls: list[int] = []
         self.fail_upload: str | None = None
         self.fail_copy_to: str | None = None
+        self.missing_code = "404"
 
     def list_objects_v2(self, Bucket: str, MaxKeys: int):
+        _check_bucket(Bucket)
         return {"KeyCount": min(MaxKeys, len(self.objects))}
 
     def head_object(self, Bucket: str, Key: str):
+        _check_bucket(Bucket)
         if Key not in self.objects:
-            raise ClientError({"Error": {"Code": "404"}}, "HeadObject")
+            raise ClientError({"Error": {"Code": self.missing_code}}, "HeadObject")
         return {}
 
     def get_paginator(self, operation: str):
         return self
 
     def paginate(self, Bucket: str, Prefix: str):
-        stamp = datetime(2026, 12, 3, tzinfo=timezone.utc)
-        yield {
-            "Contents": [
-                {"Key": key, "Size": len(data), "ETag": '"e"', "LastModified": stamp}
-                for key, data in sorted(self.objects.items())
-                if key.startswith(Prefix)
-            ]
-        }
+        _check_bucket(Bucket)
+        contents = [
+            {"Key": key, "Size": len(data), "ETag": f'"etag-{key}"', "LastModified": STAMP}
+            for key, data in sorted(self.objects.items())
+            if key.startswith(Prefix)
+        ]
+        # Like S3: a page with no object has no Contents at all.
+        yield {"Contents": contents} if contents else {"KeyCount": 0}
 
     def upload_file(self, Filename: str, Bucket: str, Key: str):
+        _check_bucket(Bucket)
         if Key == self.fail_upload:
             raise OSError(f"upload of {Key} failed")
         self.objects[Key] = Path(Filename).read_bytes()
         self.uploads.append(Key)
 
     def download_file(self, Bucket: str, Key: str, Filename: str):
+        _check_bucket(Bucket)
         Path(Filename).write_bytes(self.objects[Key])
 
     def get_object(self, Bucket: str, Key: str):
+        _check_bucket(Bucket)
         data = self.objects[Key]
 
         class Body:
@@ -59,11 +78,14 @@ class FakeS3:
         return {"Body": Body()}
 
     def delete_objects(self, Bucket: str, Delete: dict):
+        _check_bucket(Bucket)
         self.delete_calls.append(len(Delete["Objects"]))
         for obj in Delete["Objects"]:
             self.objects.pop(obj["Key"], None)
 
     def copy_object(self, Bucket: str, CopySource: dict, Key: str):
+        _check_bucket(Bucket)
+        _check_bucket(CopySource["Bucket"])
         if self.fail_copy_to and Key.startswith(self.fail_copy_to):
             raise OSError(f"copy to {Key} failed")
         self.objects[Key] = self.objects[CopySource["Key"]]
