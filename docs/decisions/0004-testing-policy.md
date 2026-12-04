@@ -103,7 +103,7 @@ to the person who just wrote the tests.
 
 ### 4. mutmut on this layout
 
-Three things make mutmut work here, all set up already:
+Four things make mutmut work here, all set up already:
 
 - **Run from `pipelines/`.** mutmut only recognizes a source folder named `src/` (it names
   each mutant after its import path), so its config is `pipelines/setup.cfg`, not
@@ -112,6 +112,11 @@ Three things make mutmut work here, all set up already:
   `common/paths.py` finds the root from its own path, and the tests read the pinned dump in
   `data/`. mutmut does not remove files deleted from the source: after deleting or renaming a
   test or a module, delete `.mutants/`.
+- **Output is not mutated.** Lines that only print or log (`print(`, `log.*(`,
+  `monitor.log_*(`) are skipped, and so are case changes of strings (`"utf-8"` to
+  `"UTF-8"`): their survivors only said that no test reads the terminal. Notifications stay
+  mutated, their content is a contract. A string a test checks exactly is still caught by
+  the `"XX…XX"` mutation.
 - **The golden fixture.** For each mutant, mutmut reruns only the tests that called the
   mutated code. The golden tests share one derive build per module, credited to the first
   test only, so the other goldens never ran against a mutant: 381 mutants looked like
