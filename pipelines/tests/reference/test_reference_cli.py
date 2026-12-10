@@ -262,3 +262,39 @@ def test_literals_calls_one_action(monkeypatch: pytest.MonkeyPatch, argv, called
     assert {name: fake.calls for name, fake in fakes.items() if fake.calls} == {
         called: [(arguments, {})]
     }
+
+
+def test_history_checks_out_one_run_from_the_archive(monkeypatch: pytest.MonkeyPatch):
+    from pathlib import Path
+
+    from reference.core import paths
+    from reference.fetch import history
+
+    fake = Recorder(returns=4)
+    monkeypatch.setattr(history, "checkout", fake)
+    cli.cmd_history(parse("history", "checkout", "run1", "out"))
+    assert fake.calls == [((paths.HISTORY, "run1", Path("out")), {})]
+
+
+def test_trace_forwards_the_description_and_the_token(monkeypatch: pytest.MonkeyPatch):
+    from reference.tools import trace
+
+    fake = Recorder()
+    monkeypatch.setattr(trace, "trace", fake)
+    cli.cmd_trace(parse("trace", "TID_X_DESC", "card.Value"))
+    assert fake.calls == [(("TID_X_DESC", "card.Value"), {})]
+
+
+@pytest.mark.parametrize(
+    ("argv", "audited"), [(["check-texts", "en"], ["en"]), (["check-texts"], ["de", "fr"])]
+)
+def test_check_texts_audits_its_locales_or_the_generated_ones(
+    monkeypatch: pytest.MonkeyPatch, argv, audited
+):
+    from reference.tools import check_texts
+
+    fake = Recorder()
+    monkeypatch.setattr(check_texts, "audit", fake)
+    monkeypatch.setattr(check_texts, "generated_locales", lambda: ["de", "fr"])
+    cli.cmd_check_texts(parse(*argv))
+    assert fake.calls == [((locale,), {}) for locale in audited]
