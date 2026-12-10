@@ -119,7 +119,8 @@ Four things make mutmut work here, all set up already:
   `monitor.log_*(`) are skipped, and so are case changes of strings (`"utf-8"` to
   `"UTF-8"`): their survivors only said that no test reads the terminal. Notifications stay
   mutated, their content is a contract. A string a test checks exactly is still caught by
-  the `"XX…XX"` mutation.
+  the `"XX…XX"` mutation. The message of `raise Unresolved(...)` is skipped for the same
+  reason: the walker catches it and returns None, nothing reads it.
 - **The golden fixture.** For each mutant, mutmut reruns only the tests that called the
   mutated code. The golden tests share one derive build per module, credited to the first
   test only, so the other goldens never ran against a mutant: 381 mutants looked like
