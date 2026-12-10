@@ -3,6 +3,7 @@ themselves are checked by test_golden.py."""
 
 import pytest
 
+from reference.core.store import dumps
 from reference.derive import pipeline
 from reference.derive.pipeline import Step
 
@@ -31,3 +32,29 @@ def test_each_step_sees_what_the_previous_ones_built_and_is_timed(
         (first, {"a": "the dump"}, 0.5),
         (second, {"b": {"a": "the dump"}}, 0.25),
     ]
+
+
+def test_run_writes_served_artifacts_to_derived_and_intermediates_to_build(
+    monkeypatch: pytest.MonkeyPatch, tmp_path
+):
+    served = {"brawler_stats": [1, 2], "gears": {"x": "é"}}
+    intermediate = {"tokens": {"t": 1}}
+    built_from = []
+
+    def fake_build_all(dump, locales):
+        built_from.append((dump, locales))
+        yield Step("tokens", None, served=False), intermediate, 0.25
+        yield Step("entities", None), served, 0.5
+
+    monkeypatch.setattr(pipeline, "Dump", lambda: "the dump")
+    monkeypatch.setattr(pipeline, "build_all", fake_build_all)
+    derived, build = tmp_path / "derived", tmp_path / "build"
+
+    stats = pipeline.run(["fr", "en"], derived=derived, build=build)
+
+    assert built_from == [("the dump", ["fr", "en"])]
+    assert sorted(p.name for p in derived.iterdir()) == ["brawler_stats.json", "gears.json"]
+    assert [p.name for p in build.iterdir()] == ["tokens.json"]
+    assert (derived / "gears.json").read_bytes() == dumps({"x": "é"})
+    size = sum(len(dumps(payload)) for payload in [*served.values(), *intermediate.values()])
+    assert stats == {"Locales": "fr en", "Steps": 2, "Size": f"{size} B", "Duration": "0.75s"}
