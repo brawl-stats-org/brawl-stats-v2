@@ -72,6 +72,7 @@ def test_players_accounts_and_tracked_tags(raw_dir, tmp_path):
     assert tracked == {"#A", "#B"}
     assert sorted(p.name for p in (tmp_path / "players").iterdir()) == ["A.json", "B.json"]
     a = read(tmp_path / "players" / "A.json")
+    assert a["tag"] == "#A"
     assert a["times"] == [1793566800, 1793653200]  # 2026-11-01 and 11-02 at 21:00 UTC
     assert a["brawlers"]["16000000"]["gadgets"] == {"23000255": 0}
     b = read(tmp_path / "players" / "B.json")
@@ -81,6 +82,7 @@ def test_players_accounts_and_tracked_tags(raw_dir, tmp_path):
     accounts = read(tmp_path / "accounts.json")
     assert accounts["lists"]["player"] == ["#A", "#B"]
     assert accounts["accounts"]["trophies"] == [1000, 1010, 1000]
+    assert accounts["accounts"]["time"] == [1793566800, 1793653200, 1793653200]
 
     names = registry.to_dict()
     assert names["gadget"]["23000255"]["names"] == ["FAST FORWARD"]
@@ -94,13 +96,14 @@ def test_a_player_twice_in_one_file_counts_once(raw_dir, tmp_path):
         raw_dir,
         "2026-11-01",
         "2026-11-01T21:00:00+00:00",
-        [player("#A", trophies=1000), player("#A", trophies=9999)],
+        [player("#A", trophies=1000), player("#A", trophies=9999), player("#B", trophies=500)],
     )
 
     derive.gen_snapshot_artifacts(tmp_path, NameRegistry())
 
-    assert read(tmp_path / "accounts.json")["accounts"]["trophies"] == [1000]
+    assert read(tmp_path / "accounts.json")["accounts"]["trophies"] == [1000, 500]
     assert read(tmp_path / "players" / "A.json")["times"] == [1793566800]
+    assert read(tmp_path / "players" / "B.json")["times"] == [1793566800]
 
 
 def test_no_raw_snapshots_skips_the_stage(raw_dir, tmp_path, capsys):
