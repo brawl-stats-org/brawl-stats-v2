@@ -43,8 +43,8 @@
 - **`event.map` is the English display name**, not the csv `Name` (`Wanted1`). Join on `event.id`.
 - `maps.json` is 229 KB (1357 rows, 889 disabled) and added ~1000 TIDs to the text
   files. Not a first-screen problem; split it if needed.
-- **Snapshots before 2026-05-10 have no brawler `id`** (43 852 entries, `name` only).
-  Joins over that period go through the name. Collection side, not here.
+- **Snapshots before 2026-05-09 had no brawler `id`**: restored from the names in the raw
+  files (#148), every snapshot now has it.
 
 ## Images
 

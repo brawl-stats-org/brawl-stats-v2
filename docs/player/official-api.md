@@ -59,7 +59,7 @@ A brawler:
 
 | field | since | changes |
 |---|---|---|
-| `id` | 2026-05-09 | never |
+| `id` | 2026-03-14 (restored before 2026-05-09, #148) | never |
 | `name` | 2026-03-14 | on a rename (see the quirks) |
 | `trophies`, `highestTrophies` | 2026-03-14 | 2.3%, 1.7% |
 | `power`, `rank`, `prestigeLevel` | 2026-03-14 | 0.1 to 0.3% |
@@ -170,5 +170,5 @@ example) gets a 404 on their battlelog, not an empty list. It is not an error.
 
 **Names change, ids do not.** GLOWBERT became GLOWY on 2026-04-22, with the same id
 (`16000101`). Anything keyed by name splits that brawler's history in two. Raw snapshots
-before 2026-05-09 have no brawler ids (v1 did not keep them): an id has to be found from
-the name, and a renamed brawler from its old name.
+before 2026-05-09 were collected without brawler ids (v1 did not keep them): they were
+restored from the names on 2026-12-10 (#148), so every raw snapshot now has them.
