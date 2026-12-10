@@ -23,6 +23,9 @@ from .brawl_battlelog_columnar import BattleLogColumnar
 from .brawl_battlelog_duels_detail import BattleLogDuelsDetail
 from .brawl_snapshot_detail import PlayerSnapshotDetail
 from .names import NameRegistry
+from .snapshots import accounts as snapshot_accounts
+from .snapshots import history as snapshot_history
+from .snapshots.names import register_names as register_snapshot_names
 
 BATTLELOGS = "[BATTLELOGS]"
 SNAPSHOTS = "[SNAPSHOTS]"
@@ -33,19 +36,6 @@ def raw_files(directory: Path) -> list[str]:
     return sorted(
         os.path.join(directory, f) for f in os.listdir(directory) if f.endswith(".json.gz")
     )
-
-
-def snapshot_tags() -> set[str]:
-    """Every player of the raw snapshots: the tracked players, as fetch tracked them over time.
-
-    Derive builds from what is in data/raw/, never from the fetch settings. A player added to
-    the tracked list gets battlelog rows once their first snapshot exists (daily), for every
-    battle collected before it too.
-    """
-    tags = set()
-    for file_path in raw_files(paths.RAW_SNAPSHOTS):
-        tags.update(player["tag"] for player in read_gzip_json_file(file_path)["players"])
-    return tags
 
 
 def read_gzip_json_file(file_path: str) -> dict:
@@ -286,6 +276,66 @@ def gen_battle_artifacts(
     print(f"{BATTLELOGS} Battle artifacts generated in {time.perf_counter() - t0:.2f} seconds")
 
 
+def gen_snapshot_artifacts(
+    out_dir: Path,
+    registry: NameRegistry,
+    verbose: bool = False,
+    monitor: PipelineMonitor | None = None,
+) -> set[str]:
+    """Generate `accounts.json` and `players/{TAG}.json`, and add the snapshots' ids and
+    names to `registry`. Each raw snapshot file is read once.
+
+    Returns the tracked players: every player of the raw snapshots. Derive builds from what
+    is in `data/raw/`, never from the fetch settings, so a player added to the tracked list
+    counts from their first snapshot on, for battles collected before it too.
+    """
+    if monitor:
+        monitor.log_info("Starting snapshot artifacts generation")
+
+    t0 = time.perf_counter()
+    file_paths = raw_files(paths.RAW_SNAPSHOTS)
+    if not file_paths:
+        warn_stage_skipped(
+            monitor, "Snapshots", f"no snapshot files found in {paths.RAW_SNAPSHOTS}"
+        )
+        return set()
+
+    histories: dict[str, dict] = {}
+    accounts = snapshot_accounts.new_accounts()
+    for file_path in file_paths:
+        raw = read_gzip_json_file(file_path)
+        snapshot_time = int(datetime.fromisoformat(raw["timestamp"]).timestamp())
+        seen = set()  # a player twice in one file counts once (the first)
+        for player in raw["players"]:
+            tag = player["tag"]
+            if tag in seen:
+                continue
+            seen.add(tag)
+            if tag not in histories:
+                histories[tag] = snapshot_history.new_history(tag)
+            snapshot_history.add_snapshot(histories[tag], snapshot_time, player)
+            snapshot_accounts.add_snapshot(accounts, snapshot_time, player)
+            register_snapshot_names(player, snapshot_time, registry)
+
+    accounts_data = snapshot_accounts.accounts_file(accounts)
+    message = "Snapshots validation failed: column length mismatch in accounts.json"
+    if monitor:
+        monitor.validate_or_abort(lengths_match(accounts_data), message, "Snapshots Generation")
+    elif not lengths_match(accounts_data):
+        raise RuntimeError(message)
+
+    write_json(out_dir / "accounts.json", accounts_data)
+    players_dir = out_dir / "players"
+    players_dir.mkdir(parents=True, exist_ok=True)
+    for tag, history in sorted(histories.items()):
+        write_json(players_dir / f"{tag.lstrip('#')}.json", snapshot_history.player_file(history))
+
+    if verbose:
+        print(f"{SNAPSHOTS} {len(file_paths)} files, {len(histories)} players")
+    print(f"{SNAPSHOTS} Snapshot artifacts generated in {time.perf_counter() - t0:.2f} seconds")
+    return set(histories)
+
+
 def gen_names_artifact(
     out_dir: Path, registry: NameRegistry, monitor: PipelineMonitor | None = None
 ):
@@ -411,8 +461,9 @@ def run(
     t0 = time.perf_counter()
     (out_dir / "snapshot_detail").mkdir(parents=True, exist_ok=True)
 
-    with profiler.stage("tracked_tags"):
-        tracked_tags = snapshot_tags()
+    registry = NameRegistry()
+    with profiler.stage("snapshots"):
+        tracked_tags = gen_snapshot_artifacts(out_dir, registry, verbose=verbose, monitor=monitor)
     if verbose:
         print(f"{BATTLELOGS} {len(tracked_tags)} tracked players in the raw snapshots")
     with profiler.stage("battlelog_core"):
@@ -424,7 +475,6 @@ def run(
             out_dir, duels_battlelog, tracked_tags, verbose=verbose, monitor=monitor
         )
     del duels_battlelog  # Don't carry it into the snapshot stages
-    registry = NameRegistry()
     with profiler.stage("battles"):
         gen_battle_artifacts(out_dir, tracked_tags, registry, verbose=verbose, monitor=monitor)
     with profiler.stage("snapshots_core"):
