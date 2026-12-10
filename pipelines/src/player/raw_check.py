@@ -44,7 +44,10 @@ PLAYER: Fields = {
     "3vs3Victories": int,
     "brawlers": list,
 }
+# Snapshots collected by v1 (2026-03-14 to 2026-05-08) had no brawler id: restored from
+# the names in #148, so every file has one.
 BRAWLER: Fields = {
+    "id": int,
     "name": str,
     "power": int,
     "trophies": int,
@@ -55,7 +58,6 @@ BRAWLER: Fields = {
 # Item lists can be missing: GLOWBERT, and no other brawler, has none in the files of
 # 2026-03-14 to 2026-04-22, likely a slip on the API's side around its rename to GLOWY.
 BRAWLER_OPTIONAL: Fields = {
-    "id": int,
     "buffies": dict,
     "gadgets": list,
     "starPowers": list,
