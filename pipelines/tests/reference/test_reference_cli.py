@@ -221,6 +221,16 @@ def test_upload_forwards_execute_and_verbose(
     assert fake.calls == [((), {"dry_run": dry_run, "verbose": verbose, "monitor": "the monitor"})]
 
 
+def test_upload_warns_only_on_a_dry_run(monkeypatch: pytest.MonkeyPatch, capsys):
+    from reference import upload
+
+    monkeypatch.setattr(upload, "run", Recorder())
+    cli.cmd_upload(parse("upload"), monitor=None)
+    assert "[DRY-RUN MODE]" in capsys.readouterr().out
+    cli.cmd_upload(parse("upload", "--execute"), monitor=None)
+    assert capsys.readouterr().out == ""
+
+
 @pytest.mark.parametrize(
     ("argv", "generate", "check"),
     [
