@@ -185,3 +185,17 @@ def test_fetch_forwards_full(monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setattr(run, "run", fake)
     assert cli.cmd_fetch(parse("fetch", "--full"), monitor=None) == {"Files": 3}
     assert fake.calls == [((), {"full": True})]
+
+
+@pytest.mark.parametrize(
+    ("argv", "locales"), [(["derive", "en"], ["en"]), (["derive"], ["fr", "en"])]
+)
+def test_derive_forwards_its_locales_or_the_defaults(
+    monkeypatch: pytest.MonkeyPatch, argv, locales
+):
+    from reference.derive import pipeline
+
+    fake = Recorder(returns={"Steps": 9})
+    monkeypatch.setattr(pipeline, "run", fake)
+    assert cli.cmd_derive(parse(*argv), monitor=None) == {"Steps": 9}
+    assert fake.calls == [((locales,), {})]
