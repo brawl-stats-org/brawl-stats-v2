@@ -20,8 +20,8 @@ Two pipelines feed one site. Both follow the RAW -> DERIVED -> FRONTEND layering
   `docs/decisions/0001-pipeline-code-layout.md`.
 - Glue: `pipelines/scripts/vm.py` runs both pipelines through their CLIs (`fetch`,
   `derive`, `upload`); the packages never import each other, only `common`.
-- The two do not join in code yet: reference data is keyed by id, player artifacts keep
-  names only. See "Joining player data to reference data" in `docs/README.md`.
+- The two do not join in code: both are keyed by the same ids, and the site links them.
+  See "Joining player data to reference data" in `docs/README.md`.
 - `data/` is git-ignored; R2 is its backup. `web/` is the frontend (not started).
 - VM: `docs/VM_DEPLOYMENT.md` (deploy, cron, recovery), `docs/ORACLE_CLOUD_VM.md` (host).
 

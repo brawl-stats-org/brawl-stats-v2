@@ -36,19 +36,28 @@ Each step is a separate command and a separate process: on the VM, `vm.py` chain
 pipelines/src/player/
   cli.py            `player fetch | derive | upload`. Parses flags, calls run(), nothing else.
   fetch.py          collection: tracked tags, battlelogs, snapshots. run() -> stats
-  derive.py         artifact generation, one gen_* function per artifact. run() -> stats
+  derive.py         reads raw files, writes artifacts: one gen_* function per stage. run() -> stats
   upload.py         today's raw files and the artifacts to remote storage. run() -> stats
   api.py            API client: retries, maintenance, 404s. Reads its config on first call.
   tracked.py        tracked.json and tag normalization
   paths.py          the package's paths, built from the common roots
+  raw_check.py      the format of the raw files (check_raw.py)
 
-  brawl_account.py                  BrawlAccount, Brawler: one player profile
-  brawl_account_columnar.py         BrawlAccountColumnar: snapshots_core.json
-  brawl_snapshot_detail.py          PlayerSnapshotDetail: snapshot_detail/{TAG}.json
-  brawl_battlelog.py                BattleLog, BattleLogEntry: parsed battles
-  brawl_battlelog_columnar.py       BattleLogColumnar: battlelog_core.json
-  brawl_battlelog_duels_detail.py   BattleLogDuelsDetail: battlelog_duels_detail.json
+  snapshots/        players/{TAG}.json and accounts.json
+    history.py        one player's snapshots into change points
+    accounts.py       every player's snapshots into rows
+    names.py          what a snapshot adds to names.json
+  battles/          battles/{YYYY-MM}.json
+    parse.py          one raw battle, from one battlelog, into a copy
+    merge.py          the copies of a battle into one battle
+    tables.py         a month's battles into the file's tables
+    names.py          what a battle adds to names.json
+  names.py          NameRegistry: names.json
+  columnar.py       columnar tables, shared by the artifacts
 ```
+
+`snapshots/`, `battles/`, `names.py` and `columnar.py` are pure functions on plain dicts,
+unit tested on small inline samples. `derive.py` only reads and writes around them.
 
 It uses `common` for what every pipeline shares: the data roots (`common.paths`), remote
 storage (`common.storage`), logging and notifications (`common.pipeline_monitor`), gzip
@@ -74,8 +83,8 @@ These come from `docs/decisions/0001-pipeline-code-layout.md`; this is how they 
 
 ## Checks
 
-Unit tests cover only the raw format check so far (`pipelines/tests/player/`). Changes are
-checked against real data:
+Unit tests (`pipelines/tests/player/`) cover the raw format check and every artifact
+module, on synthetic data. Changes are also checked against real data:
 
 - `uv run pipelines/scripts/check_raw.py`: checks that every raw file is in the format
   `derive` reads. Prints nothing and exits with `0` when all is fine, otherwise one line per
@@ -91,8 +100,8 @@ checked against real data:
 | what | where |
 |---|---|
 | a tracked club or player | `pipelines/inputs/player/tracked.json` (`collection.md`) |
-| an artifact | a model with `to_json()` (and `validate()` if columnar), a `gen_*` function in `derive.py`, a profiler stage in `derive.run()` (`artifacts.md`) |
-| a field from the API | the model that parses it (`brawl_account.py`, `brawl_battlelog.py`); raw data already has it, so old days get it too |
+| an artifact | pure functions in their own module, a `gen_*` function in `derive.py`, a profiler stage in `derive.run()` (`artifacts.md`) |
+| a field from the API | the module that keeps it (`snapshots/history.py`, `snapshots/accounts.py`, `battles/tables.py`), after a decision in ADR 0003; raw data already has it, so old days get it too |
 | an API endpoint | `api.py` |
 | a command or flag | `cli.py`, logic in the matching module |
 | a path | `paths.py` |

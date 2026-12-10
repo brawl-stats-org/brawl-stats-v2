@@ -121,7 +121,7 @@ of a list of pairs on every change.
 
 - **Account values that rarely change**, as change points: `name`, `icon`, `nameColor`,
   `club`, `isQualifiedFromChampionshipChallenge`, `bestRoboRumbleTime`,
-  `bestTimeAsBigBrawler`, and `bestBossFightSpeedrunTimes` per difficulty.
+  `bestTimeAsBigBrawler`.
 - **Brawler values**, as change points: `trophies`, `highestTrophies`, `power`, `rank`,
   `prestigeLevel`, `currentWinStreak`, `maxWinStreak`, and each gear's `level`.
 - **Acquisitions**, as the index of the first snapshot that has them: the brawler itself
@@ -133,8 +133,13 @@ snapshot sees it once a day). Kept because it is the only progression left on a 
 account: `fame`.
 
 Dropped: the text fields that repeat a number (`rankedRankName`, `fameTierName`,
-`highestSeasonRankedRankName`, `highestAllTimeRankedRankName`), and the names of items,
-skins and brawlers, which come from the names table (section 5).
+`highestSeasonRankedRankName`, `highestAllTimeRankedRankName`), the names of items,
+skins and brawlers, which come from the names table (section 5), and
+`bestBossFightSpeedrunTimes` (in 122 snapshots only, of no use to the site; dropped with
+#129).
+
+The files use snake_case keys (`highest_trophies`, `current_win_streak`), like the battle
+tables (`damage_dealt`): `docs/player/artifacts.md` lists them.
 
 Size, all players: the brawler data goes from 46.5 MB (1.47 MB gzipped) to about 0.5 MB
 (about 0.1 MB gzipped).
