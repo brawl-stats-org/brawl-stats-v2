@@ -34,11 +34,7 @@ def raw_files(directory: Path) -> list[str]:
 
 
 def read_gzip_json_file(file_path: str) -> dict:
-    """Read a gzip-compressed JSON file and return its contents as a dictionary"""
-    if not file_path.endswith(".json.gz"):
-        raise ValueError("File must be a .json.gz file")
-    if not os.path.exists(file_path):
-        raise FileNotFoundError(f"File not found: {file_path}")
+    """One raw file (a path from `raw_files`), parsed."""
     with gzip.open(file_path, "rt", encoding="utf-8") as f:
         return json.load(f)
 

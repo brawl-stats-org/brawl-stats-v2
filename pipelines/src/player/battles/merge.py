@@ -80,11 +80,7 @@ def merge_copies(copies: list[dict]) -> dict:
     for copy in copies:
         if copy["trophy_changes"]:
             trophy_changes.setdefault(copy["owner"], copy["trophy_changes"])
-    battle = {
-        key: value
-        for key, value in first.items()
-        if key not in ("teams", "owner", "trophy_changes", "winner")
-    }
+    battle = {key: value for key, value in first.items() if key != "owner"}
     battle["winner"] = merged_winner(copies)
     battle["teams"] = [
         [merged_participant(player, copies) for player in team] for team in first["teams"]
