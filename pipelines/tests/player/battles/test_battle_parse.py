@@ -1,6 +1,8 @@
 import pytest
 
-from player.battles.parse import NO_WINNER, month_of, parse_battle, parse_time
+from datetime import date
+
+from player.battles.parse import NO_WINNER, day_of, month_of, parse_battle, parse_time
 
 TIME = "20261203T101500.000Z"
 UNIX = 1796292900  # 2026-12-03 10:15:00 UTC
@@ -45,6 +47,10 @@ def team_battle(result="victory", teams=None, **extra):
 
 def test_parse_time():
     assert parse_time(TIME) == UNIX
+
+
+def test_day_of():
+    assert day_of("20261031T235959.000Z") == date(2026, 10, 31)
 
 
 def test_month_of():

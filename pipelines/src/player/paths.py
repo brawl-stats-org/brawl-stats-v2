@@ -1,11 +1,20 @@
 """Where the player pipeline reads and writes, built from the common roots."""
 
-from datetime import datetime, timezone
+import math
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from common import paths
 
 RAW_BATTLELOGS = paths.RAW / "battlelogs"
+
+BATTLELOG_WINDOW = timedelta(hours=48)
+"""Fetch keeps only the battles played in this window before it runs."""
+
+BATTLELOG_MAX_LAG_DAYS = math.ceil(BATTLELOG_WINDOW / timedelta(days=1))
+"""How many days after its own day a battle can still be in a raw battlelog file: the file
+of day D holds battles from day D - BATTLELOG_MAX_LAG_DAYS to day D. Derive relies on it to
+know which files hold a month."""
 RAW_SNAPSHOTS = paths.RAW / "snapshots"
 
 ARTIFACTS = paths.ARTIFACTS

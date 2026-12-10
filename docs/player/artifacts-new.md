@@ -143,9 +143,14 @@ recorded here per id, with dates, instead of being assumed fixed.
 
 ## Memory
 
-`derive` builds **one month at a time**. A first pass reads only the battle times of every
-raw file, to list which files hold which month. Then each month reads only its files (its
-own days, and the days after for battles still in someone's battlelog), and is merged,
-written and dropped before the next. Memory is bounded by the biggest month, not by the
-whole history: about 100 MB for the battles stage on 2026-12-10, against 519 MB when every
-battle was held at once. Numbers: `performance.md` (updated with the swap, #129).
+`derive` builds **one month at a time**: each month reads only the raw files that can hold
+its battles, is merged, written and dropped before the next. Memory is bounded by the
+biggest month, not by the whole history: about 100 MB for the battles stage on 2026-12-10,
+against 519 MB when every battle was held at once.
+
+Which files hold a month is known from their names. `fetch` keeps only the battles of the
+last 48 hours (`paths.BATTLELOG_WINDOW`), so the file of a day holds battles from that day
+and the two before it at most, and a month is in its own files and the first two of the
+next month. Fetch and derive share the constant, and `derive` stops with an error if a raw
+file holds an older battle: a month built without some of its copies would be wrong without
+anyone noticing. Numbers: `performance.md` (updated with the swap, #129).

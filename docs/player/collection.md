@@ -43,8 +43,9 @@ Each run:
    `--remote-fallback` is set, it reads today's copy from R2 (the VM was rebuilt, or the
    disk lost it). Otherwise it starts empty, with a warning.
 2. Fetches the battlelog of each tracked player.
-3. Keeps only the battles of the **last 48 hours**. Without this, an inactive player's same
-   25 old battles would be copied into every day's file.
+3. Keeps only the battles of the **last 48 hours** (`paths.BATTLELOG_WINDOW`). Without this,
+   an inactive player's same 25 old battles would be copied into every day's file. `derive`
+   relies on it to know which files hold a month's battles (`artifacts-new.md`).
 4. Merges them into the player's battles of the day, deduplicated by `battleTime`: the
    same battle comes back in several runs, the newest copy wins.
 5. Writes the file.

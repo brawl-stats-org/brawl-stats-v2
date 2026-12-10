@@ -5,7 +5,7 @@ import json
 import os
 import time
 from collections.abc import Iterator
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from common.mem_profiling import StageProfiler
@@ -14,7 +14,7 @@ from common.pipeline_monitor import PipelineMonitor
 from . import paths
 from .battles.merge import merge_battles
 from .battles.names import register_names
-from .battles.parse import month_of, parse_battle
+from .battles.parse import day_of, month_of, parse_battle
 from .battles.tables import lengths_match, month_tables
 from .brawl_account_columnar import BrawlAccountColumnar
 from .brawl_battlelog import BattleLog
@@ -195,31 +195,47 @@ def write_json(path: Path, data) -> None:
     path.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
 
 
-def battle_months(file_paths: list[str]) -> dict[str, list[str]]:
-    """Every month that has battles, in order, with the raw files that hold some of them.
+def file_day(file_path: str) -> date:
+    """The day a raw file is named after (`YYYY-MM-DD.json.gz`)."""
+    return date.fromisoformat(Path(file_path).name[:10])
 
-    Only reads `battleTime`. A battle is in the files fetched on or after its day, so most
-    months are in their own files and the first days of the next month, but a player who
-    stops playing keeps old battles in their battlelog for longer.
+
+def battle_months(file_paths: list[str]) -> dict[str, list[str]]:
+    """Every month the raw files can hold battles of, in order, with the files that can.
+
+    Picked by file name alone: the file of day D holds battles from day
+    D - `paths.BATTLELOG_MAX_LAG_DAYS` to day D (fetch keeps only recent battles), so a
+    month is in its own files and the first days of the next month. `month_copies` stops
+    with an error if a file breaks this.
     """
     months: dict[str, list[str]] = {}
     for file_path in file_paths:
-        for battlelog in read_gzip_json_file(file_path).values():
-            for item in battlelog.get("items", []):
-                files = months.setdefault(month_of(item["battleTime"]), [])
-                if not files or files[-1] != file_path:
-                    files.append(file_path)
+        day = file_day(file_path)
+        lags = range(paths.BATTLELOG_MAX_LAG_DAYS + 1)
+        for month in sorted({(day - timedelta(days=lag)).strftime("%Y-%m") for lag in lags}):
+            months.setdefault(month, []).append(file_path)
     return dict(sorted(months.items()))
 
 
 def month_copies(file_paths: list[str], month: str) -> Iterator[dict]:
     """Every copy of the month's battles, earliest first as `merge` needs: files by date,
-    then owners by tag."""
+    then owners by tag.
+
+    Raises if a file holds a battle older than the window `battle_months` relies on: that
+    battle's month would be missing some of its copies.
+    """
     for file_path in file_paths:
+        oldest = file_day(file_path) - timedelta(days=paths.BATTLELOG_MAX_LAG_DAYS)
         battlelogs = read_gzip_json_file(file_path)
         for owner in sorted(battlelogs):
             for item in battlelogs[owner].get("items", []):
-                if month_of(item["battleTime"]) == month:
+                battle_time = item["battleTime"]
+                if day_of(battle_time) < oldest:
+                    raise ValueError(
+                        f"{file_path}: battle at {battle_time} is older than the "
+                        f"{paths.BATTLELOG_MAX_LAG_DAYS}-day battlelog window"
+                    )
+                if month_of(battle_time) == month:
                     yield parse_battle(item, owner)
 
 
@@ -250,6 +266,8 @@ def gen_battle_artifacts(
     battles_dir.mkdir(parents=True, exist_ok=True)
     for month, month_files in battle_months(file_paths).items():
         battles = merge_battles(month_copies(month_files, month))
+        if not battles:  # a month only reached through the window, with no battle in it
+            continue
         for battle in battles:
             register_names(battle, registry)
         tables = month_tables(battles, tracked_tags)

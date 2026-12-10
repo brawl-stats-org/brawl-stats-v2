@@ -7,7 +7,7 @@ raw player dicts as they are: picking what to keep from them is `merge`'s and `t
 Battle shapes and quirks: `docs/player/official-api.md`.
 """
 
-from datetime import datetime
+from datetime import date, datetime
 
 # `winner` when the players' only team lost (a PvE battle lost against bots).
 NO_WINNER = -1
@@ -16,6 +16,11 @@ NO_WINNER = -1
 def parse_time(battle_time: str) -> int:
     """`"20260324T234127.000Z"` to Unix seconds."""
     return int(datetime.strptime(battle_time, "%Y%m%dT%H%M%S.%f%z").timestamp())
+
+
+def day_of(battle_time: str) -> date:
+    """`"20260324T234127.000Z"` to its UTC day."""
+    return date(int(battle_time[:4]), int(battle_time[4:6]), int(battle_time[6:8]))
 
 
 def month_of(battle_time: str) -> str:

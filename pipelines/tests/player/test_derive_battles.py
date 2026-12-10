@@ -103,19 +103,40 @@ def test_month_files_are_compact_json(raw_dir, tmp_path):
     assert ", " not in text
 
 
-def test_battle_months_lists_the_files_holding_each_month(raw_dir):
-    write_raw(raw_dir, "2026-10-31", {"#A": {"items": [item(OCTOBER_LAST_MINUTE, "victory", 8)]}})
-    write_raw(
-        raw_dir,
-        "2026-11-01",
-        {
-            "#A": {"items": [item(NOVEMBER, "victory", 1)]},
-            "#B": {"items": [item(OCTOBER_LAST_MINUTE, "victory", 7)]},
-        },
-    )
-    files = derive.raw_files(raw_dir)
+def test_battle_months_by_file_name_with_a_two_day_window(monkeypatch):
+    monkeypatch.setattr(paths, "BATTLELOG_MAX_LAG_DAYS", 2)
+    days = ["2026-10-30", "2026-10-31", "2026-11-01", "2026-11-02", "2026-11-03"]
+    files = [f"raw/{day}.json.gz" for day in days]
 
-    assert derive.battle_months(files) == {"2026-10": files, "2026-11": files[1:]}
+    assert derive.battle_months(files) == {"2026-10": files[:4], "2026-11": files[2:]}
+
+
+def test_window_is_two_days_for_48_hours():
+    assert paths.BATTLELOG_MAX_LAG_DAYS == 2
+
+
+def test_a_month_with_no_battle_is_not_written(raw_dir, tmp_path):
+    # 2026-11-01's file can hold October battles, but this one has none.
+    write_raw(raw_dir, "2026-11-01", {"#A": {"items": [item(NOVEMBER, "victory", 8)]}})
+
+    derive.gen_battle_artifacts(tmp_path, set(), NameRegistry())
+
+    assert [p.name for p in (tmp_path / "battles").iterdir()] == ["2026-11.json"]
+
+
+def test_battle_older_than_the_window_raises(raw_dir, tmp_path):
+    write_raw(raw_dir, "2026-11-03", {"#A": {"items": [item(OCTOBER_LAST_MINUTE, "victory", 8)]}})
+
+    with pytest.raises(ValueError, match="older than the 2-day battlelog window"):
+        derive.gen_battle_artifacts(tmp_path, set(), NameRegistry())
+
+
+def test_battle_at_the_edge_of_the_window_is_kept(raw_dir, tmp_path):
+    write_raw(raw_dir, "2026-11-02", {"#A": {"items": [item(OCTOBER_LAST_MINUTE, "victory", 8)]}})
+
+    derive.gen_battle_artifacts(tmp_path, set(), NameRegistry())
+
+    assert read(tmp_path / "battles" / "2026-10.json")["battles"]["n"] == 1
 
 
 def test_no_raw_battlelogs_skips_the_stage(raw_dir, tmp_path, capsys):
