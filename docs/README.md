@@ -45,10 +45,10 @@ data/
   │       └── history/ # Archived dumps, irreplaceable
   ├── build/brawlify/  # Intermediates of reference derive, never served
   ├── artifacts/       # player derive, served
-  │   ├── battlelog_core.json
-  │   ├── battlelog_duels_detail.json
-  │   ├── snapshots_core.json
-  │   └── snapshot_detail/{TAG}.json
+  │   ├── accounts.json
+  │   ├── players/{TAG}.json
+  │   ├── battles/{YYYY-MM}.json
+  │   └── names.json
   ├── reference/       # reference derive, served
   └── pipeline.log     # every pipeline command logs here
 ```
@@ -78,11 +78,11 @@ on each csv row (`fileId × 1 000 000 + row index`, the prefix names the table).
 per API field, and its traps (join modes on `event.modeId`, never on the `mode` string), are
 in `reference/data/brawlapi.md`.
 
-**Known gap**: nothing joins the two yet. Player models and artifacts keep **names only**
-(`Brawler.name`, `brawler_dict`, ...); the ids survive only in `data/raw/{battlelogs,snapshots}/`.
-Using the official ids to link player data to reference data is planned with the web POC
-(#52); the served artifact format is #64. By decision 0001, the join will live in its own
-package, not in either pipeline.
+The player artifacts store **ids only** (brawlers, items, gears, skins, maps, modes:
+decision record 0003), so the site can link them to the reference data directly. Names come
+from the reference data, with `names.json` as a fallback for ids it does not have yet
+(`player/artifacts.md`). Nothing joins the two in code: by decision 0001, a join would live
+in its own package, not in either pipeline.
 
 ## Index
 

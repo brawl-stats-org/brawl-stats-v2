@@ -15,13 +15,12 @@ from . import paths
 from .battles.merge import merge_battles
 from .battles.names import register_names
 from .battles.parse import day_of, month_of, parse_battle
-from .battles.tables import lengths_match, month_tables
-from .brawl_account_columnar import BrawlAccountColumnar
-from .brawl_battlelog import BattleLog
-from .brawl_battlelog_columnar import BattleLogColumnar
-from .brawl_battlelog_duels_detail import BattleLogDuelsDetail
-from .brawl_snapshot_detail import PlayerSnapshotDetail
+from .battles.tables import month_tables
+from .columnar import lengths_match
 from .names import NameRegistry
+from .snapshots import accounts as snapshot_accounts
+from .snapshots import history as snapshot_history
+from .snapshots.names import register_names as register_snapshot_names
 
 BATTLELOGS = "[BATTLELOGS]"
 SNAPSHOTS = "[SNAPSHOTS]"
@@ -34,25 +33,8 @@ def raw_files(directory: Path) -> list[str]:
     )
 
 
-def snapshot_tags() -> set[str]:
-    """Every player of the raw snapshots: the tracked players, as fetch tracked them over time.
-
-    Derive builds from what is in data/raw/, never from the fetch settings. A player added to
-    the tracked list gets battlelog rows once their first snapshot exists (daily), for every
-    battle collected before it too.
-    """
-    tags = set()
-    for file_path in raw_files(paths.RAW_SNAPSHOTS):
-        tags.update(player["tag"] for player in read_gzip_json_file(file_path)["players"])
-    return tags
-
-
 def read_gzip_json_file(file_path: str) -> dict:
-    """Read a gzip-compressed JSON file and return its contents as a dictionary"""
-    if not file_path.endswith(".json.gz"):
-        raise ValueError("File must be a .json.gz file")
-    if not os.path.exists(file_path):
-        raise FileNotFoundError(f"File not found: {file_path}")
+    """One raw file (a path from `raw_files`), parsed."""
     with gzip.open(file_path, "rt", encoding="utf-8") as f:
         return json.load(f)
 
@@ -64,130 +46,6 @@ def warn_stage_skipped(monitor: PipelineMonitor | None, stage: str, reason: str)
         monitor.notify_warning("Artifact Stage Skipped", message)
     else:
         print(f"WARNING: {message}")
-
-
-def gen_battlelog_core_artifact(
-    out_dir: Path,
-    tracked_tags: set[str],
-    verbose: bool = False,
-    monitor: PipelineMonitor | None = None,
-) -> BattleLog | None:
-    """Generate battlelog core artifact by loading and merging all available battlelog files
-
-    Memory optimized: converts one file at a time to columnar, merges columnar chunks
-
-    Returns:
-        BattleLog of duels battles only (input for gen_battlelog_duels_detail_artifact),
-        or None if the stage was skipped (no raw battlelogs)
-    """
-    if monitor:
-        monitor.log_info("Starting battlelog artifact generation")
-
-    t0 = time.perf_counter()
-
-    file_paths = raw_files(paths.RAW_BATTLELOGS)
-
-    bl_columnar = None
-    duels_battlelog = (
-        BattleLog()
-    )  # Keep only duels battles for duels detail generation (may stay empty)
-
-    # One file at a time: BattleLog objects are the memory hog (~1.5x raw size), so only one
-    # file's worth is alive at once. Cross-file duplicates (a battle collected on two days) are
-    # deduped by BattleLogColumnar.merge, which must agree with BattleLog.merge so the output
-    # doesn't depend on how files are grouped.
-    for file_idx, file_path in enumerate(file_paths, start=1):
-        file_battlelog = BattleLog.from_raw_battlelog(read_gzip_json_file(file_path))
-
-        duels_entries = [e for e in file_battlelog.entries if e.mode == "duels"]
-        if duels_entries:
-            duels_battlelog.merge(BattleLog(entries=duels_entries))
-
-        file_columnar = BattleLogColumnar.from_battlelog(file_battlelog, tracked_tags)
-        if bl_columnar is None:
-            bl_columnar = file_columnar
-        else:
-            bl_columnar.merge(file_columnar)
-
-        if verbose and file_idx % 20 == 0:
-            print(f"{BATTLELOGS} Processed {file_idx}/{len(file_paths)} files")
-
-    if bl_columnar is None:
-        warn_stage_skipped(
-            monitor, "Battlelog core", f"no battlelog files found in {paths.RAW_BATTLELOGS}"
-        )
-        return None
-
-    # Validate (aborts on failure if monitor enabled)
-    if monitor:
-        monitor.validate_or_abort(
-            bl_columnar.lengths_match(),
-            "Battlelog validation failed: column length mismatch",
-            "Battlelog Generation",
-        )
-    elif not bl_columnar.lengths_match():
-        raise RuntimeError("Battlelog validation failed: column length mismatch")
-
-    if verbose:
-        print(f"{BATTLELOGS} Columnar BattleLog has {bl_columnar.n} rows")
-        print(f"{BATTLELOGS} Unique players in columnar: {len(bl_columnar.player_dict)}")
-
-    print(
-        f"{BATTLELOGS} Battlelog core artifact generated in {time.perf_counter() - t0:.2f} seconds"
-    )
-
-    battlelog_artifact_path = out_dir / "battlelog_core.json"
-    with open(battlelog_artifact_path, "w") as f:
-        f.write(bl_columnar.to_json())
-    if verbose:
-        print(f"{BATTLELOGS} Columnar BattleLog artifact written to {battlelog_artifact_path}")
-
-    return duels_battlelog
-
-
-def gen_battlelog_duels_detail_artifact(
-    out_dir: Path,
-    duels_battlelog: BattleLog | None,
-    tracked_tags: set[str],
-    verbose: bool = False,
-    monitor: PipelineMonitor | None = None,
-):
-    """Generate battlelog duels detail artifact from the duels battles collected by gen_battlelog_core_artifact
-
-    Skipped when duels_battlelog is None (battlelog core was skipped), keeping it consistent with core.
-    """
-    if duels_battlelog is None:
-        warn_stage_skipped(monitor, "Battlelog duels detail", "battlelog core was skipped")
-        return
-
-    if monitor:
-        monitor.log_info("Starting battlelog duels detail generation")
-
-    t1 = time.perf_counter()
-    duels_details = BattleLogDuelsDetail.from_battlelog(duels_battlelog, tracked_tags)
-
-    # Validate (aborts on failure if monitor enabled)
-    if monitor:
-        monitor.validate_or_abort(
-            duels_details.lengths_match(),
-            "Battlelog duels detail validation failed: column length mismatch",
-            "Battlelog Duels Detail Generation",
-        )
-    elif not duels_details.lengths_match():
-        raise RuntimeError("Battlelog duels detail validation failed: column length mismatch")
-
-    if verbose:
-        print(f"{BATTLELOGS} Duels detail has {duels_details.n} rows")
-
-    print(
-        f"{BATTLELOGS} Battlelog duels detail artifact generated in {time.perf_counter() - t1:.2f} seconds"
-    )
-
-    duels_detail_artifact_path = out_dir / "battlelog_duels_detail.json"
-    with open(duels_detail_artifact_path, "w") as f:
-        f.write(duels_details.to_json())
-    if verbose:
-        print(f"{BATTLELOGS} Duels detail artifact written to {duels_detail_artifact_path}")
 
 
 def write_json(path: Path, data) -> None:
@@ -285,6 +143,66 @@ def gen_battle_artifacts(
     print(f"{BATTLELOGS} Battle artifacts generated in {time.perf_counter() - t0:.2f} seconds")
 
 
+def gen_snapshot_artifacts(
+    out_dir: Path,
+    registry: NameRegistry,
+    verbose: bool = False,
+    monitor: PipelineMonitor | None = None,
+) -> set[str]:
+    """Generate `accounts.json` and `players/{TAG}.json`, and add the snapshots' ids and
+    names to `registry`. Each raw snapshot file is read once.
+
+    Returns the tracked players: every player of the raw snapshots. Derive builds from what
+    is in `data/raw/`, never from the fetch settings, so a player added to the tracked list
+    counts from their first snapshot on, for battles collected before it too.
+    """
+    if monitor:
+        monitor.log_info("Starting snapshot artifacts generation")
+
+    t0 = time.perf_counter()
+    file_paths = raw_files(paths.RAW_SNAPSHOTS)
+    if not file_paths:
+        warn_stage_skipped(
+            monitor, "Snapshots", f"no snapshot files found in {paths.RAW_SNAPSHOTS}"
+        )
+        return set()
+
+    histories: dict[str, dict] = {}
+    accounts = snapshot_accounts.new_accounts()
+    for file_path in file_paths:
+        raw = read_gzip_json_file(file_path)
+        snapshot_time = int(datetime.fromisoformat(raw["timestamp"]).timestamp())
+        seen = set()  # a player twice in one file counts once (the first)
+        for player in raw["players"]:
+            tag = player["tag"]
+            if tag in seen:
+                continue
+            seen.add(tag)
+            if tag not in histories:
+                histories[tag] = snapshot_history.new_history(tag)
+            snapshot_history.add_snapshot(histories[tag], snapshot_time, player)
+            snapshot_accounts.add_snapshot(accounts, snapshot_time, player)
+            register_snapshot_names(player, snapshot_time, registry)
+
+    accounts_data = snapshot_accounts.accounts_file(accounts)
+    message = "Snapshots validation failed: column length mismatch in accounts.json"
+    if monitor:
+        monitor.validate_or_abort(lengths_match(accounts_data), message, "Snapshots Generation")
+    elif not lengths_match(accounts_data):
+        raise RuntimeError(message)
+
+    write_json(out_dir / "accounts.json", accounts_data)
+    players_dir = out_dir / "players"
+    players_dir.mkdir(parents=True, exist_ok=True)
+    for tag, history in sorted(histories.items()):
+        write_json(players_dir / f"{tag.lstrip('#')}.json", snapshot_history.player_file(history))
+
+    if verbose:
+        print(f"{SNAPSHOTS} {len(file_paths)} files, {len(histories)} players")
+    print(f"{SNAPSHOTS} Snapshot artifacts generated in {time.perf_counter() - t0:.2f} seconds")
+    return set(histories)
+
+
 def gen_names_artifact(
     out_dir: Path, registry: NameRegistry, monitor: PipelineMonitor | None = None
 ):
@@ -296,109 +214,6 @@ def gen_names_artifact(
     (out_dir / "names.json").write_text(registry.to_json(), encoding="utf-8")
 
 
-def gen_snapshots_core_artifact(
-    out_dir: Path, verbose: bool = False, monitor: PipelineMonitor | None = None
-):
-    """Generate snapshot core artifact (columnar format)
-
-    Memory optimized: converts each raw file directly to columnar rows, no BrawlAccount objects
-    """
-    if monitor:
-        monitor.log_info("Starting snapshot core artifact generation")
-
-    t0 = time.perf_counter()
-
-    file_paths = raw_files(paths.RAW_SNAPSHOTS)
-
-    if not file_paths:
-        warn_stage_skipped(
-            monitor, "Snapshots core", f"no snapshot files found in {paths.RAW_SNAPSHOTS}"
-        )
-        return
-
-    # One raw file in memory at a time, rows appended straight into the columnar
-    snapshot_columnar = BrawlAccountColumnar()
-    for file_idx, file_path in enumerate(file_paths, start=1):
-        snapshot_columnar.add_raw_snapshot(read_gzip_json_file(file_path))
-
-        if verbose and file_idx % 20 == 0:
-            print(f"{SNAPSHOTS} Processed {file_idx}/{len(file_paths)} files")
-
-    # Validate (aborts on failure if monitor enabled)
-    if monitor:
-        monitor.validate_or_abort(
-            snapshot_columnar.lengths_match(),
-            "Snapshot validation failed: column length mismatch",
-            "Snapshot Generation",
-        )
-    elif not snapshot_columnar.lengths_match():
-        raise RuntimeError("Snapshot validation failed: column length mismatch")
-
-    if verbose:
-        print(f"{SNAPSHOTS} Columnar Snapshots has {snapshot_columnar.n} rows")
-        print(f"{SNAPSHOTS} Unique players in columnar: {len(snapshot_columnar.player_dict)}")
-
-    print(f"{SNAPSHOTS} Snapshot core artifact generated in {time.perf_counter() - t0:.2f} seconds")
-
-    snapshot_artifact_path = out_dir / "snapshots_core.json"
-    with open(snapshot_artifact_path, "w") as f:
-        f.write(snapshot_columnar.to_json())
-    if verbose:
-        print(f"{SNAPSHOTS} Columnar Snapshots artifact written to {snapshot_artifact_path}")
-
-
-def gen_snapshots_detail_artifacts(
-    out_dir: Path, verbose: bool = False, monitor: PipelineMonitor | None = None
-):
-    """Generate snapshot detail artifacts (per-player brawler histories)
-
-    Single pass over raw files: each file is read once and fed into per-player builders,
-    so only the (compact) columnar details stay in memory, never raw data.
-    """
-    if monitor:
-        monitor.log_info("Starting snapshot detail generation")
-
-    t0 = time.perf_counter()
-
-    file_paths = raw_files(paths.RAW_SNAPSHOTS)
-    detail_dir = out_dir / "snapshot_detail"
-
-    details: dict[str, PlayerSnapshotDetail] = {}
-    for file_path in file_paths:  # sorted by date, so each brawler's series stays chronological
-        raw_data = read_gzip_json_file(file_path)
-        timestamp = int(datetime.fromisoformat(raw_data["timestamp"]).timestamp())
-
-        seen_in_file = set()  # a duplicated player in one file only counts once (first occurrence)
-        for player in raw_data["players"]:
-            tag = player["tag"]
-            if tag in seen_in_file:
-                continue
-            seen_in_file.add(tag)
-            if tag not in details:
-                details[tag] = PlayerSnapshotDetail(player_tag=tag)
-            details[tag].add_raw_snapshot(timestamp, player["brawlers"])
-
-    if verbose:
-        print(f"{SNAPSHOTS} Read {len(file_paths)} files, found {len(details)} unique players")
-
-    player_count = len(details)
-    # pop() releases each detail once written
-    for player_tag in sorted(details):
-        detail = details.pop(player_tag)
-        path = detail_dir / f"{player_tag.lstrip('#')}.json"
-        with open(path, "w") as f:
-            f.write(detail.to_json())
-
-    if verbose:
-        print(f"{SNAPSHOTS} Generated {player_count} player detail artifacts")
-
-    print(
-        f"{SNAPSHOTS} Snapshot detail artifacts generated in {time.perf_counter() - t0:.2f} seconds"
-    )
-    if verbose:
-        print(f"{SNAPSHOTS} Player detail artifacts written to {detail_dir}/{{TAG}}.json")
-
-
 def run(
     out_dir: Path = paths.ARTIFACTS, verbose: bool = False, monitor: PipelineMonitor | None = None
 ) -> dict[str, str]:
@@ -408,28 +223,15 @@ def run(
     """
     profiler = StageProfiler(monitor)
     t0 = time.perf_counter()
-    (out_dir / "snapshot_detail").mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
 
-    with profiler.stage("tracked_tags"):
-        tracked_tags = snapshot_tags()
+    registry = NameRegistry()
+    with profiler.stage("snapshots"):
+        tracked_tags = gen_snapshot_artifacts(out_dir, registry, verbose=verbose, monitor=monitor)
     if verbose:
         print(f"{BATTLELOGS} {len(tracked_tags)} tracked players in the raw snapshots")
-    with profiler.stage("battlelog_core"):
-        duels_battlelog = gen_battlelog_core_artifact(
-            out_dir, tracked_tags, verbose=verbose, monitor=monitor
-        )
-    with profiler.stage("battlelog_duels_detail"):
-        gen_battlelog_duels_detail_artifact(
-            out_dir, duels_battlelog, tracked_tags, verbose=verbose, monitor=monitor
-        )
-    del duels_battlelog  # Don't carry it into the snapshot stages
-    registry = NameRegistry()
     with profiler.stage("battles"):
         gen_battle_artifacts(out_dir, tracked_tags, registry, verbose=verbose, monitor=monitor)
-    with profiler.stage("snapshots_core"):
-        gen_snapshots_core_artifact(out_dir, verbose=verbose, monitor=monitor)
-    with profiler.stage("snapshots_detail"):
-        gen_snapshots_detail_artifacts(out_dir, verbose=verbose, monitor=monitor)
     with profiler.stage("names"):
         gen_names_artifact(out_dir, registry, monitor=monitor)
 

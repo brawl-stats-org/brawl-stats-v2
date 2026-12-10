@@ -12,6 +12,8 @@ participant, whose three brawlers are in `duels`). `battles.winner` is a team in
 `null` for a draw, `NO_WINNER` (-1) for a PvE battle lost against bots.
 """
 
+from ..columnar import Lookup, append, table
+
 UNKNOWN = -1
 
 STATS = {
@@ -21,43 +23,6 @@ STATS = {
     "damage_taken": "damageTaken",
     "healing": "healing",
 }
-
-
-class Lookup:
-    """A list of distinct values, each given the index of its first appearance."""
-
-    def __init__(self):
-        self.values: list = []
-        self.indexes: dict = {}
-
-    def index(self, value) -> int:
-        if value not in self.indexes:
-            self.indexes[value] = len(self.values)
-            self.values.append(value)
-        return self.indexes[value]
-
-
-def table(*columns: str) -> dict:
-    return {"n": 0} | {column: [] for column in columns}
-
-
-def append(rows: dict, **values) -> int:
-    """Appends one row to a table, returns its index."""
-    for column, value in values.items():
-        rows[column].append(value)
-    rows["n"] += 1
-    return rows["n"] - 1
-
-
-def lengths_match(tables: dict) -> bool:
-    """Whether every column of every table has `n` values."""
-    return all(
-        len(column) == rows["n"]
-        for name, rows in tables.items()
-        if name != "lists"
-        for key, column in rows.items()
-        if key != "n"
-    )
 
 
 def month_tables(battles: list[dict], tracked: set[str]) -> dict:

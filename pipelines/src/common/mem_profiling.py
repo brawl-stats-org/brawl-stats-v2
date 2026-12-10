@@ -56,7 +56,7 @@ class StageProfiler:
 
     Usage:
         profiler = StageProfiler(monitor)
-        with profiler.stage("battlelog_core"):
+        with profiler.stage("battles"):
             ...
         profiler.report()
     """

@@ -41,6 +41,14 @@ def test_rename_lists_names_in_the_order_they_appeared():
     }
 
 
+def test_names_are_in_time_order_not_alphabetical():
+    registry = NameRegistry()
+    registry.add("brawler", GLOWY, "ZED", 100)
+    registry.add("brawler", GLOWY, "ALPHA", 200)
+
+    assert registry.to_dict()["brawler"]["16000101"]["names"] == ["ZED", "ALPHA"]
+
+
 def test_names_first_seen_at_the_same_time_are_sorted_by_name():
     registry = NameRegistry()
     registry.add("map", 15000001, "Sunny Soccer", 100)

@@ -2,160 +2,267 @@
 
 `player derive` reads every raw file and writes `data/artifacts/`, which R2 serves under
 `artifacts/`. Nothing in it is edited by hand or kept between runs: each run rebuilds every
-file from `data/raw/`.
+file from `data/raw/`. Why the files look like this: decision record 0003.
 
-| file | one row is | for |
+| file | holds | built by |
 |---|---|---|
-| `battlelog_core.json` | one tracked player in one battle | every battle question across players |
-| `battlelog_duels_detail.json` | one brawler of one tracked player in one duels battle | duels, per brawler |
-| `snapshots_core.json` | one tracked player in one daily snapshot | account progression |
-| `snapshot_detail/{TAG}.json` | one brawler of that player in one daily snapshot | one player's brawler history |
+| `accounts.json` | every tracked player's account, one row per snapshot | `player/snapshots/accounts.py` |
+| `players/{TAG}.json` | one player's account details and brawlers, over time | `player/snapshots/history.py` |
+| `battles/{YYYY-MM}.json` | every battle of a month, every player in it | `player/battles/` |
+| `names.json` | every id the API has shown, with its names | `player/names.py` |
 
-The core files hold every player, so the front can compare them. The detail files are
-split per player: each is several MB, and a page only needs one.
+Everything is stored by **id** (brawlers, items, gears, skins, maps, modes), the ids of the
+reference data. Names come from the reference data, or from `names.json` for an id it does
+not have yet. Files are compact JSON, times are Unix seconds (UTC), and keys are snake_case
+(`highest_trophies`, `damage_dealt`).
 
 ## Who is in them
 
-The **tracked players are the players of the raw snapshots**, every tag that appears in
-any snapshot file. `derive` builds from what is in `data/raw/`, never from `tracked.json`,
-so the same raw data always gives the same artifacts.
+The **tracked players are the players of the raw snapshots**: every tag that appears in any
+snapshot file. `derive` builds from what is in `data/raw/`, never from `tracked.json`, so the
+same raw data always gives the same artifacts. A player added to the tracked list counts
+from their first snapshot (the next 21:00 run), for every battle already collected with them
+in it too.
 
-A battle is shared by up to 10 players, most of them untracked. Only tracked players get
-rows. A player added to the tracked list gets battle rows once their first snapshot exists
-(the next 21:00 run), and then for every battle already collected with them in it.
+## Snapshots: states over time
 
-## Encoding
+A snapshot is a picture of a player's account, taken about once a day. How each value is
+stored depends on how often it changes (decision record 0003, section 2).
 
-All files are JSON, written by the models' `to_json()`.
+### accounts.json
 
-**Columnar.** The core files are a set of columns of equal length `n`, not a list of
-objects. Row `i` is the `i`-th value of every column:
+One row per tracked player per snapshot, every value as a **series** (its value at that
+snapshot). These values change in up to half of the snapshots, the whole file is small, and
+a series is drawn as a chart directly. It holds every player, so a page comparing players
+loads one file.
 
 ```json
 {
-  "n": 43291,
-  "player_dict": ["#2L0U0PGRL", "#LLJGJQVY", ...],
-  "brawler_dict": ["SHELLY", "COLT", ...],
-  "battle_time": [1773531472, ...],
-  "player": [0, 0, 1, ...],
-  "brawler": [23, 45, 23, ...],
-  ...
+  "lists": {"player": ["#2L0U0PGRL", "#LLJGJQVY", ...]},
+  "accounts": {"n": 3051, "time": [1773531472, ...], "player": [0, 1, ...], "trophies": [...], ...}
 }
 ```
 
-**Dictionary encoding.** Repeated strings (tags, modes, maps, battle types, brawlers) are
-stored once in a `*_dict` list; the column holds the index. `player[i] = 1` means
-`player_dict[1]`.
+Columns: `time`, `player` (index into `lists.player`), `trophies`, `highest_trophies`,
+`victories_3v3`, `victories_solo`, `victories_duo`, `exp_level`, `exp_points`, `fame`,
+`total_prestige_level`, `ranked_elo`, `ranked_rank`, `highest_season_ranked_elo`,
+`highest_season_ranked_rank`, `highest_all_time_ranked_elo`, `highest_all_time_ranked_rank`,
+`ranked_season_id`, and `brawlers`, the number of brawlers unlocked.
 
-**Times** are Unix timestamps in seconds, UTC.
+A value the snapshot does not have is `null`: the ranked values, `exp_points` and
+`total_prestige_level` before 2026-05-09 (v1 did not collect them), `fame` before
+2026-09-05. Season values (`highest_season_*`) drop at each season reset: a chart shows that
+as a reset, not as a loss.
 
-**Booleans of ownership** in the snapshot detail are `true` or `null`, never `false`: most
-brawlers do not own most items, and `null` is what a missing value reads as.
+### players/{TAG}.json
 
-**Names, not ids.** Brawlers, modes and maps are stored by name, as the API gives them.
-Reference data is keyed by id, so the two cannot be joined yet. The ids are still in the
-raw files: see "Joining player data to reference data" in `docs/README.md`.
-
-## battlelog_core.json
-
-Dictionaries: `mode_dict`, `map_dict`, `battle_type_dict`, `brawler_dict`, `player_dict`.
-
-| column | value |
-|---|---|
-| `battle_time` | start of the battle |
-| `player` | index in `player_dict` |
-| `mode`, `map`, `battle_type`, `brawler` | index in their dictionary. A missing map is `"unknown"` |
-| `result` | `1` win, `0` loss (see below) |
-| `trophy_change` | the player's trophy change, or `null` |
-| `is_star_player` | `1` if the player was star player, else `0` |
-
-`result` depends on the mode:
-
-- **Team modes and duels**: `1` for the winning side, `0` for the other.
-- **Showdown**: `1` for rank 1 (the winning team in duo and trio), `0` for any other rank.
-  The exact rank is not stored.
-- **Draws** are a known bug: they are recorded as a win for one team and a loss for the
-  other. The model has a `2` for draws, but the parser never produces it (#109).
-
-A **duels** row holds the three brawlers as one string, `"duels|BRAWLER1|BRAWLER2|BRAWLER3"`,
-and the sum of their trophy changes. The split is in `battlelog_duels_detail.json`.
-
-**Trophy changes.** The API gives the trophy change of the battlelog's owner only.
-Teammates and opponents have their own, which only their own battlelog shows. Since every
-tracked player's battlelog is collected, each tracked player's row gets their own change
-when the copies of the battle are merged.
-
-**Duplicates.** The same battle appears in several battlelogs (one per tracked player in
-it) and can appear in two daily files. Battles are merged by `battle_time` and
-participants within a file, and rows by `(battle_time, player)` across files. Both merges
-must agree, so that the output does not depend on how battles are split across files.
-
-## battlelog_duels_detail.json
-
-Duels only, one row per brawler, three per player per battle. Join back to the core with
-`(battle_time, player)`.
-
-Columns: `battle_time`, `player`, `brawler` (index in `brawler_dict`, single names),
-`brawler_position` (`0` to `2`), `trophy_change` (that brawler's), `power`, `trophies`
-(before the battle).
-
-## snapshots_core.json
-
-One row per player per snapshot. Columns: `timestamp`, `player`, `trophies`,
-`highest_trophies`, `win_solo`, `win_duo`, `win_3v3`, `prestiges`, `brawler_count`, and the
-ranked columns `ranked_current_{rank,elo}`, `ranked_highest_season_{rank,elo}`,
-`ranked_highest_OAT_{rank,elo}` (`null` when the API does not give them).
-
-## snapshot_detail/{TAG}.json
-
-One file per tracked player, named after the tag without `#`. One columnar block per
-brawler the player has owned:
+One file per tracked player, named after the tag without `#`: everything a player page needs
+about the account and its brawlers. It has one time axis, `times`, the times of the player's
+snapshots, and everything else refers to a snapshot by its index in it:
 
 ```json
 {
-  "player_tag": "#2L0U0PGRL",
+  "tag": "#2L0U0PGRL",
+  "times": [1773531472, 1773617361, ...],
+  "account": {"name": [0, "JOEL"], "icon": [56, 28000230], "club": [56, {"tag": "#80QPP8V8P", "name": "Baltrou"}]},
   "brawlers": {
-    "SHELLY": {"n": 259, "timestamp": [...], "trophies": [...], "power": [...], ...},
-    ...
+    "16000000": {
+      "unlocked": 0,
+      "trophies": [0, 1103, 178, 1095, 185, 1085],
+      "power": [0, 11],
+      "gadgets": {"23000255": 0, "23000288": 57},
+      "gears": {"62000002": [3, 1, 80, 2]},
+      "buffies": {"gadget": 140},
+      "skins": {"29000722": 56}
+    }
   }
 }
 ```
 
-Columns: `timestamp`, `trophies`, `power`, `has_gadget1`, `has_gadget2`, `has_sp1`,
-`has_sp2`, `has_hc`, `gear_count`, `buffie_gadget`, `buffie_sp`, `buffie_hc`. A brawler
-unlocked recently has fewer rows than the others: its series starts at the first snapshot
-that has it.
+- **Change points** are a flat `[index, value, index, value, ...]` list: a value is stored
+  only when it differs from the one before. `trophies: [0, 1103, 178, 1095]` is 1103 from
+  snapshot 0, 1095 from snapshot 178. The date of snapshot 178 is `times[178]`: snapshots
+  are not evenly spaced.
+- **Acquisitions** are the index of the first snapshot that has something, since nothing is
+  ever lost: `unlocked`, each gadget, star power and hypercharge (`gadgets`, `star_powers`,
+  `hypercharges`), each buffie (`gadget`, `star_power`, `hypercharge`), each skin seen on the
+  brawler.
+- **Account values** that rarely change, as change points: `name`, `name_color`, `icon`,
+  `club` (`null` when the player leaves it), `is_qualified_from_championship_challenge`,
+  `best_robo_rumble_time`, `best_time_as_big_brawler`.
+- **Brawler values**, as change points: `trophies`, `highest_trophies`, `power`, `rank`,
+  `prestige_level`, `current_win_streak`, `max_win_streak`, and each gear's level (`gears`,
+  by gear id).
+
+A value v1 did not collect (before 2026-05-09, snapshot 56 for the first players) is simply
+absent until the first snapshot that has it: `current_win_streak: [56, 3]` says nothing
+about the streak before snapshot 56, it does not say 0.
+
+## Battles: one small database per month
+
+A month file holds every battle played that month (UTC), whoever played it, as a few
+tables that point to each other by row number. A battle is stored once, however many
+tracked players were in it.
+
+Each table is a set of columns of the same length `n`: row `i` is the `i`-th value of every
+column. A link to another table is a row number in it, and a value that repeats a lot (a
+brawler id, a map id, a tracked tag) is an index into the file's `lists`. A tiny month with
+one battle, three players and one ban:
+
+```json
+{
+  "lists": {"player": ["#AAA"], "brawler": [16000000, 16000001], "map": [15000001], "type": ["ranked"]},
+  "battles": {"n": 1, "time": [1796292900], "mode": [5], "map": [0], "type": [0], "winner": [0], "star": [1], ...},
+  "participants": {"n": 3, "battle": [0, 0, 0], "team": [0, 0, 1], "brawler": [0, 1, 0],
+                   "player": [0, -1, -1], "name": [null, "bob", "eve"], ...},
+  "stats": {"n": 2, "participant": [0, 2], "kills": [3, 1], ...},
+  "bans": {"n": 1, "participant": [2], "brawler": [1]}
+}
+```
+
+Participant 1 is bob, in battle 0, team 0, with brawler `lists.brawler[1]`, and he was the
+star player (`battles.star` is 1). Participant 0 is the tracked player `#AAA`. Eve, in the
+other team, banned brawler 16000001.
+
+### Tables
+
+| table | one row per | columns |
+|---|---|---|
+| `battles` | battle | `time`, `mode`, `map`, `type`, `duration`, `level`, `winner`, `star` |
+| `participants` | player in a battle, every team | `battle`, `team`, `brawler`, `power`, `trophies`, `player`, `name` |
+| `stats` | participant with end-of-game stats | `participant`, `kills`, `deaths`, `damage_dealt`, `damage_taken`, `healing`, `mode_stat` |
+| `trophy_changes` | tracked participant with a trophy change | `participant`, `trophy_change` |
+| `bans` | ban (solo ranked) | `participant`, `brawler` |
+| `duels` | brawler of a duels participant | `participant`, `position`, `brawler`, `power`, `trophies`, `trophy_change` |
+
+- `battles.mode` is the event's `modeId`, `level` the boss fight difficulty id. `map` and
+  `type` go through `lists`. A battle with no map has map id `0`.
+- `participants.trophies` is the brawler's trophies before the battle. `player` is an index
+  into `lists.player` for a tracked player, `-1` for anyone else. Tracked players are kept
+  by tag only (their name is in the snapshots), others by name only: strangers' tags are of
+  no use and would make the file 70% bigger.
+- `stats.mode_stat` is the value of the mode's stat (goals, gems held, ...). Which stat it
+  is depends on the mode only, and is in `names.json` (`mode_stat`).
+- Optional data (stats, trophy changes, bans, duels) has its own table, with rows only where
+  the data exists, instead of mostly-`null` columns.
+
+### Conventions
+
+`null` means "does not apply": no `duration` in showdown, no `star` in duels, no `type` in
+PvE, no `mode_stat` in knockout. `-1` means "unknown, or not on this row": the `player` of
+an untracked player, the `power` and `trophies` the API sometimes hides, and the `brawler`,
+`power` and `trophies` of a duels participant, whose three brawlers are in `duels`.
+
+### Results
+
+Results are not stored per player: a player won if their team is `battles.winner`.
+
+- **Team modes and duels**: `winner` is the winning team's index, `null` for a draw.
+- **Showdown**: teams are listed in rank order, so `winner` is `0` and a team's rank is its
+  index plus one.
+- **PvE** (boss fights): every player is in one team against bots. `winner` is `0` for a
+  victory, `-1` for a defeat.
+- **megaBoss20P** (2026-09, 20 players against a boss) gave each player their own result: a
+  victory only for those who survived until the boss was killed. Two of its battles have
+  tracked players who disagree; they are recorded as a victory (decided by @louisbgl, #128).
+
+### Trophy changes
+
+The API gives a battle's trophy change to the player whose battlelog it is, and no one else:
+teammates' changes differ, since they depend on each brawler's trophies. Every tracked
+player's battlelog is collected, so every tracked participant gets their own change, from
+their own copy of the battle, and no one else gets one. Friendly and PvE battles have none.
+
+In duels, every brawler of the owner has its own change, in `duels.trophy_change`. The API
+also gives the opponent's changes: they are not kept, like every change that is not the
+owner's.
+
+### Copies of a battle
+
+The same battle is in the battlelog of every tracked player who played it, and often in two
+daily raw files. A battle is identified by its time and the tags of everyone in it (two
+battles can start in the same second), and its copies are merged, earliest raw file first.
+They agree on everything (checked on all raw data, 2026-12-10) except:
+
+- **stats and bans**, public since 2026-11-11: copies of a battle fetched before that have
+  none, later copies have them. They are taken from the copy that has them.
+- **names**: a player renamed between two fetches has two names. The earliest copy's name is
+  kept, the closest to the battle.
+- **results**: only in megaBoss20P, see above. In any other mode, copies that disagree on
+  the winner stop `derive` with an error: it means the winner logic or the API changed.
+
+## names.json
+
+Every id the API has shown, with its names in the order they first appeared and when it was
+first seen (Unix seconds). The site takes names from the reference data first and falls back
+to this table, so a brawler new to the API has a name from its first day.
+
+```json
+{
+  "brawler": {"16000101": {"names": ["GLOWBERT", "GLOWY"], "first_seen": 1774211897}},
+  "mode": {"24": {"names": ["duels", "tagTeam"], "first_seen": 1774684621}},
+  ...
+}
+```
+
+| kind | id | name |
+|---|---|---|
+| `brawler` | brawler id (owned, played, banned) | its name |
+| `gadget`, `star_power`, `hypercharge`, `gear` | item id | its name |
+| `skin` | skin id | its name |
+| `map` | `event.id` | the map's name |
+| `mode` | `event.modeId` | the event's mode (`brawlArena`, `trioShowdown`, ...) |
+| `mode_family` | `event.modeId` | the rules underneath (`siege`, `duoShowdown`, ...) |
+| `mode_stat` | `event.modeId` | what `stats.mode_stat` counts (`goals`, `gemsHeld`, ...) |
+| `level` | boss fight difficulty id | its name |
+
+A rename adds a name to the same id (GLOWBERT became GLOWY). Supercell also reuses mode
+ids: `modeId 24` was `duels`, then `tagTeam`. That is why the mode's family and stat are
+recorded here per id, with dates, instead of being assumed fixed.
 
 ## Guarantees
 
-- **Rebuildable.** `player derive` rebuilds every file from `data/raw/` alone. A corrupted
-  or wrong artifact is fixed by rebuilding, and a new artifact covers every day already
-  collected.
+- **Rebuildable.** Every file is rebuilt from `data/raw/` on each run.
 - **Deterministic.** The same raw data gives byte-identical files: raw files are read in
-  date order, and nothing depends on hash order or the local time zone.
-  `pipelines/scripts/verify_determinism.py` checks it.
-- **Validated.** Each columnar model has `validate()`, which checks that every column has
-  `n` values. A failure aborts `derive` before anything is uploaded.
-- **Never half-built.** A stage with no raw input (no battlelog files, say) is skipped with
-  a warning and leaves its previous file in place.
+  date order, owners in tag order, and lists are filled in order of first appearance.
+- **Validated.** Every column of every table is checked to have `n` values before a file is
+  written (`player/columnar.py`). A failure aborts `derive` before anything is uploaded.
+- **Never half-built.** A stage with no raw input (no snapshot or no battlelog files) is
+  skipped with a warning and its old files stay. `names.json` is not written when nothing
+  was found.
 
-## Memory
+`pipelines/scripts/verify_determinism.py` checks the second point: two runs, different hash
+seeds and time zones, byte-identical outputs.
 
-The VM has 1 GB of RAM, and raw data only grows, so `derive` holds **one raw file in
-memory at a time**:
+## Stages and memory
 
-- battlelog core: each file is parsed, turned into columns, merged into the result, then
-  dropped. Parsed battles are the heavy part, about 1.5 times the raw size.
-- snapshots core: rows are appended straight from the raw JSON, without building models.
-- snapshot detail: each file is read once and feeds every player's builder.
+`derive` runs three stages, in this order:
 
-Numbers: `performance.md`.
+1. **snapshots**: reads each raw snapshot file once, builds every player's history and the
+   accounts rows, and returns the tracked players.
+2. **battles**: needs the tracked players (who gets a tag, who gets a trophy change).
+3. **names**: writes `names.json`, which both stages fed.
+
+The VM has 1 GB of RAM and raw data only grows, so memory must not grow with the history.
+Player histories are change points, small enough to keep for every player at once (about
+15 MB). Battles are built **one month at a time**: each month reads only the raw files that
+can hold its battles, is merged, written and dropped before the next. Memory is bounded by
+the biggest month, not by the whole history: about 100 MB for the battles stage on
+2026-12-10, against 519 MB when every battle was held at once.
+
+Which files hold a month is known from their names. `fetch` keeps only the battles of the
+last 48 hours (`paths.BATTLELOG_WINDOW`), so the file of a day holds battles from that day
+and the two before it at most, and a month is in its own files and the first two of the
+next month. Fetch and derive share the constant, and `derive` stops with an error if a raw
+file holds an older battle: a month built without some of its copies would be wrong without
+anyone noticing. Numbers: `performance.md`.
 
 ## Adding an artifact
 
-1. A model in its own module: `from_*` to build it, `to_json()`, and `validate()` if it is
-   columnar.
-2. A `gen_*` function in `derive.py`, taking `out_dir`, reading raw files one at a time.
-3. A `profiler.stage(...)` in `derive.run()`.
-4. `player derive -v`, then `verify_determinism.py`.
+1. Decide what it holds and how in decision record 0003 (or a new one).
+2. Pure functions in their own module, raw dicts in, rows or change points out, with unit
+   tests on small inline samples.
+3. A `gen_*` function in `derive.py` that reads and writes around them, and a
+   `profiler.stage(...)` in `derive.run()`.
+4. `player derive -v`, then `verify_determinism.py`, and the numbers in `performance.md`.
 5. Tell the front: the file appears in R2 after the next VM run following the merge.

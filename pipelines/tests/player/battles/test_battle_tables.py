@@ -1,5 +1,6 @@
 from player.battles.names import register_names
-from player.battles.tables import Lookup, lengths_match, month_tables
+from player.battles.tables import month_tables
+from player.columnar import lengths_match
 from player.names import NameRegistry
 
 NOV = 1793534400  # 2026-11-01 12:00:00 UTC
@@ -41,12 +42,6 @@ def battle(teams, time=NOV, trophy_changes=None, **extra):
         "trophy_changes": trophy_changes or {},
         **extra,
     }
-
-
-def test_lookup_indexes_by_first_appearance():
-    lookup = Lookup()
-    assert [lookup.index(v) for v in ["b", "a", "b", "c"]] == [0, 1, 0, 2]
-    assert lookup.values == ["b", "a", "c"]
 
 
 def test_lengths_match():
