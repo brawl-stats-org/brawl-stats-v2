@@ -1,5 +1,11 @@
 """What sync_from_r2 compares, skips and downloads."""
 
+import sys
+from pathlib import Path
+
+import pytest
+import sync_from_r2
+from fake_s3 import FakeS3
 from sync_from_r2 import (
     DiffStatus,
     FileInfo,
@@ -146,6 +152,40 @@ def test_no_hidden_line_at_the_cap(capsys):
 def test_skipped_keys_capped_too(capsys):
     backups = [f"artifacts-backup-{n:02}/battlelog_core.json" for n in range(12)]
     assert printed_paths(capsys, backups, verbose=True) == backups[:10] + ["..."]
+
+
+@pytest.fixture
+def recovering(s3: FakeS3, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """R2 holds a battlelog and a snapshot; the local data/ only has the battlelog."""
+    s3.objects = {BATTLELOG: b"battles", SNAPSHOT: b"snapshot"}
+    data = tmp_path / "data"
+    (data / BATTLELOG).parent.mkdir(parents=True)
+    (data / BATTLELOG).write_bytes(b"battles")
+    monkeypatch.chdir(tmp_path)  # DATA_ROOT is data/ under the working directory
+    return data
+
+
+def run_main(monkeypatch: pytest.MonkeyPatch, *argv: str):
+    monkeypatch.setattr(sys, "argv", ["sync_from_r2.py", *argv])
+    sync_from_r2.main()
+
+
+def test_dry_run_downloads_nothing(recovering: Path, monkeypatch: pytest.MonkeyPatch, capsys):
+    run_main(monkeypatch)
+    assert f"{SNAPSHOT}  R2:" in capsys.readouterr().out
+    assert not (recovering / SNAPSHOT).exists()
+
+
+def test_execute_downloads_what_is_missing(recovering: Path, monkeypatch: pytest.MonkeyPatch):
+    run_main(monkeypatch, "--execute")
+    assert (recovering / SNAPSHOT).read_bytes() == b"snapshot"
+
+
+def test_in_sync_says_so_in_one_line(recovering: Path, monkeypatch: pytest.MonkeyPatch, capsys):
+    (recovering / SNAPSHOT).parent.mkdir(parents=True)
+    (recovering / SNAPSHOT).write_bytes(b"snapshot")
+    run_main(monkeypatch, "--execute")
+    assert capsys.readouterr().out == "All 2 files in sync with R2\n"
 
 
 def test_history_index_downloaded_last():
