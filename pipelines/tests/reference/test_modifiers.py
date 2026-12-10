@@ -58,3 +58,22 @@ def test_scale_damage_reads_its_base_through_the_scale_type():
 def test_scale_damage_is_unresolved_without_row_scale_or_base(context):
     with pytest.raises(Unresolved):
         modifiers.scale_damage(-500, context)
+
+
+def test_escalate_to_last_ring_adds_one_step_per_ring_after_the_first():
+    card = {"AreaEffect": "Ring1;Ring2;Ring3"}
+    assert modifiers.escalate_to_last_ring(1000, ctx(row={"DamageModifier": 20}, card=card)) == 1400
+
+
+@pytest.mark.parametrize(
+    "context",
+    [
+        ctx(card={"AreaEffect": "Ring1"}),  # no row
+        ctx(row={"DamageModifier": 0}, card={"AreaEffect": "Ring1"}),  # no step
+        ctx(row={"DamageModifier": 20}),  # no card
+        ctx(row={"DamageModifier": 20}, card={"AreaEffect": ""}),  # no rings
+    ],
+)
+def test_escalate_to_last_ring_is_unresolved_without_step_or_rings(context):
+    with pytest.raises(Unresolved):
+        modifiers.escalate_to_last_ring(1000, context)
