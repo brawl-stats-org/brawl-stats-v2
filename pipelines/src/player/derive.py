@@ -15,7 +15,8 @@ from . import paths
 from .battles.merge import merge_battles
 from .battles.names import register_names
 from .battles.parse import day_of, month_of, parse_battle
-from .battles.tables import lengths_match, month_tables
+from .battles.tables import month_tables
+from .columnar import lengths_match
 from .brawl_account_columnar import BrawlAccountColumnar
 from .brawl_battlelog import BattleLog
 from .brawl_battlelog_columnar import BattleLogColumnar
