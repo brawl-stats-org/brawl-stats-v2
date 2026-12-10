@@ -67,6 +67,12 @@ def test_history_checkout_arguments_do_not_shadow_the_dispatch():
     assert callable(args.run)
 
 
+@pytest.mark.parametrize("argv", [[], ["literals"], ["history"]])
+def test_a_command_group_without_its_subcommand_is_rejected(argv):
+    with pytest.raises(SystemExit):
+        parse(*argv)
+
+
 # E3.3
 def test_upload_is_a_dry_run_unless_execute():
     assert parse("upload").execute is False
