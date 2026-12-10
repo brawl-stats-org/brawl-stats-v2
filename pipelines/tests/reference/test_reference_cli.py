@@ -219,3 +219,21 @@ def test_upload_forwards_execute_and_verbose(
     monkeypatch.setattr(upload, "run", fake)
     assert cli.cmd_upload(parse(*argv), monitor="the monitor") == {"Uploaded": 2}
     assert fake.calls == [((), {"dry_run": dry_run, "verbose": verbose, "monitor": "the monitor"})]
+
+
+@pytest.mark.parametrize(
+    ("argv", "generate", "check"),
+    [
+        (["review", "shelly", "--positional"], [(("shelly", True), {})], []),
+        (["review"], [(("", False), {})], []),
+        (["review", "--check"], [], [((), {})]),
+    ],
+)
+def test_review_generates_or_checks(monkeypatch: pytest.MonkeyPatch, argv, generate, check):
+    from reference.tools import review
+
+    fake_generate, fake_check = Recorder(), Recorder()
+    monkeypatch.setattr(review, "generate", fake_generate)
+    monkeypatch.setattr(review, "check", fake_check)
+    cli.cmd_review(parse(*argv))
+    assert (fake_generate.calls, fake_check.calls) == (generate, check)
