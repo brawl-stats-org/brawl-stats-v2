@@ -8,7 +8,11 @@ TABLES = {
         "Weapon": {"Name": "Weapon", "Damage": 1000},
     },
     "characters": {"Hero": {"Name": "Hero", "Hitpoints": 3000, "WeaponSkill": "Weapon"}},
-    "traits": {"Packed": {"Name": "Packed", "Value": "60;1000"}},
+    "traits": {
+        "Packed": {"Name": "Packed", "Value": "60;1000"},
+        "Plain": {"Name": "Plain", "Value": 40},
+        "Gaps": {"Name": "Gaps", "Value": ";1000;;5"},
+    },
 }
 CARD = {"Name": "Card", "Skill": "Dash", "Target": "Hero", "Value": 10, "Traits": "Packed;"}
 ROOTS = {"card": CARD}
@@ -46,6 +50,27 @@ def test_unknown_column_is_unresolved_not_an_error():
 
 def test_named_root():
     assert walker.resolve("skill[Weapon].damage", {}) == 1000
+
+
+def traits(names: str) -> dict:
+    return {"card": {"Name": "Card", "Traits": names}}
+
+
+def test_one_hop_target_is_a_row_several_are_a_list():
+    assert walker.resolve("card.trait", traits("Packed")) == TABLES["traits"]["Packed"]
+    assert walker.resolve("card.trait", traits("Plain;Packed")) == [
+        TABLES["traits"]["Plain"],
+        TABLES["traits"]["Packed"],
+    ]
+
+
+def test_index_past_the_last_target_is_unresolved():
+    assert walker.resolve("card.trait[1]", traits("Plain;Packed")) == TABLES["traits"]["Packed"]
+    assert walker.resolve("card.trait[2]", traits("Plain;Packed")) is None
+
+
+def test_several_rows_the_first_that_can_walk_answers():
+    assert walker.resolve("card.trait.value2", traits("Plain;Packed")) == 1000
 
 
 def test_combinators():
