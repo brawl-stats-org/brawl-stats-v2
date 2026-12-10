@@ -164,3 +164,24 @@ def test_a_failing_interactive_tool_raises(monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setattr(sys, "argv", ["reference", "history", "checkout", "nope", "out"])
     with pytest.raises(ValueError, match="unknown run"):
         cli.main()
+
+
+class Recorder:
+    """Stands in for the function a command calls, and keeps its arguments."""
+
+    def __init__(self, returns=None):
+        self.calls = []
+        self.returns = returns
+
+    def __call__(self, *args, **kwargs):
+        self.calls.append((args, kwargs))
+        return self.returns
+
+
+def test_fetch_forwards_full(monkeypatch: pytest.MonkeyPatch):
+    from reference.fetch import run
+
+    fake = Recorder(returns={"Files": 3})
+    monkeypatch.setattr(run, "run", fake)
+    assert cli.cmd_fetch(parse("fetch", "--full"), monitor=None) == {"Files": 3}
+    assert fake.calls == [((), {"full": True})]
