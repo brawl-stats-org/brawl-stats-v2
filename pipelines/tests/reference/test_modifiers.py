@@ -36,3 +36,25 @@ def test_percent_of_truncates_and_takes_the_magnitude_only_when_asked():
     assert modifiers.percent_of("a")(33, ctx({"a": 10})) == 3.3
     assert modifiers.percent_of("a", truncated=True)(33, ctx({"a": 10})) == 3
     assert modifiers.percent_of("a", magnitude=True)(-33, ctx({"a": 10})) == 3.3
+
+
+def test_scale_damage_type_0_is_absolute():
+    assert modifiers.scale_damage(-500, ctx(row={"DamageScaleType": 0})) == 500
+
+
+def test_scale_damage_reads_its_base_through_the_scale_type():
+    base = modifiers.schema.DAMAGE_SCALE[1]
+    assert modifiers.scale_damage(-50, ctx({base: 2000}, row={"DamageScaleType": 1})) == 1000
+
+
+@pytest.mark.parametrize(
+    "context",
+    [
+        ctx(),  # no row
+        ctx(row={"DamageScaleType": 3}),  # not decoded
+        ctx(row={"DamageScaleType": 1}),  # base missing
+    ],
+)
+def test_scale_damage_is_unresolved_without_row_scale_or_base(context):
+    with pytest.raises(Unresolved):
+        modifiers.scale_damage(-500, context)
