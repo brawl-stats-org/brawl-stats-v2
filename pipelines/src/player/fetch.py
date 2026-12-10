@@ -2,7 +2,7 @@
 
 import os
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 
 from common import paths as common_paths
 from common import storage
@@ -140,8 +140,8 @@ def collect_battlelogs(
     if verbose:
         print(f"{BATTLELOGS} Starting with {len(battlelog_data)} existing players")
 
-    # Filter cutoff: only keep battles from last 48 hours
-    cutoff_time = datetime.now(timezone.utc) - timedelta(hours=48)
+    # Filter cutoff: only keep recent battles (derive relies on it, see paths.BATTLELOG_WINDOW)
+    cutoff_time = datetime.now(timezone.utc) - paths.BATTLELOG_WINDOW
 
     # Fetch and merge battlelogs for each player
     fetch_failures = 0
@@ -153,7 +153,7 @@ def collect_battlelogs(
             raw_log = fetch_battlelog(tag, monitor=monitor)
             new_items = raw_log.get("items", [])
 
-            # Filter to only battles from last 48 hours
+            # Filter to only battles from the window
             filtered_items = []
             for item in new_items:
                 try:
@@ -183,7 +183,7 @@ def collect_battlelogs(
                 total_count = len(seen)
                 added = total_count - len(old_items)
                 print(
-                    f"{BATTLELOGS}   {tag}: {new_count} fetched, {filtered_count} recent, {skipped} skipped (>48h), {added} new, {total_count} total"
+                    f"{BATTLELOGS}   {tag}: {new_count} fetched, {filtered_count} recent, {skipped} skipped (too old), {added} new, {total_count} total"
                 )
 
         except Exception as e:

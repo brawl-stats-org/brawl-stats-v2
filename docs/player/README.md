@@ -14,5 +14,6 @@ packages: `docs/decisions/0001-pipeline-code-layout.md`.
 | [commands.md](commands.md) | you want to run a command, or know what the VM runs and when |
 | [collection.md](collection.md) | you need to know what `fetch` collects, how often, and how it fails |
 | [artifacts.md](artifacts.md) | you read or add an artifact: formats, encodings, guarantees |
+| [artifacts-new.md](artifacts-new.md) | you read the new artifacts (battles, names), built next to the old ones until #129 |
 | [official-api.md](official-api.md) | you parse an API response: endpoints, battle shapes, quirks |
 | [performance.md](performance.md) | you need sizes, generation time and memory, or storage costs |

@@ -154,7 +154,7 @@ columnar tables that point to each other by row index:
 | `participants` | player in a battle, every team | battle, team, brawler, power, trophies before, player, name |
 | `stats` | participant with end-of-game stats | participant, kills, deaths, damage dealt, damage taken, healing, mode stat |
 | `trophy_changes` | tracked participant | participant, trophy change |
-| `bans` | ban (solo ranked) | battle, team, brawler |
+| `bans` | ban (solo ranked) | participant, brawler |
 | `duels` | brawler in a duel | participant, position, brawler, power, trophies before, trophy change |
 
 - **Optional data has its own table**, with rows only where the data exists. In one wide
