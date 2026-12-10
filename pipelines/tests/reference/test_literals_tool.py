@@ -72,6 +72,7 @@ def test_set_stores_the_value_with_its_provenance(literals_file: Path):
         "dump": DUMP_DATE,
         "why": "Spike Super lifesteal",
     }
+    assert '"value": 75,' in literals_file.read_text()  # 75, not 75.0
 
 
 def test_set_without_why_keeps_the_previous_one(literals_file: Path):
@@ -94,11 +95,18 @@ def test_scale_multiplies_and_restamps(literals_file: Path):
     assert entry["why"] == "measured 470 x3"
 
 
+def test_scale_keeps_decimals_and_a_new_why(literals_file: Path):
+    tool.scale("Duelist_unique_2", "VALUE2", 1.001, "patch 64")
+    entry = entries(literals_file)["Duelist_unique_2.VALUE2"]
+    assert (entry["value"], entry["why"]) == (1411.41, "patch 64")
+
+
 # E6.3
 def test_scale_refuses_an_unknown_literal_and_writes_nothing(literals_file: Path):
     before = literals_file.read_bytes()
-    with pytest.raises(SystemExit):
+    with pytest.raises(SystemExit) as exit:
         tool.scale("Nobody", "VALUE1", 2, None)
+    assert exit.value.code == 1
     assert literals_file.read_bytes() == before
 
 
