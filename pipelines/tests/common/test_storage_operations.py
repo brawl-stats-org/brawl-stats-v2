@@ -46,6 +46,11 @@ def test_list_files_describes_each_file(s3: FakeS3):
     ]
 
 
+def test_list_files_without_a_prefix_lists_the_whole_storage(s3: FakeS3):
+    s3.objects = {"raw/a.json": b"", "other/b.json": b""}
+    assert [file.key for file in storage.list_files()] == ["other/b.json", "raw/a.json"]
+
+
 def test_list_files_of_an_empty_prefix_is_empty(s3: FakeS3):
     assert storage.list_files("raw/") == []
     assert storage.list_keys("raw/") == set()
