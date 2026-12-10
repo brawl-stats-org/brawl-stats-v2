@@ -135,7 +135,7 @@ def test_check_flags_unused_and_stale_literals(
         json.dumps(
             {
                 used_key: {**real[used_key], "dump": dump.generated_at()},
-                "ShotgunGirl_unique.VALUE9": {"value": 1, "dump": dump.generated_at()},
+                "ShotgunGirl_unique.VALUE9": {"value": 1, "dump": ""},
                 "Cactus_unique.VALUE1": {**real["Cactus_unique.VALUE1"], "dump": "2025-01-01"},
             }
         )
@@ -149,3 +149,4 @@ def test_check_flags_unused_and_stale_literals(
     assert f"{used_key}  unused" not in out
     assert "Cactus_unique.VALUE1  verified against an older dump" in out
     assert f"{used_key}  verified against an older dump" not in out
+    assert "ShotgunGirl_unique.VALUE9  verified" not in out  # no dump date: never stale
