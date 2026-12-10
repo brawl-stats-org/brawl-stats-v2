@@ -67,6 +67,32 @@ def test_history_checkout_arguments_do_not_shadow_the_dispatch():
     assert callable(args.run)
 
 
+@pytest.mark.parametrize("action", ["list", "check"])
+def test_literals_actions_without_arguments(action):
+    assert parse("literals", action).action == action
+
+
+@pytest.mark.parametrize("action", ["set", "scale"])
+def test_literals_set_and_scale_read_a_number(action):
+    args = parse("literals", action, "Card", "VALUE1", "1.5", "--why", "patch notes")
+    assert (args.action, args.card, args.token, args.number, args.why) == (
+        action,
+        "Card",
+        "VALUE1",
+        1.5,
+        "patch notes",
+    )
+
+
+def test_trace_reads_the_description_and_the_token():
+    args = parse("trace", "TID_X_DESC", "card.Value")
+    assert (args.desc_tid, args.token) == ("TID_X_DESC", "card.Value")
+
+
+def test_history_checkout_is_the_action():
+    assert parse("history", "checkout", "2026-11-13T151935Z", "out").action == "checkout"
+
+
 @pytest.mark.parametrize("argv", [[], ["literals"], ["history"]])
 def test_a_command_group_without_its_subcommand_is_rejected(argv):
     with pytest.raises(SystemExit):
