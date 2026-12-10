@@ -134,6 +134,28 @@ def test_a_successful_pipeline_command_exits_0(monkeypatch: pytest.MonkeyPatch):
     assert cli.main() == 0
 
 
+def test_main_hands_a_pipeline_command_to_the_contract(monkeypatch: pytest.MonkeyPatch):
+    calls = []
+
+    def fake_run_pipeline(name, run, notify_errors, notify_success):
+        calls.append((name, notify_errors, notify_success, run("the monitor")))
+        return 0
+
+    monkeypatch.setattr(cli, "run_pipeline", fake_run_pipeline)
+    monkeypatch.setattr(cli, "cmd_upload", lambda args, monitor: (args.command, monitor))
+    monkeypatch.setattr(sys, "argv", ["reference", "upload", "--notify-errors"])
+    assert cli.main() == 0
+    assert calls == [("reference upload", True, False, ("upload", "the monitor"))]
+
+
+def test_main_runs_an_interactive_tool_with_its_arguments(monkeypatch: pytest.MonkeyPatch):
+    seen = []
+    monkeypatch.setattr(cli, "cmd_history", lambda args: seen.append(args.run_name))
+    monkeypatch.setattr(sys, "argv", ["reference", "history", "checkout", "run1", "out"])
+    assert cli.main() == 0
+    assert seen == ["run1"]
+
+
 def test_a_failing_interactive_tool_raises(monkeypatch: pytest.MonkeyPatch):
     def broken(args):
         raise ValueError("unknown run")
