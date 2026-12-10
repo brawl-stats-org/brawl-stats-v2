@@ -91,10 +91,13 @@ the survivors: each one is a missing test or an equivalent mutant (a change with
 observable effect).
 
 ```bash
-cd pipelines
-uv run mutmut run "reference.fetch.*"
-uv run mutmut browse
+pipelines/scripts/mutate.sh reference/fetch.py
 ```
+
+The script takes a module or package path, empties `.mutants/`, runs mutmut on it and opens
+`mutmut browse`: pick the file on the left, its survivors are on the right. The other files
+show as "not checked". Run one module at a time: a full run lists thousands of survivors
+that no one triages.
 
 **No blocking threshold yet.** It is set in #120, once player has tests, from a CI run: on
 the total, per package or overall (decided then). The mutation score never blocks and is not
