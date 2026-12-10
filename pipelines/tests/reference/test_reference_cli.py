@@ -237,3 +237,28 @@ def test_review_generates_or_checks(monkeypatch: pytest.MonkeyPatch, argv, gener
     monkeypatch.setattr(review, "check", fake_check)
     cli.cmd_review(parse(*argv))
     assert (fake_generate.calls, fake_check.calls) == (generate, check)
+
+
+@pytest.mark.parametrize(
+    ("argv", "called", "arguments"),
+    [
+        (["literals", "list"], "list_entries", ()),
+        (["literals", "check"], "check", ()),
+        (
+            ["literals", "set", "Card", "VALUE1", "50", "--why", "x"],
+            "set_value",
+            ("Card", "VALUE1", 50.0, "x"),
+        ),
+        (["literals", "scale", "Card", "VALUE1", "1.5"], "scale", ("Card", "VALUE1", 1.5, None)),
+    ],
+)
+def test_literals_calls_one_action(monkeypatch: pytest.MonkeyPatch, argv, called, arguments):
+    from reference.tools import literals
+
+    fakes = {name: Recorder() for name in ("list_entries", "check", "set_value", "scale")}
+    for name, fake in fakes.items():
+        monkeypatch.setattr(literals, name, fake)
+    cli.cmd_literals(parse(*argv))
+    assert {name: fake.calls for name, fake in fakes.items() if fake.calls} == {
+        called: [(arguments, {})]
+    }
