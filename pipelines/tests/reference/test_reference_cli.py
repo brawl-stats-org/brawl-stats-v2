@@ -199,3 +199,23 @@ def test_derive_forwards_its_locales_or_the_defaults(
     monkeypatch.setattr(pipeline, "run", fake)
     assert cli.cmd_derive(parse(*argv), monitor=None) == {"Steps": 9}
     assert fake.calls == [((locales,), {})]
+
+
+@pytest.mark.parametrize(
+    ("argv", "dry_run", "verbose"),
+    [
+        (["upload"], True, False),
+        (["upload", "--execute"], False, False),
+        (["upload", "--verbose"], True, True),
+        (["upload", "-v"], True, True),
+    ],
+)
+def test_upload_forwards_execute_and_verbose(
+    monkeypatch: pytest.MonkeyPatch, argv, dry_run, verbose
+):
+    from reference import upload
+
+    fake = Recorder(returns={"Uploaded": 2})
+    monkeypatch.setattr(upload, "run", fake)
+    assert cli.cmd_upload(parse(*argv), monitor="the monitor") == {"Uploaded": 2}
+    assert fake.calls == [((), {"dry_run": dry_run, "verbose": verbose, "monitor": "the monitor"})]
