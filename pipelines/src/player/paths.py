@@ -18,7 +18,6 @@ know which files hold a month."""
 RAW_SNAPSHOTS = paths.RAW / "snapshots"
 
 ARTIFACTS = paths.ARTIFACTS
-ARTIFACTS_SNAPSHOT_DETAIL = ARTIFACTS / "snapshot_detail"
 
 INPUTS = paths.INPUTS / "player"
 TRACKED = INPUTS / "tracked.json"

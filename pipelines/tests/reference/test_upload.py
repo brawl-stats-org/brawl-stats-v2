@@ -78,7 +78,7 @@ def test_history_adds_only_missing_archives_and_sends_the_index_last(s3: FakeS3,
 def test_mirror_never_touches_keys_outside_reference(s3: FakeS3, local: Path):
     others = {
         "reference-old/x.json": b"x",
-        "artifacts/battlelog_core.json": b"a",
+        "artifacts/accounts.json": b"a",
         "raw/battlelogs/2026-12-03.json.gz": b"b",
     }
     s3.objects.update(others)

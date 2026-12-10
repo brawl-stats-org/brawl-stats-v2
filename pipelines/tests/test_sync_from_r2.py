@@ -20,7 +20,7 @@ from reference.core.paths import HISTORY_INDEX_KEY, HISTORY_PREFIX, REFERENCE_PR
 
 BATTLELOG = "raw/battlelogs/2026-11-20.json.gz"
 SNAPSHOT = "raw/snapshots/2026-11-20.json.gz"
-ARTIFACT = "artifacts/battlelog_core.json"
+ARTIFACT = "artifacts/accounts.json"
 ARCHIVE = f"{HISTORY_PREFIX}2026-11-20T210113Z/csv_logic/cards.json.gz"
 REFERENCE = f"{REFERENCE_PREFIX}brawler_stats.json"
 
@@ -36,7 +36,7 @@ def statuses(local: dict, r2: dict) -> dict[str, DiffStatus]:
 
 def test_synced_prefix_matches_only_at_the_start():
     assert synced_prefix(ARTIFACT) == "artifacts/"
-    assert synced_prefix("artifacts-backup-20261120T210000/battlelog_core.json") is None
+    assert synced_prefix("artifacts-backup-20261120T210000/accounts.json") is None
     assert synced_prefix("old/raw/battlelogs/2026-11-20.json.gz") is None
 
 
@@ -65,7 +65,7 @@ def test_other_files_compared_by_size_and_md5():
 
 
 def test_keys_outside_synced_prefixes_are_skipped_not_compared():
-    backup = "artifacts-backup-20261120T210000/battlelog_core.json"
+    backup = "artifacts-backup-20261120T210000/accounts.json"
     results, skipped = compare_files({}, {backup: info(backup), ARTIFACT: info(ARTIFACT)})
     assert [res.path for res in results] == [ARTIFACT]
     assert skipped == [backup]
@@ -73,7 +73,7 @@ def test_keys_outside_synced_prefixes_are_skipped_not_compared():
 
 def test_all_in_sync_only_when_every_file_is_equal():
     both = {BATTLELOG: info(BATTLELOG), ARTIFACT: info(ARTIFACT)}
-    backup = "artifacts-backup-20261120T210000/battlelog_core.json"
+    backup = "artifacts-backup-20261120T210000/accounts.json"
     assert all_in_sync(compare_files(both, {**both, backup: info(backup)})[0])
     assert not all_in_sync(compare_files(both, {BATTLELOG: info(BATTLELOG)})[0])
     assert not all_in_sync(compare_files({BATTLELOG: info(BATTLELOG)}, both)[0])
@@ -150,7 +150,7 @@ def test_no_hidden_line_at_the_cap(capsys):
 
 
 def test_skipped_keys_capped_too(capsys):
-    backups = [f"artifacts-backup-{n:02}/battlelog_core.json" for n in range(12)]
+    backups = [f"artifacts-backup-{n:02}/accounts.json" for n in range(12)]
     assert printed_paths(capsys, backups, verbose=True) == backups[:10] + ["..."]
 
 
