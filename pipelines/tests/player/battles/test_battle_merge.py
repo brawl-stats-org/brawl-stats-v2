@@ -13,7 +13,7 @@ def player(tag, name=None, stats=None, ban=None, **extra):
     return raw | extra
 
 
-def copy(owner, teams, winner=0, trophy_changes=(), time=100, **extra):
+def copy(owner, teams, winner: int | None = 0, trophy_changes=(), time=100, **extra):
     """A parsed copy, as `parse_battle` returns it."""
     return {
         "key": (time, frozenset(p["tag"] for team in teams for p in team)),
