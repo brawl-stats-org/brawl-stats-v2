@@ -1,3 +1,5 @@
+import pytest
+
 from reference.tokens.combinators import Percent, Ratio, value_of
 from reference.tokens.walker import Walker
 
@@ -71,6 +73,30 @@ def test_index_past_the_last_target_is_unresolved():
 
 def test_several_rows_the_first_that_can_walk_answers():
     assert walker.resolve("card.trait.value2", traits("Plain;Packed")) == 1000
+
+
+@pytest.mark.parametrize(
+    ("segment", "value"),
+    [
+        ("value", None),  # the leading slot is empty
+        ("value2", 1000),
+        ("value3", None),  # an empty slot
+        ("value4", 5),
+        ("value5", None),  # past the last slot
+        ("value0", None),
+        ("nothinghere", None),
+    ],
+)
+def test_packed_cell_slots_edges(segment, value):
+    assert walker.resolve(f"card.trait.{segment}", traits("Gaps")) == value
+
+
+def test_a_slot_of_an_unpacked_value_is_unresolved():
+    assert walker.resolve("card.trait.value2", traits("Plain")) is None
+
+
+def test_named_root_of_an_unknown_kind_is_unresolved():
+    assert walker.resolve("trait[Packed].value", {}) is None
 
 
 def test_combinators():
