@@ -1,22 +1,25 @@
 """Modifiers one by one, on a walker that answers from a dict (docs/reference/tokens/modifiers.md).
 The golden tests cover them on the real dump; these pin the edges the dump does not reach."""
 
+from collections.abc import Mapping
+
 import pytest
 
 from reference.tokens import modifiers
 from reference.tokens.primitives import Unresolved
-from reference.tokens.walker import Context
+from reference.tokens.walker import Context, Walker
 
 
-class FakeWalker:
-    def __init__(self, values: dict[str, float]):
+class FakeWalker(Walker):
+    def __init__(self, values: Mapping[str, float]):
+        super().__init__({})
         self.values = values
 
     def resolve(self, path, roots):
         return self.values.get(path)
 
 
-def ctx(values: dict[str, float] | None = None, row=None, card=None) -> Context:
+def ctx(values: Mapping[str, float] | None = None, row=None, card=None) -> Context:
     roots = {} if card is None else {"card": card}
     return Context(roots=roots, walker=FakeWalker(values or {}), row=row)
 

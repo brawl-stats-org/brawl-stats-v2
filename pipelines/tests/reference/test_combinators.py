@@ -3,9 +3,13 @@
 import pytest
 
 from reference.tokens.combinators import Delta, Div, Loss, Percent, Ratio, Share, value_of
+from reference.tokens.walker import Walker
 
 
-class FakeWalker:
+class FakeWalker(Walker):
+    def __init__(self):
+        super().__init__({})
+
     def resolve(self, path, roots):
         return {"ten": 10, "zero": 0}.get(path)
 

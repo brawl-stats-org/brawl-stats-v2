@@ -2,10 +2,12 @@
 its own function, and the pipeline commands follow the common.cli contract."""
 
 import sys
+from typing import cast
 
 import pytest
 
 from common import cli as common_cli
+from common.pipeline_monitor import PipelineMonitor
 from reference import cli
 
 
@@ -178,12 +180,16 @@ class Recorder:
         return self.returns
 
 
+MONITOR = cast(PipelineMonitor, object())
+"""A monitor the commands only pass along: the real one is a singleton writing pipeline.log."""
+
+
 def test_fetch_forwards_full(monkeypatch: pytest.MonkeyPatch):
     from reference.fetch import run
 
     fake = Recorder(returns={"Files": 3})
     monkeypatch.setattr(run, "run", fake)
-    assert cli.cmd_fetch(parse("fetch", "--full"), monitor=None) == {"Files": 3}
+    assert cli.cmd_fetch(parse("fetch", "--full"), monitor=MONITOR) == {"Files": 3}
     assert fake.calls == [((), {"full": True})]
 
 
@@ -197,7 +203,7 @@ def test_derive_forwards_its_locales_or_the_defaults(
 
     fake = Recorder(returns={"Steps": 9})
     monkeypatch.setattr(pipeline, "run", fake)
-    assert cli.cmd_derive(parse(*argv), monitor=None) == {"Steps": 9}
+    assert cli.cmd_derive(parse(*argv), monitor=MONITOR) == {"Steps": 9}
     assert fake.calls == [((locales,), {})]
 
 
@@ -217,17 +223,17 @@ def test_upload_forwards_execute_and_verbose(
 
     fake = Recorder(returns={"Uploaded": 2})
     monkeypatch.setattr(upload, "run", fake)
-    assert cli.cmd_upload(parse(*argv), monitor="the monitor") == {"Uploaded": 2}
-    assert fake.calls == [((), {"dry_run": dry_run, "verbose": verbose, "monitor": "the monitor"})]
+    assert cli.cmd_upload(parse(*argv), monitor=MONITOR) == {"Uploaded": 2}
+    assert fake.calls == [((), {"dry_run": dry_run, "verbose": verbose, "monitor": MONITOR})]
 
 
 def test_upload_warns_only_on_a_dry_run(monkeypatch: pytest.MonkeyPatch, capsys):
     from reference import upload
 
     monkeypatch.setattr(upload, "run", Recorder())
-    cli.cmd_upload(parse("upload"), monitor=None)
+    cli.cmd_upload(parse("upload"), monitor=MONITOR)
     assert "[DRY-RUN MODE]" in capsys.readouterr().out
-    cli.cmd_upload(parse("upload", "--execute"), monitor=None)
+    cli.cmd_upload(parse("upload", "--execute"), monitor=MONITOR)
     assert capsys.readouterr().out == ""
 
 

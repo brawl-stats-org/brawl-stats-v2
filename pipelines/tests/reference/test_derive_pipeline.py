@@ -3,6 +3,7 @@ themselves are checked by test_golden.py."""
 
 import pytest
 
+from reference.core.dump import Dump
 from reference.core.store import dumps
 from reference.derive import pipeline
 from reference.derive.pipeline import Step
@@ -20,18 +21,23 @@ def test_only_tokens_is_an_intermediate():
 
 
 def test_each_step_sees_what_the_previous_ones_built_and_is_timed(
-    monkeypatch: pytest.MonkeyPatch,
+    monkeypatch: pytest.MonkeyPatch, tmp_path
 ):
+    dump = Dump(tmp_path)
     first = Step("first", lambda dump, built: {"a": dump})
     second = Step("second", lambda dump, built: {"b": dict(built)})
     monkeypatch.setattr(pipeline, "steps", lambda locales: [first, second])
     clock = iter([10.0, 10.5, 20.0, 20.25])
     monkeypatch.setattr(pipeline.time, "perf_counter", lambda: next(clock))
 
-    assert list(pipeline.build_all("the dump", ["fr"])) == [
-        (first, {"a": "the dump"}, 0.5),
-        (second, {"b": {"a": "the dump"}}, 0.25),
+    assert list(pipeline.build_all(dump, ["fr"])) == [
+        (first, {"a": dump}, 0.5),
+        (second, {"b": {"a": dump}}, 0.25),
     ]
+
+
+def never_built(dump: Dump, built: dict) -> dict:
+    raise AssertionError("run() only writes what build_all yields")
 
 
 def test_run_writes_served_artifacts_to_derived_and_intermediates_to_build(
@@ -43,8 +49,8 @@ def test_run_writes_served_artifacts_to_derived_and_intermediates_to_build(
 
     def fake_build_all(dump, locales):
         built_from.append((dump, locales))
-        yield Step("tokens", None, served=False), intermediate, 0.25
-        yield Step("entities", None), served, 0.5
+        yield Step("tokens", never_built, served=False), intermediate, 0.25
+        yield Step("entities", never_built), served, 0.5
 
     monkeypatch.setattr(pipeline, "Dump", lambda: "the dump")
     monkeypatch.setattr(pipeline, "build_all", fake_build_all)
