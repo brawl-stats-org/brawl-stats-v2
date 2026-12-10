@@ -249,7 +249,11 @@ def test_review_generates_or_checks(monkeypatch: pytest.MonkeyPatch, argv, gener
             "set_value",
             ("Card", "VALUE1", 50.0, "x"),
         ),
-        (["literals", "scale", "Card", "VALUE1", "1.5"], "scale", ("Card", "VALUE1", 1.5, None)),
+        (
+            ["literals", "scale", "Card", "VALUE1", "1.5", "--why", "y"],
+            "scale",
+            ("Card", "VALUE1", 1.5, "y"),
+        ),
     ],
 )
 def test_literals_calls_one_action(monkeypatch: pytest.MonkeyPatch, argv, called, arguments):
