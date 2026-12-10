@@ -110,6 +110,19 @@ def test_scale_refuses_an_unknown_literal_and_writes_nothing(literals_file: Path
     assert literals_file.read_bytes() == before
 
 
+def test_a_missing_file_has_no_literals(tmp_path: Path):
+    assert Literals(tmp_path / "missing.json").entries == {}
+
+
+def test_save_keeps_the_file_readable_in_a_diff(tmp_path: Path):
+    literals = Literals(tmp_path / "literals.json")
+    literals.entries = {"Card.VALUE1": {"value": 1, "why": "dégâts"}}
+    literals.save()
+    assert (tmp_path / "literals.json").read_text() == (
+        '{\n  "Card.VALUE1": {\n    "value": 1,\n    "why": "dégâts"\n  }\n}\n'
+    )
+
+
 def test_a_crash_while_saving_leaves_the_previous_file_intact(
     literals_file: Path, monkeypatch: pytest.MonkeyPatch
 ):
