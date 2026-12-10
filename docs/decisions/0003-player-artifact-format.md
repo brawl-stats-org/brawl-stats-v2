@@ -196,8 +196,8 @@ names.json   every id the API has shown, with its official name(s) and when firs
   brawler can be in the API before release, and always before it is in the reference
   data: with this table, it has a name from the first day.
 - A rename keeps the same id and adds a name: GLOWBERT and GLOWY are one brawler.
-- Raw snapshots before 2026-05-09 have no brawler ids. `derive` finds them by name, with a
-  small list of old names for renamed brawlers.
+- Raw snapshots before 2026-05-09 had no brawler ids. They were restored in the raw files
+  from the names (#148), so `derive` reads ids everywhere.
 
 ### 6. Encoding
 

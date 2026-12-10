@@ -35,6 +35,7 @@ DUELS_BATTLE = {
 BATTLELOGS = {"#AAA": {"items": [TEAM_BATTLE, DUELS_BATTLE]}}
 
 SNAPSHOT_BRAWLER = {
+    "id": 16000000,
     "name": "SHELLY",
     "power": 11,
     "trophies": 1000,
@@ -111,6 +112,12 @@ def test_v1_snapshot_is_rejected():
     problems = check_snapshots(V1_SNAPSHOTS)
     assert 'players[0] #AAA: missing "highestTrophies"' in problems
     assert 'players[0] #AAA brawlers[0] SHELLY: missing "prestigeLevel"' in problems
+
+
+def test_snapshot_brawler_without_id_is_reported():
+    snapshots = copy.deepcopy(SNAPSHOTS)
+    del snapshots["players"][0]["brawlers"][0]["id"]
+    assert check_snapshots(snapshots) == ['players[0] #AAA brawlers[0] SHELLY: missing "id"']
 
 
 def test_missing_key_is_reported_with_its_place():
