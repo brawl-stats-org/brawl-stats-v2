@@ -68,6 +68,7 @@ def test_failure_notifies_with_script_and_error_only_when_asked(monitor):
     assert "reference fetch" in notification["title"]
     assert "Script: reference fetch" in notification["message"]
     assert "R2 unreachable" in notification["message"]
+    assert (notification["priority"], notification["tags"]) == ("high", ["warning", "x"])
 
     cli.run_pipeline("reference fetch", failing)
     assert monitor().ntfy == []

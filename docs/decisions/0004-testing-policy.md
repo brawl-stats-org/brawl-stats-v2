@@ -91,10 +91,13 @@ the survivors: each one is a missing test or an equivalent mutant (a change with
 observable effect).
 
 ```bash
-cd pipelines
-uv run mutmut run "reference.fetch.*"
-uv run mutmut browse
+pipelines/scripts/mutate.sh reference/fetch.py
 ```
+
+The script takes a module or package path, empties `.mutants/`, runs mutmut on it and opens
+`mutmut browse`: pick the file on the left, its survivors are on the right. The other files
+show as "not checked". Run one module at a time: a full run lists thousands of survivors
+that no one triages.
 
 **No blocking threshold yet.** It is set in #120, once player has tests, from a CI run: on
 the total, per package or overall (decided then). The mutation score never blocks and is not
@@ -116,7 +119,8 @@ Four things make mutmut work here, all set up already:
   `monitor.log_*(`) are skipped, and so are case changes of strings (`"utf-8"` to
   `"UTF-8"`): their survivors only said that no test reads the terminal. Notifications stay
   mutated, their content is a contract. A string a test checks exactly is still caught by
-  the `"XX…XX"` mutation.
+  the `"XX…XX"` mutation. The message of `raise Unresolved(...)` is skipped for the same
+  reason: the walker catches it and returns None, nothing reads it.
 - **The golden fixture.** For each mutant, mutmut reruns only the tests that called the
   mutated code. The golden tests share one derive build per module, credited to the first
   test only, so the other goldens never ran against a mutant: 381 mutants looked like

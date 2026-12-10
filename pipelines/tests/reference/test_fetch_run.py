@@ -238,6 +238,40 @@ def test_etags_are_written_last(raw: Path, api: FakeApi, monkeypatch: pytest.Mon
     assert writes[-1] == "etags.json"
 
 
+def disk_size(*files: Path) -> int:
+    return sum(file.stat().st_size for file in files)
+
+
+def test_the_report_groups_files_by_folder_with_their_size_on_disk(raw: Path, api: FakeApi):
+    v1 = [raw / f"{name}.json" for name in V1]
+    cards = raw / "csv" / "csv_logic" / "cards.json"
+    for _ in range(2):  # downloaded, then measured on disk after a 304
+        fetch = run_module.FetchRun(full=False)
+        fetch.run()
+        assert {name: (g.files, g.size) for name, g in fetch.groups.items()} == {
+            "v1": (4, disk_size(*v1)),
+            "cdn": (1, disk_size(raw / "cdn.json")),
+            "csv_logic": (1, disk_size(cards)),
+        }
+
+
+def test_the_report_counts_every_changed_file(raw: Path, api: FakeApi):
+    run_module.run()
+    api.version["maps"] = api.version["icons"] = 2
+    fetch = run_module.FetchRun(full=False)
+    fetch.run()
+    assert (fetch.groups["v1"].new, fetch.groups["v1"].changed) == (0, 2)
+
+
+def test_the_notification_lists_every_schema_change(monkeypatch: pytest.MonkeyPatch, raw: Path):
+    def fake_run(fetch):
+        fetch.schema_changes = [("csv_logic/cards", "+Speed"), ("csv_logic/skills", "-Range")]
+
+    monkeypatch.setattr(run_module.FetchRun, "run", fake_run)
+    stats = run_module.run()
+    assert stats["Schema changes"] == "csv_logic/cards, csv_logic/skills"
+
+
 def test_a_truncated_cdn_listing_fails_instead_of_hiding_images(raw: Path, api: FakeApi):
     api.cdn_truncated = True
     with pytest.raises(RuntimeError, match="CDN tree truncated by GitHub"):
