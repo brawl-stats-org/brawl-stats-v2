@@ -153,6 +153,17 @@ def test_failed_restore_is_reported_as_critical(s3: FakeS3, tmp_path: Path):
     assert s3.objects[backup] == b"old a"
 
 
+def test_the_backup_renames_only_the_leading_prefix(s3: FakeS3, tmp_path: Path):
+    s3.objects = {"artifacts/artifacts/a.json": b"old"}
+    root = write_files(tmp_path, {"a.json": "new a"})
+    s3.fail_upload = "artifacts/a.json"
+    s3.fail_copy_to = "artifacts/artifacts/a.json"
+    with pytest.raises(RuntimeError, match="AND restoring"):
+        storage.replace_with_backup(root, "artifacts/")
+    [backup] = [key for key in s3.objects if key.startswith("artifacts-backup-")]
+    assert re.fullmatch(r"artifacts-backup-[\d-]+/artifacts/a\.json", backup)
+
+
 def test_failed_upload_to_an_empty_prefix_raises_the_original_error(s3: FakeS3, tmp_path: Path):
     root = write_files(tmp_path, {"a.json": "new a"})
     s3.fail_upload = "artifacts/a.json"
