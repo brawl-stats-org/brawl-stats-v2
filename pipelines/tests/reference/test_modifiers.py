@@ -77,3 +77,13 @@ def test_escalate_to_last_ring_adds_one_step_per_ring_after_the_first():
 def test_escalate_to_last_ring_is_unresolved_without_step_or_rings(context):
     with pytest.raises(Unresolved):
         modifiers.escalate_to_last_ring(1000, context)
+
+
+def test_active_time_percentage_is_in_whole_seconds():
+    active = {"card.character.ultiskill.activetime": 2000}
+    assert modifiers.add_active_time_ulti_percentage(100, ctx(active)) == 2
+
+
+def test_range_increase_is_a_percentage_of_the_casting_range():
+    casting = {"card.character.weaponskill.castingrange": 300}
+    assert modifiers.range_increase_percent(300, ctx(casting)) == 100
