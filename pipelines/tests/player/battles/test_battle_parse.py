@@ -1,6 +1,6 @@
 import pytest
 
-from player.battles.parse import NO_WINNER, parse_battle, parse_time
+from player.battles.parse import NO_WINNER, month_of, parse_battle, parse_time
 
 TIME = "20261203T101500.000Z"
 UNIX = 1796292900  # 2026-12-03 10:15:00 UTC
@@ -45,6 +45,11 @@ def team_battle(result="victory", teams=None, **extra):
 
 def test_parse_time():
     assert parse_time(TIME) == UNIX
+
+
+def test_month_of():
+    assert month_of(TIME) == "2026-12"
+    assert month_of("20261031T235959.000Z") == "2026-10"
 
 
 def test_team_battle_fields():

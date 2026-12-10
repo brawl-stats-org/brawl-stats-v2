@@ -1,5 +1,5 @@
 from player.battles.names import register_names
-from player.battles.tables import Lookup, by_month, month_of, month_tables
+from player.battles.tables import Lookup, lengths_match, month_tables
 from player.names import NameRegistry
 
 NOV = 1793534400  # 2026-11-01 12:00:00 UTC
@@ -49,17 +49,12 @@ def test_lookup_indexes_by_first_appearance():
     assert lookup.values == ["b", "a", "c"]
 
 
-def test_month_of_is_utc():
-    assert month_of(NOV) == "2026-11"
-    assert month_of(NOV - 12 * 3600 - 1) == "2026-10"  # 2026-10-31 23:59:59 UTC
+def test_lengths_match():
+    tables = month_tables([battle([[participant("#A")], [participant("#B")]])], tracked=set())
+    assert lengths_match(tables)
 
-
-def test_by_month_sorts_months_and_keeps_battle_order():
-    october, first, second = battle([], time=NOV - 86400), battle([]), battle([], time=NOV + 1)
-    months = by_month([first, october, second])
-
-    assert list(months) == ["2026-10", "2026-11"]
-    assert months["2026-11"] == [first, second]
+    tables["participants"]["name"].pop()
+    assert not lengths_match(tables)
 
 
 def test_team_battle_rows():

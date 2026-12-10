@@ -18,6 +18,11 @@ def parse_time(battle_time: str) -> int:
     return int(datetime.strptime(battle_time, "%Y%m%dT%H%M%S.%f%z").timestamp())
 
 
+def month_of(battle_time: str) -> str:
+    """`"20260324T234127.000Z"` to `"2026-03"`, the month file the battle goes in (UTC)."""
+    return f"{battle_time[:4]}-{battle_time[4:6]}"
+
+
 def teams_of(battle: dict) -> list[list[dict]]:
     """The players of a battle, grouped by team, in the API's order.
 

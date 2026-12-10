@@ -4,6 +4,7 @@ import gzip
 import json
 import os
 import time
+from collections.abc import Iterator
 from datetime import datetime
 from pathlib import Path
 
@@ -11,11 +12,16 @@ from common.mem_profiling import StageProfiler
 from common.pipeline_monitor import PipelineMonitor
 
 from . import paths
+from .battles.merge import merge_battles
+from .battles.names import register_names
+from .battles.parse import month_of, parse_battle
+from .battles.tables import lengths_match, month_tables
 from .brawl_account_columnar import BrawlAccountColumnar
 from .brawl_battlelog import BattleLog
 from .brawl_battlelog_columnar import BattleLogColumnar
 from .brawl_battlelog_duels_detail import BattleLogDuelsDetail
 from .brawl_snapshot_detail import PlayerSnapshotDetail
+from .names import NameRegistry
 
 BATTLELOGS = "[BATTLELOGS]"
 SNAPSHOTS = "[SNAPSHOTS]"
@@ -184,6 +190,94 @@ def gen_battlelog_duels_detail_artifact(
         print(f"{BATTLELOGS} Duels detail artifact written to {duels_detail_artifact_path}")
 
 
+def write_json(path: Path, data) -> None:
+    """Compact JSON (decision record 0003, section 6), non-ASCII names kept as is."""
+    path.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+
+
+def battle_months(file_paths: list[str]) -> dict[str, list[str]]:
+    """Every month that has battles, in order, with the raw files that hold some of them.
+
+    Only reads `battleTime`. A battle is in the files fetched on or after its day, so most
+    months are in their own files and the first days of the next month, but a player who
+    stops playing keeps old battles in their battlelog for longer.
+    """
+    months: dict[str, list[str]] = {}
+    for file_path in file_paths:
+        for battlelog in read_gzip_json_file(file_path).values():
+            for item in battlelog.get("items", []):
+                files = months.setdefault(month_of(item["battleTime"]), [])
+                if not files or files[-1] != file_path:
+                    files.append(file_path)
+    return dict(sorted(months.items()))
+
+
+def month_copies(file_paths: list[str], month: str) -> Iterator[dict]:
+    """Every copy of the month's battles, earliest first as `merge` needs: files by date,
+    then owners by tag."""
+    for file_path in file_paths:
+        battlelogs = read_gzip_json_file(file_path)
+        for owner in sorted(battlelogs):
+            for item in battlelogs[owner].get("items", []):
+                if month_of(item["battleTime"]) == month:
+                    yield parse_battle(item, owner)
+
+
+def gen_battle_artifacts(
+    out_dir: Path,
+    tracked_tags: set[str],
+    registry: NameRegistry,
+    verbose: bool = False,
+    monitor: PipelineMonitor | None = None,
+):
+    """Generate `battles/{YYYY-MM}.json`, and add the battles' ids and names to `registry`.
+
+    One month at a time, so memory is bounded by the biggest month, not by the whole
+    history: each month reads only the raw files that hold its battles.
+    """
+    if monitor:
+        monitor.log_info("Starting battle artifacts generation")
+
+    t0 = time.perf_counter()
+    file_paths = raw_files(paths.RAW_BATTLELOGS)
+    if not file_paths:
+        warn_stage_skipped(
+            monitor, "Battles", f"no battlelog files found in {paths.RAW_BATTLELOGS}"
+        )
+        return
+
+    battles_dir = out_dir / "battles"
+    battles_dir.mkdir(parents=True, exist_ok=True)
+    for month, month_files in battle_months(file_paths).items():
+        battles = merge_battles(month_copies(month_files, month))
+        for battle in battles:
+            register_names(battle, registry)
+        tables = month_tables(battles, tracked_tags)
+
+        message = f"Battles validation failed: column length mismatch in {month}"
+        if monitor:
+            monitor.validate_or_abort(lengths_match(tables), message, "Battles Generation")
+        elif not lengths_match(tables):
+            raise RuntimeError(message)
+
+        write_json(battles_dir / f"{month}.json", tables)
+        if verbose:
+            print(f"{BATTLELOGS} {month}: {len(battles)} battles from {len(month_files)} files")
+
+    print(f"{BATTLELOGS} Battle artifacts generated in {time.perf_counter() - t0:.2f} seconds")
+
+
+def gen_names_artifact(
+    out_dir: Path, registry: NameRegistry, monitor: PipelineMonitor | None = None
+):
+    """Write `names.json` from what the stages added to `registry`. Skipped when they added
+    nothing (no raw data), leaving the old file in place like the other stages."""
+    if not registry.kinds:
+        warn_stage_skipped(monitor, "Names", "no ids found in the raw data")
+        return
+    (out_dir / "names.json").write_text(registry.to_json(), encoding="utf-8")
+
+
 def gen_snapshots_core_artifact(
     out_dir: Path, verbose: bool = False, monitor: PipelineMonitor | None = None
 ):
@@ -311,10 +405,15 @@ def run(
             out_dir, duels_battlelog, tracked_tags, verbose=verbose, monitor=monitor
         )
     del duels_battlelog  # Don't carry it into the snapshot stages
+    registry = NameRegistry()
+    with profiler.stage("battles"):
+        gen_battle_artifacts(out_dir, tracked_tags, registry, verbose=verbose, monitor=monitor)
     with profiler.stage("snapshots_core"):
         gen_snapshots_core_artifact(out_dir, verbose=verbose, monitor=monitor)
     with profiler.stage("snapshots_detail"):
         gen_snapshots_detail_artifacts(out_dir, verbose=verbose, monitor=monitor)
+    with profiler.stage("names"):
+        gen_names_artifact(out_dir, registry, monitor=monitor)
 
     duration = time.perf_counter() - t0
     print(f"\n=> Artifacts generation complete in {duration:.2f}s")

@@ -12,8 +12,6 @@ participant, whose three brawlers are in `duels`). `battles.winner` is a team in
 `null` for a draw, `NO_WINNER` (-1) for a PvE battle lost against bots.
 """
 
-from datetime import UTC, datetime
-
 UNKNOWN = -1
 
 STATS = {
@@ -28,11 +26,9 @@ STATS = {
 class Lookup:
     """A list of distinct values, each given the index of its first appearance."""
 
-    def __init__(self, values: list | None = None):
+    def __init__(self):
         self.values: list = []
         self.indexes: dict = {}
-        for value in values or []:
-            self.index(value)
 
     def index(self, value) -> int:
         if value not in self.indexes:
@@ -53,17 +49,15 @@ def append(rows: dict, **values) -> int:
     return rows["n"] - 1
 
 
-def month_of(time: int) -> str:
-    """`"YYYY-MM"` of a Unix time, in UTC."""
-    return datetime.fromtimestamp(time, UTC).strftime("%Y-%m")
-
-
-def by_month(battles: list[dict]) -> dict[str, list[dict]]:
-    """The battles grouped by month of play, months in order, battles in their order."""
-    months: dict[str, list[dict]] = {}
-    for battle in battles:
-        months.setdefault(month_of(battle["time"]), []).append(battle)
-    return dict(sorted(months.items()))
+def lengths_match(tables: dict) -> bool:
+    """Whether every column of every table has `n` values."""
+    return all(
+        len(column) == rows["n"]
+        for name, rows in tables.items()
+        if name != "lists"
+        for key, column in rows.items()
+        if key != "n"
+    )
 
 
 def month_tables(battles: list[dict], tracked: set[str]) -> dict:
