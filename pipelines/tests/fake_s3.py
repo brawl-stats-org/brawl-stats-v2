@@ -21,7 +21,7 @@ def _check_bucket(name: str) -> None:
 class FakeS3:
     """The subset of the boto3 S3 client that common.storage calls, over a dict.
 
-    `fail_upload` and `fail_copy_to` make one upload or copy raise, to test recovery.
+    `fail_upload` makes one upload raise, to test recovery.
     `missing_code` is the error code a missing key raises (R2 and S3 differ).
     `conflicts` maps an operation name to how many of its next calls answer a 409, like the
     transient conflict R2 once answered (#153). `refuse_delete` lists keys a batch delete
@@ -33,7 +33,6 @@ class FakeS3:
         self.uploads: list[str] = []
         self.delete_calls: list[int] = []
         self.fail_upload: str | None = None
-        self.fail_copy_to: str | None = None
         self.missing_code = "404"
         self.conflicts: dict[str, int] = {}
         self.calls: list[str] = []
@@ -111,6 +110,4 @@ class FakeS3:
         _check_bucket(Bucket)
         _check_bucket(CopySource["Bucket"])
         self._call("CopyObject")
-        if self.fail_copy_to and Key.startswith(self.fail_copy_to):
-            raise OSError(f"copy to {Key} failed")
         self.objects[Key] = self.objects[CopySource["Key"]]

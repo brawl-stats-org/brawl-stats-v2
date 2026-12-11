@@ -204,18 +204,6 @@ def delete_keys(keys: Iterable[str]) -> None:
             raise RuntimeError(f"Could not delete {len(errors)} keys: {failed}")
 
 
-def _copy_prefix(keys: Iterable[str], source: str, target: str) -> None:
-    """Copies each key under `source` to the same key under `target`."""
-    bucket = _bucket()
-    for key in keys:
-        _retry(
-            bucket.client.copy_object,
-            Bucket=bucket.name,
-            CopySource={"Bucket": bucket.name, "Key": key},
-            Key=key.replace(source, target, 1),
-        )
-
-
 # --- Syncing a local directory ---
 
 
@@ -243,18 +231,34 @@ def keys_to_upload_new(local: set[str], remote: set[str], refresh: set[str]) -> 
     )
 
 
+def upload_order(keys: Iterable[str], first: Iterable[str] = ()) -> list[str]:
+    """`keys` in upload order: the ones of `first` in their order, then the others sorted."""
+    keys = set(keys)
+    head = [key for key in first if key in keys]
+    return head + sorted(keys - set(head))
+
+
 def mirror_dir(
-    root: Path, prefix: str, *, dry_run: bool = False, verbose: bool = False
+    root: Path,
+    prefix: str,
+    *,
+    first: Iterable[str] = (),
+    dry_run: bool = False,
+    verbose: bool = False,
 ) -> SyncResult:
     """Makes `prefix` an exact copy of `root`: uploads every file, then deletes keys gone locally.
 
-    Uploading before deleting means no moment where a file present locally is missing remotely.
+    Uploading before deleting means no moment where a file present locally is missing
+    remotely, and each upload replaces one file at once: a reader always finds a complete
+    set, each file either its old or its new version. If an upload fails, the files sent
+    before it are new, the others old, and nothing is deleted. `first` lists keys to send
+    before the others (a file the others refer to).
     """
     files = _local_keys_or_raise(root, prefix)
     stale = sorted(list_keys(prefix) - set(files))
     if not dry_run:
-        for key, path in sorted(files.items()):
-            upload_file(path, key, verbose)
+        for key in upload_order(files, first):
+            upload_file(files[key], key, verbose)
         delete_keys(stale)
     return SyncResult(uploaded=len(files), deleted=len(stale))
 
@@ -279,46 +283,3 @@ def upload_new(
         for key in to_upload:
             upload_file(files[key], key, verbose)
     return SyncResult(uploaded=len(to_upload))
-
-
-def replace_with_backup(
-    root: Path, prefix: str, *, dry_run: bool = False, verbose: bool = False
-) -> SyncResult:
-    """Replaces everything under `prefix` with the files of `root`, restoring the old ones on failure.
-
-    Flow: copy `prefix` to a timestamped backup prefix, delete `prefix`, upload `root`,
-    delete the backup. If any step fails, `prefix` is emptied, the backup is copied back
-    and removed, then the error is raised again: `prefix` holds exactly the old files.
-    """
-    files = _local_keys_or_raise(root, prefix)
-    if dry_run:
-        return SyncResult(uploaded=len(files))
-
-    existing = sorted(list_keys(prefix))
-    stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")[:-3]
-    backup = f"{prefix.rstrip('/')}-backup-{stamp}/"
-    if verbose:
-        print(f"Replacing {len(existing)} keys under {prefix} (backup: {backup})")
-
-    try:
-        _copy_prefix(existing, prefix, backup)
-        delete_keys(existing)
-        for key, path in sorted(files.items()):
-            upload_file(path, key, verbose)
-        delete_keys(list_keys(backup))
-    except Exception as error:
-        if not existing:
-            raise
-        try:
-            backed_up = list_keys(backup)
-            delete_keys(list_keys(prefix))  # the partial upload, new files included
-            _copy_prefix(backed_up, backup, prefix)
-            delete_keys(backed_up)
-        except Exception as restore_error:
-            raise RuntimeError(
-                f"Upload to {prefix} failed ({error}) AND restoring {backup} failed: {restore_error}"
-            ) from restore_error
-        raise RuntimeError(
-            f"Upload to {prefix} failed, previous files restored: {error}"
-        ) from error
-    return SyncResult(uploaded=len(files), deleted=len(existing))

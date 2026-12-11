@@ -2,7 +2,6 @@
 
 import gzip
 import json
-import re
 from pathlib import Path
 
 import pytest
@@ -115,61 +114,58 @@ def test_dry_runs_change_nothing(s3: FakeS3, tmp_path: Path):
         uploaded=1, deleted=1
     )
     assert storage.upload_new(root, "artifacts/", dry_run=True) == would
-    assert storage.replace_with_backup(root, "artifacts/", dry_run=True) == would
     assert s3.objects == {"artifacts/old.json": b"old"}
 
 
-# --- Replacing a prefix with a backup ---
+# --- Uploading in place (#106) ---
 
 
-def test_replace_with_backup_replaces_the_prefix_and_drops_the_backup(s3: FakeS3, tmp_path: Path):
-    s3.objects = {"artifacts/old.json": b"old", "other/x.json": b"x"}
-    root = write_files(tmp_path, {"new.json": "new"})
-    result = storage.replace_with_backup(root, "artifacts/")
-    assert result == storage.SyncResult(uploaded=1, deleted=1)
-    assert s3.objects == {"artifacts/new.json": b"new", "other/x.json": b"x"}
+def test_upload_order_puts_first_keys_first_then_sorts():
+    keys = ["a/z.json", "a/names.json", "a/b.json"]
+    assert storage.upload_order(keys, first=["a/names.json", "a/missing.json"]) == [
+        "a/names.json",
+        "a/b.json",
+        "a/z.json",
+    ]
 
 
-def test_failed_upload_restores_exactly_the_old_files(s3: FakeS3, tmp_path: Path):
-    s3.objects = {"artifacts/a.json": b"old a", "artifacts/b.json": b"old b"}
-    # Uploads go in key order: n.json (a new file) lands before z.json fails.
-    root = write_files(tmp_path, {"a.json": "new a", "n.json": "new n", "z.json": "new z"})
+def test_mirror_dir_sends_first_keys_first(s3: FakeS3, tmp_path: Path):
+    root = write_files(tmp_path, {"a.json": "a", "names.json": "n", "z.json": "z"})
+    storage.mirror_dir(root, "artifacts/", first=["artifacts/names.json"])
+    assert s3.uploads == ["artifacts/names.json", "artifacts/a.json", "artifacts/z.json"]
+
+
+def test_a_failed_upload_keeps_a_complete_set_and_deletes_nothing(s3: FakeS3, tmp_path: Path):
+    s3.objects = {
+        "artifacts/a.json": b"old a",
+        "artifacts/z.json": b"old z",
+        "artifacts/gone.json": b"x",
+    }
+    root = write_files(tmp_path, {"a.json": "new a", "z.json": "new z"})
     s3.fail_upload = "artifacts/z.json"
-    with pytest.raises(RuntimeError, match="previous files restored"):
-        storage.replace_with_backup(root, "artifacts/")
-    assert s3.objects == {"artifacts/a.json": b"old a", "artifacts/b.json": b"old b"}
+
+    with pytest.raises(OSError, match="upload of artifacts/z.json failed"):
+        storage.mirror_dir(root, "artifacts/")
+    assert s3.objects == {
+        "artifacts/a.json": b"new a",
+        "artifacts/z.json": b"old z",
+        "artifacts/gone.json": b"x",
+    }
 
 
-def test_failed_restore_is_reported_as_critical(s3: FakeS3, tmp_path: Path):
-    s3.objects = {"artifacts/a.json": b"old a"}
-    root = write_files(tmp_path, {"a.json": "new a"})
-    s3.fail_upload = "artifacts/a.json"
-    s3.fail_copy_to = "artifacts/a.json"
-    with pytest.raises(RuntimeError, match="AND restoring"):
-        storage.replace_with_backup(root, "artifacts/")
-    # The leftover backup docs/README.md tells the operator to look for, timestamped to the ms.
-    [backup] = [key for key in s3.objects if key.startswith("artifacts-backup-")]
-    assert re.fullmatch(r"artifacts-backup-\d{8}-\d{6}-\d{3}/a\.json", backup)
-    assert s3.objects[backup] == b"old a"
+def test_mirror_dir_never_leaves_the_prefix_empty(s3: FakeS3, tmp_path: Path, monkeypatch):
+    s3.objects = {"artifacts/a.json": b"old a", "artifacts/b.json": b"old b"}
+    root = write_files(tmp_path, {"a.json": "new a", "b.json": "new b"})
+    seen: list[set[str]] = []
+    upload = s3.upload_file
 
+    def watching(Filename: str, Bucket: str, Key: str):
+        seen.append({key for key in s3.objects if key.startswith("artifacts/")})
+        upload(Filename=Filename, Bucket=Bucket, Key=Key)
 
-def test_the_backup_renames_only_the_leading_prefix(s3: FakeS3, tmp_path: Path):
-    s3.objects = {"artifacts/artifacts/a.json": b"old"}
-    root = write_files(tmp_path, {"a.json": "new a"})
-    s3.fail_upload = "artifacts/a.json"
-    s3.fail_copy_to = "artifacts/artifacts/a.json"
-    with pytest.raises(RuntimeError, match="AND restoring"):
-        storage.replace_with_backup(root, "artifacts/")
-    [backup] = [key for key in s3.objects if key.startswith("artifacts-backup-")]
-    assert re.fullmatch(r"artifacts-backup-[\d-]+/artifacts/a\.json", backup)
-
-
-def test_failed_upload_to_an_empty_prefix_raises_the_original_error(s3: FakeS3, tmp_path: Path):
-    root = write_files(tmp_path, {"a.json": "new a"})
-    s3.fail_upload = "artifacts/a.json"
-    with pytest.raises(OSError, match="upload of artifacts/a.json failed"):
-        storage.replace_with_backup(root, "artifacts/")
-    assert s3.objects == {}
+    monkeypatch.setattr(s3, "upload_file", watching)
+    storage.mirror_dir(root, "artifacts/")
+    assert seen == [{"artifacts/a.json", "artifacts/b.json"}] * 2
 
 
 def test_check_connection_lists_one_key(s3: FakeS3):

@@ -26,15 +26,22 @@ def upload_raw_file(
 
 
 def upload_artifacts(dry_run: bool, verbose: bool, monitor: PipelineMonitor | None) -> int:
-    """Replaces the remote artifacts with data/artifacts/, restoring the old ones on failure."""
-    result = storage.replace_with_backup(
+    """Makes the remote artifacts a copy of data/artifacts/ (`storage.mirror_dir`).
+
+    `names.json` goes first: if the upload stops halfway, the names table already has every
+    id the files sent after it use.
+    """
+    prefix = common_paths.remote_prefix(paths.ARTIFACTS)
+    result = storage.mirror_dir(
         paths.ARTIFACTS,
-        common_paths.remote_prefix(paths.ARTIFACTS),
+        prefix,
+        first=[f"{prefix}names.json"],
         dry_run=dry_run,
         verbose=verbose,
     )
     message = (
         f"{'[DRY-RUN] Would upload' if dry_run else 'Uploaded'} {result.uploaded} artifact files"
+        f", {'would delete' if dry_run else 'deleted'} {result.deleted}"
     )
     print(message)
     if monitor:
