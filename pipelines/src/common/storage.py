@@ -13,7 +13,7 @@ import hashlib
 import json
 import os
 import time
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from datetime import datetime
 from functools import cache
@@ -24,6 +24,10 @@ from .paths import ENV
 
 DELETE_BATCH = 1000
 """Most keys one delete call accepts."""
+
+GZIPPED_JSON: dict[str, str] = {"ContentType": "application/json", "ContentEncoding": "gzip"}
+"""Headers of a gzipped JSON file served as JSON: a browser decompresses it on its own, and
+the storage's CDN decompresses it for a client that does not accept gzip."""
 
 RETRY_DELAYS = (1, 2, 4)
 """Seconds waited before each retry of a call the storage failed transiently (`_retry`)."""
@@ -165,12 +169,15 @@ def file_md5(path: Path) -> str:
     return hashlib.md5(path.read_bytes()).hexdigest()
 
 
-def upload_file(path: Path, key: str, verbose: bool = False) -> None:
+def upload_file(
+    path: Path, key: str, verbose: bool = False, headers: Mapping[str, str] | None = None
+) -> None:
     """Uploads `path` to `key`, overwriting it. Raises FileNotFoundError if `path` is missing.
 
     One PUT with the body's MD5 (`Content-MD5`): the storage checks it on arrival and refuses
     a body damaged on the way, so a stored file is always the local one. The ETag of a file
     uploaded in one PUT is that MD5, which `mirror_dir` compares to skip unchanged files.
+    `headers` are the object's headers as the storage serves them (`GZIPPED_JSON`).
     """
     if not path.is_file():
         raise FileNotFoundError(f"Local file not found: {path}")
@@ -179,7 +186,14 @@ def upload_file(path: Path, key: str, verbose: bool = False) -> None:
     body = path.read_bytes()
     md5 = base64.b64encode(hashlib.md5(body).digest()).decode()
     bucket = _bucket()
-    _retry(bucket.client.put_object, Bucket=bucket.name, Key=key, Body=body, ContentMD5=md5)
+    _retry(
+        bucket.client.put_object,
+        Bucket=bucket.name,
+        Key=key,
+        Body=body,
+        ContentMD5=md5,
+        **(headers or {}),
+    )
 
 
 def download_file(key: str, path: Path, verbose: bool = False) -> bool:
@@ -264,6 +278,7 @@ def mirror_dir(
     prefix: str,
     *,
     first: Iterable[str] = (),
+    headers: Mapping[str, str] | None = None,
     dry_run: bool = False,
     verbose: bool = False,
 ) -> SyncResult:
@@ -276,7 +291,8 @@ def mirror_dir(
     before the others (a file the others refer to).
 
     A file whose remote copy has the same content (its MD5 equals the remote ETag) is not
-    sent again: a deterministic build re-uploads only what changed.
+    sent again: a deterministic build re-uploads only what changed. `headers` go with every
+    upload; they are not compared, so changing them alone re-sends nothing.
     """
     files = _local_keys_or_raise(root, prefix)
     remote = {file.key: file.etag for file in list_files(prefix)}
@@ -284,7 +300,7 @@ def mirror_dir(
     changed = [key for key in upload_order(files, first) if remote.get(key) != file_md5(files[key])]
     if not dry_run:
         for key in changed:
-            upload_file(files[key], key, verbose)
+            upload_file(files[key], key, verbose, headers)
         delete_keys(stale)
     return SyncResult(
         uploaded=len(changed), deleted=len(stale), unchanged=len(files) - len(changed)

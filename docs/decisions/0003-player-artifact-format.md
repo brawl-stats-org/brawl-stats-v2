@@ -210,8 +210,10 @@ names.json   every id the API has shown, with its official name(s) and when firs
 - Columnar tables: `{"n": rows, "column": [values], ...}`; repeated strings and long ids
   go through a list in the file, and the column holds the index.
 - Times are Unix timestamps in seconds, UTC.
-- Files are gzipped before upload and stored with `Content-Type: application/json` and
-  `Content-Encoding: gzip` (#130), so browsers decompress them on their own.
+- Files are gzipped, on disk and on R2 alike (`.json.gz`), and stored with `Content-Type:
+  application/json` and `Content-Encoding: gzip` (#130), so browsers decompress them on
+  their own. The compression gives the same bytes on every machine (`zlib-ng`, pinned), so
+  an unchanged file is never uploaded again: `docs/player/artifacts.md`, "Encoding".
 - The same raw data gives byte-identical files (`verify_determinism.py`).
 
 ### 7. What each page loads

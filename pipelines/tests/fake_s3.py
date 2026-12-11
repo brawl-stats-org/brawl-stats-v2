@@ -45,6 +45,7 @@ class FakeS3:
         self.calls: list[str] = []
         self.refuse_delete: set[str] = set()
         self.damage_uploads = False
+        self.headers: dict[str, dict] = {}
 
     def _call(self, operation: str) -> None:
         self.calls.append(operation)
@@ -64,7 +65,7 @@ class FakeS3:
         self._call("HeadObject")
         if Key not in self.objects:
             raise ClientError({"Error": {"Code": self.missing_code}}, "HeadObject")
-        return {"ETag": f'"{md5(self.objects[Key])}"'}
+        return {"ETag": f'"{md5(self.objects[Key])}"', **self.headers.get(Key, {})}
 
     def get_paginator(self, operation: str):
         return self
@@ -80,7 +81,7 @@ class FakeS3:
         # Like S3: a page with no object has no Contents at all.
         yield {"Contents": contents} if contents else {"KeyCount": 0}
 
-    def put_object(self, Bucket: str, Key: str, Body: bytes, ContentMD5: str):
+    def put_object(self, Bucket: str, Key: str, Body: bytes, ContentMD5: str, **headers):
         """Like S3: refuses a body whose MD5 is not `ContentMD5` (BadDigest, 400)."""
         _check_bucket(Bucket)
         self._call("PutObject")
@@ -94,6 +95,7 @@ class FakeS3:
                 "PutObject",
             )
         self.objects[Key] = Body
+        self.headers[Key] = headers
         self.uploads.append(Key)
 
     def download_file(self, Bucket: str, Key: str, Filename: str):

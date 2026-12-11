@@ -16,16 +16,16 @@ Raw files are gzipped JSON. They are small enough to keep forever
 
 ## Artifacts
 
-Artifacts are compact JSON. Until #130, R2 stores them uncompressed; what a browser
-downloads once they are served gzipped is the gzip column.
+Artifacts are gzipped JSON, stored and served compressed (`artifacts.md`, "Encoding"):
+the stored column is what a browser downloads, the JSON column what it reads.
 
-| artifact | files | stored | gzipped |
+| artifact | files | stored (gzipped) | JSON |
 |---|---|---|---|
-| `accounts.json` | 1 | 0.27 MB | 43 KB |
-| `players/{TAG}.json` | 17 | 0.66 MB (39 KB each on average) | 132 KB |
-| `battles/{YYYY-MM}.json` | 10 | 9.6 MB | 2.9 MB |
-| one month, 2026-11 | 1 | 1.55 MB | 491 KB |
-| `names.json` | 1 | 0.11 MB | 23 KB |
+| `accounts.json.gz` | 1 | 43 KB | 0.27 MB |
+| `players/{TAG}.json.gz` | 17 | 132 KB (8 KB each on average) | 0.66 MB |
+| `battles/{YYYY-MM}.json.gz` | 10 | 2.9 MB | 9.6 MB |
+| one month, 2026-11 | 1 | 491 KB | 1.55 MB |
+| `names.json.gz` | 1 | 23 KB | 0.11 MB |
 
 A month of battles grows with the number of players and with the end-of-game stats (since
 2026-11-11): 2026-11 is the first full month with them. Players' names are about 40% of a

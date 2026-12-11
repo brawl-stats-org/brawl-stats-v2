@@ -6,15 +6,50 @@ file from `data/raw/`. Why the files look like this: decision record 0003.
 
 | file | holds | built by |
 |---|---|---|
-| `accounts.json` | every tracked player's account, one row per snapshot | `player/snapshots/accounts.py` |
-| `players/{TAG}.json` | one player's account details and brawlers, over time | `player/snapshots/history.py` |
-| `battles/{YYYY-MM}.json` | every battle of a month, every player in it | `player/battles/` |
-| `names.json` | every id the API has shown, with its names | `player/names.py` |
+| `accounts.json.gz` | every tracked player's account, one row per snapshot | `player/snapshots/accounts.py` |
+| `players/{TAG}.json.gz` | one player's account details and brawlers, over time | `player/snapshots/history.py` |
+| `battles/{YYYY-MM}.json.gz` | every battle of a month, every player in it | `player/battles/` |
+| `names.json.gz` | every id the API has shown, with its names | `player/names.py` |
 
 Everything is stored by **id** (brawlers, items, gears, skins, maps, modes), the ids of the
-reference data. Names come from the reference data, or from `names.json` for an id it does
-not have yet. Files are compact JSON, times are Unix seconds (UTC), and keys are snake_case
-(`highest_trophies`, `damage_dealt`).
+reference data. Names come from the reference data, or from `names.json.gz` for an id it
+does not have yet. Files are gzipped compact JSON ("Encoding" below), times are Unix seconds
+(UTC), and keys are snake_case (`highest_trophies`, `damage_dealt`).
+
+To read one by hand: `uv run pipelines/scripts/read_json_gz.py data/artifacts/names.json.gz`
+(`--pretty` to indent, `-o file.json` to write it out).
+
+## Encoding
+
+Every artifact is a `.json.gz`, the same way on disk and on R2: its JSON, compact (no
+indentation, non-ASCII kept as is), then gzipped. A month of battles is 1.55 MB of JSON and
+491 KB gzipped.
+
+**Served as JSON.** R2 stores each artifact with `Content-Type: application/json` and
+`Content-Encoding: gzip` (`storage.GZIPPED_JSON`). A browser downloads the compressed bytes
+and decompresses them on its own: `fetch(url).then(r => r.json())` works, the URL ending in
+`.json.gz` or not. A client that does not accept gzip gets the JSON decompressed by
+Cloudflare (checked on the bucket's public URL, 2026-12-11). A site served from another
+domain will need a CORS policy on the bucket (R2 bucket settings) to fetch them.
+
+**The same bytes on every machine.** The upload only sends a file whose content changed,
+comparing its MD5 with the remote one, so an unchanged artifact must compress to the same
+bytes on every run and every machine. Two things would break that, and both are handled in
+`common.gzip_helpers.compress_deterministic`:
+
+- the gzip header holds a modification time: it is set to 0;
+- Python's own `gzip` uses the zlib its build was linked with, and builds differ: Fedora's
+  zlib-ng and Ubuntu's zlib 1.3.2 give different bytes for the same file, both valid. So
+  artifacts are compressed with the `zlib-ng` package, whose compressor is inside its wheel
+  and pinned in `uv.lock`.
+
+Checked to give identical bytes on Fedora and on the VM (Ubuntu), both **x86_64**, on
+2026-12-11; a test fixes the expected bytes of a sample (`test_gzip_helpers.py`), so CI
+checks it on every pull request. **Not checked on another architecture** (ARM, Apple
+Silicon): the compressor has code paths per CPU. Before relying on it there, compress one
+file on both and compare the bytes. If they differ, nothing breaks, but the comparison of
+that machine's artifacts with R2's says "changed" for every file. Bumping `zlib-ng` in
+`uv.lock` can also change the bytes: every artifact is then uploaded once more.
 
 ## Who is in them
 
@@ -29,7 +64,7 @@ in it too.
 A snapshot is a picture of a player's account, taken about once a day. How each value is
 stored depends on how often it changes (decision record 0003, section 2).
 
-### accounts.json
+### accounts.json.gz
 
 One row per tracked player per snapshot, every value as a **series** (its value at that
 snapshot). These values change in up to half of the snapshots, the whole file is small, and
@@ -54,7 +89,7 @@ A value the snapshot does not have is `null`: the ranked values, `exp_points` an
 2026-09-05. Season values (`highest_season_*`) drop at each season reset: a chart shows that
 as a reset, not as a loss.
 
-### players/{TAG}.json
+### players/{TAG}.json.gz
 
 One file per tracked player, named after the tag without `#`: everything a player page needs
 about the account and its brawlers. It has one time axis, `times`, the times of the player's
@@ -142,7 +177,7 @@ other team, banned brawler 16000001.
   by tag only (their name is in the snapshots), others by name only: strangers' tags are of
   no use and would make the file 70% bigger.
 - `stats.mode_stat` is the value of the mode's stat (goals, gems held, ...). Which stat it
-  is depends on the mode only, and is in `names.json` (`mode_stat`).
+  is depends on the mode only, and is in `names.json.gz` (`mode_stat`).
 - Optional data (stats, trophy changes, bans, duels) has its own table, with rows only where
   the data exists, instead of mostly-`null` columns.
 
@@ -191,7 +226,7 @@ They agree on everything (checked on all raw data, 2026-12-10) except:
 - **results**: only in megaBoss20P, see above. In any other mode, copies that disagree on
   the winner stop `derive` with an error: it means the winner logic or the API changed.
 
-## names.json
+## names.json.gz
 
 Every id the API has shown, with its names in the order they first appeared and when it was
 first seen (Unix seconds). The site takes names from the reference data first and falls back
@@ -228,7 +263,7 @@ recorded here per id, with dates, instead of being assumed fixed.
 - **Validated.** Every column of every table is checked to have `n` values before a file is
   written (`player/columnar.py`). A failure aborts `derive` before anything is uploaded.
 - **Never half-built.** A stage with no raw input (no snapshot or no battlelog files) is
-  skipped with a warning and its old files stay. `names.json` is not written when nothing
+  skipped with a warning and its old files stay. `names.json.gz` is not written when nothing
   was found.
 
 `pipelines/scripts/verify_determinism.py` checks the second point: two runs, different hash
@@ -241,7 +276,7 @@ seeds and time zones, byte-identical outputs.
 1. **snapshots**: reads each raw snapshot file once, builds every player's history and the
    accounts rows, and returns the tracked players.
 2. **battles**: needs the tracked players (who gets a tag, who gets a trophy change).
-3. **names**: writes `names.json`, which both stages fed.
+3. **names**: writes `names.json.gz`, which both stages fed.
 
 The VM has 1 GB of RAM and raw data only grows, so memory must not grow with the history.
 Player histories are change points, small enough to keep for every player at once (about

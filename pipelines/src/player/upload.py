@@ -46,14 +46,17 @@ def catch_up_raw_file(
 def upload_artifacts(dry_run: bool, verbose: bool, monitor: PipelineMonitor | None) -> int:
     """Makes the remote artifacts a copy of data/artifacts/ (`storage.mirror_dir`).
 
-    `names.json` goes first: if the upload stops halfway, the names table already has every
-    id the files sent after it use.
+    Every artifact is a `.json.gz`, served as JSON (`storage.GZIPPED_JSON`): a browser
+    downloads it compressed and decompresses it on its own. `names.json.gz` goes first: if
+    the upload stops halfway, the names table already has every id the files sent after it
+    use.
     """
     prefix = common_paths.remote_prefix(paths.ARTIFACTS)
     result = storage.mirror_dir(
         paths.ARTIFACTS,
         prefix,
-        first=[f"{prefix}names.json"],
+        first=[f"{prefix}names.json.gz"],
+        headers=storage.GZIPPED_JSON,
         dry_run=dry_run,
         verbose=verbose,
     )

@@ -44,11 +44,11 @@ data/
   │       ├── etags.json
   │       └── history/ # Archived dumps, irreplaceable
   ├── build/brawlify/  # Intermediates of reference derive, never served
-  ├── artifacts/       # player derive, served
-  │   ├── accounts.json
-  │   ├── players/{TAG}.json
-  │   ├── battles/{YYYY-MM}.json
-  │   └── names.json
+  ├── artifacts/       # player derive, served (gzipped JSON)
+  │   ├── accounts.json.gz
+  │   ├── players/{TAG}.json.gz
+  │   ├── battles/{YYYY-MM}.json.gz
+  │   └── names.json.gz
   ├── reference/       # reference derive, served
   └── pipeline.log     # every pipeline command logs here
 ```
@@ -82,7 +82,7 @@ in `reference/data/brawlapi.md`.
 
 The player artifacts store **ids only** (brawlers, items, gears, skins, maps, modes:
 decision record 0003), so the site can link them to the reference data directly. Names come
-from the reference data, with `names.json` as a fallback for ids it does not have yet
+from the reference data, with `names.json.gz` as a fallback for ids it does not have yet
 (`player/artifacts.md`). Nothing joins the two in code: by decision 0001, a join would live
 in its own package, not in either pipeline.
 
