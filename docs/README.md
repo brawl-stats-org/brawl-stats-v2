@@ -90,6 +90,7 @@ in its own package, not in either pipeline.
 
 | where | read it when |
 |---|---|
+| [commands.md](commands.md) | you want to run the tests, coverage, the checks CI runs, or a script |
 | [decisions/](decisions/) | you want to know why something is the way it is |
 | [player/](player/README.md) | you work on the player pipeline: collection, artifacts, the official API |
 | [reference/](reference/README.md) | you work on the reference data |
