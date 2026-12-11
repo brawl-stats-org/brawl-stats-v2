@@ -15,9 +15,10 @@ Two pipelines feed one site. Both follow the RAW -> DERIVED -> FRONTEND layering
 | docs | `docs/player/` | `docs/reference/` (start with `overview.md`) |
 
 - Shared: `pipelines/src/common/` (paths, storage, logging, the command contract), one
-  installed package (`pyproject.toml`, `uv.lock`), `uv run pytest`, `uv run ruff check .`,
-  CI (`.github/workflows/ci.yml`) gating the VM deploy. How the code is split:
-  `docs/decisions/0001-pipeline-code-layout.md`.
+  installed package (`pyproject.toml`, `uv.lock`), CI (`.github/workflows/ci.yml`) gating
+  the VM deploy. How the code is split: `docs/decisions/0001-pipeline-code-layout.md`.
+- Commands (setup, the checks CI runs, tests, coverage, mutation testing, data scripts, which
+  scripts are one-offs): `docs/commands.md`.
 - Glue: `pipelines/scripts/vm.py` runs both pipelines through their CLIs (`fetch`,
   `derive`, `upload`); the packages never import each other, only `common`.
 - The two do not join in code: both are keyed by the same ids, and the site links them.
