@@ -8,6 +8,7 @@ from collections.abc import Iterator
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+from common.gzip_helpers import compress_deterministic
 from common.mem_profiling import StageProfiler
 from common.pipeline_monitor import PipelineMonitor
 
@@ -48,9 +49,15 @@ def warn_stage_skipped(monitor: PipelineMonitor | None, stage: str, reason: str)
         print(f"WARNING: {message}")
 
 
+def write_artifact(path: Path, text: str) -> None:
+    """An artifact file, `.json.gz`: its JSON gzipped, the same bytes on every machine
+    (`compress_deterministic`), so an unchanged artifact is never uploaded again."""
+    path.write_bytes(compress_deterministic(text.encode("utf-8")))
+
+
 def write_json(path: Path, data) -> None:
-    """Compact JSON (decision record 0003, section 6), non-ASCII names kept as is."""
-    path.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    """Compact JSON (decision record 0003, section 6), non-ASCII names kept as is, gzipped."""
+    write_artifact(path, json.dumps(data, separators=(",", ":"), ensure_ascii=False))
 
 
 def file_day(file_path: str) -> date:
@@ -136,7 +143,7 @@ def gen_battle_artifacts(
         elif not lengths_match(tables):
             raise RuntimeError(message)
 
-        write_json(battles_dir / f"{month}.json", tables)
+        write_json(battles_dir / f"{month}.json.gz", tables)
         if verbose:
             print(f"{BATTLELOGS} {month}: {len(battles)} battles from {len(month_files)} files")
 
@@ -185,17 +192,19 @@ def gen_snapshot_artifacts(
             register_snapshot_names(player, snapshot_time, registry)
 
     accounts_data = snapshot_accounts.accounts_file(accounts)
-    message = "Snapshots validation failed: column length mismatch in accounts.json"
+    message = "Snapshots validation failed: column length mismatch in accounts.json.gz"
     if monitor:
         monitor.validate_or_abort(lengths_match(accounts_data), message, "Snapshots Generation")
     elif not lengths_match(accounts_data):
         raise RuntimeError(message)
 
-    write_json(out_dir / "accounts.json", accounts_data)
+    write_json(out_dir / "accounts.json.gz", accounts_data)
     players_dir = out_dir / "players"
     players_dir.mkdir(parents=True, exist_ok=True)
     for tag, history in sorted(histories.items()):
-        write_json(players_dir / f"{tag.lstrip('#')}.json", snapshot_history.player_file(history))
+        write_json(
+            players_dir / f"{tag.lstrip('#')}.json.gz", snapshot_history.player_file(history)
+        )
 
     if verbose:
         print(f"{SNAPSHOTS} {len(file_paths)} files, {len(histories)} players")
@@ -206,12 +215,12 @@ def gen_snapshot_artifacts(
 def gen_names_artifact(
     out_dir: Path, registry: NameRegistry, monitor: PipelineMonitor | None = None
 ):
-    """Write `names.json` from what the stages added to `registry`. Skipped when they added
-    nothing (no raw data), leaving the old file in place like the other stages."""
+    """Write `names.json.gz` from what the stages added to `registry`. Skipped when they
+    added nothing (no raw data), leaving the old file in place like the other stages."""
     if not registry.kinds:
         warn_stage_skipped(monitor, "Names", "no ids found in the raw data")
         return
-    (out_dir / "names.json").write_text(registry.to_json(), encoding="utf-8")
+    write_artifact(out_dir / "names.json.gz", registry.to_json())
 
 
 def run(

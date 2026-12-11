@@ -79,7 +79,7 @@ def raw(tmp_path, monkeypatch):
 
 
 def read(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(gzip.decompress(path.read_bytes()))
 
 
 def test_run_builds_every_artifact(raw):
@@ -88,9 +88,9 @@ def test_run_builds_every_artifact(raw):
     stats = derive.run(out_dir=out)
 
     assert sorted(p.name for p in out.iterdir()) == [
-        "accounts.json",
+        "accounts.json.gz",
         "battles",
-        "names.json",
+        "names.json.gz",
         "players",
     ]
     assert 0 <= float(stats["Duration"].removesuffix("s")) < 60
@@ -102,7 +102,7 @@ def test_tracked_players_go_from_the_snapshots_to_the_battles(raw):
     out = raw / "artifacts"
     derive.run(out_dir=out)
 
-    month = read(out / "battles" / "2026-11.json")
+    month = read(out / "battles" / "2026-11.json.gz")
     assert month["lists"]["player"] == ["#A"]
     assert month["participants"]["player"] == [0, -1]
     assert month["participants"]["name"] == [None, "Zoé ✨"]
@@ -113,7 +113,7 @@ def test_names_get_both_stages(raw):
     out = raw / "artifacts"
     derive.run(out_dir=out)
 
-    names = read(out / "names.json")
+    names = read(out / "names.json.gz")
     assert names["gadget"]["23000255"]["names"] == ["FAST FORWARD"]  # from a snapshot
     assert names["map"]["15000001"]["names"] == ["Sunny Soccer"]  # from a battle
     assert set(names["brawler"]) == {"16000000", "16000001"}
@@ -123,18 +123,19 @@ def test_files_keep_non_ascii_names(raw):
     out = raw / "artifacts"
     derive.run(out_dir=out)
 
-    assert "Zoé ✨" in (out / "battles" / "2026-11.json").read_text(encoding="utf-8")
-    assert "Joël" in (out / "players" / "A.json").read_text(encoding="utf-8")
+    assert "Zoé ✨" in gzip.decompress((out / "battles" / "2026-11.json.gz").read_bytes()).decode()
+    assert "Joël" in gzip.decompress((out / "players" / "A.json.gz").read_bytes()).decode()
 
 
 def test_a_second_run_rebuilds_the_same_files(raw):
     out = raw / "artifacts"
     derive.run(out_dir=out)
-    first = {p: p.read_bytes() for p in out.rglob("*.json")}
+    first = {p: p.read_bytes() for p in out.rglob("*.json.gz")}
+    assert len(first) == 4
 
     derive.run(out_dir=out)
 
-    assert {p: p.read_bytes() for p in out.rglob("*.json")} == first
+    assert {p: p.read_bytes() for p in out.rglob("*.json.gz")} == first
 
 
 def test_stages_report_to_the_monitor(raw, monitor):
@@ -150,7 +151,7 @@ def test_stages_report_to_the_monitor(raw, monitor):
         (
             "validate",
             True,
-            "Snapshots validation failed: column length mismatch in accounts.json",
+            "Snapshots validation failed: column length mismatch in accounts.json.gz",
             "Snapshots Generation",
         ),
         ("info", "Starting battle artifacts generation"),
@@ -166,12 +167,12 @@ def test_stages_report_to_the_monitor(raw, monitor):
 def test_a_failed_validation_aborts_through_the_monitor(raw, monitor, monkeypatch):
     monkeypatch.setattr(derive, "lengths_match", lambda tables: False)
 
-    with pytest.raises(RuntimeError, match="column length mismatch in accounts.json"):
+    with pytest.raises(RuntimeError, match="column length mismatch in accounts.json.gz"):
         derive.gen_snapshot_artifacts(raw, NameRegistry(), monitor=monitor)
     with pytest.raises(RuntimeError, match="column length mismatch in 2026-11"):
         derive.gen_battle_artifacts(raw, set(), NameRegistry(), monitor=monitor)
-    assert not (raw / "accounts.json").exists()
-    assert not (raw / "battles" / "2026-11.json").exists()
+    assert not (raw / "accounts.json.gz").exists()
+    assert not (raw / "battles" / "2026-11.json.gz").exists()
 
 
 def test_skipped_stages_warn_the_monitor(tmp_path, monkeypatch, monitor):

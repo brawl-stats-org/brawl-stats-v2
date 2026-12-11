@@ -51,7 +51,7 @@ def write_raw(directory, day, battlelogs):
 
 
 def read(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(gzip.decompress(path.read_bytes()))
 
 
 def test_battles_and_names_from_two_days(raw_dir, tmp_path):
@@ -75,20 +75,20 @@ def test_battles_and_names_from_two_days(raw_dir, tmp_path):
     derive.gen_battle_artifacts(out_dir, {"#A", "#B"}, registry)
 
     assert sorted(p.name for p in (out_dir / "battles").iterdir()) == [
-        "2026-10.json",
-        "2026-11.json",
+        "2026-10.json.gz",
+        "2026-11.json.gz",
     ]
-    october = read(out_dir / "battles" / "2026-10.json")
+    october = read(out_dir / "battles" / "2026-10.json.gz")
     assert october["battles"]["n"] == 1
     assert october["battles"]["winner"] == [0]
     assert october["lists"]["player"] == ["#A", "#B"]
     assert october["trophy_changes"] == {"n": 2, "participant": [0, 1], "trophy_change": [8, 7]}
-    november = read(out_dir / "battles" / "2026-11.json")
+    november = read(out_dir / "battles" / "2026-11.json.gz")
     assert november["battles"]["winner"] == [1]
     assert november["trophy_changes"]["trophy_change"] == [-5]
 
     derive.gen_names_artifact(out_dir, registry)
-    names = read(out_dir / "names.json")
+    names = read(out_dir / "names.json.gz")
     assert names["map"]["15000001"]["names"] == ["Sunny Soccer"]
     assert names["brawler"]["16000000"]["first_seen"] == 1793491140  # 2026-10-31 23:59 UTC
 
@@ -98,7 +98,7 @@ def test_month_files_are_compact_json(raw_dir, tmp_path):
 
     derive.gen_battle_artifacts(tmp_path, set(), NameRegistry())
 
-    text = (tmp_path / "battles" / "2026-11.json").read_text(encoding="utf-8")
+    text = gzip.decompress((tmp_path / "battles" / "2026-11.json.gz").read_bytes()).decode()
     assert "\n" not in text
     assert ", " not in text
 
@@ -121,7 +121,7 @@ def test_a_month_with_no_battle_is_not_written(raw_dir, tmp_path):
 
     derive.gen_battle_artifacts(tmp_path, set(), NameRegistry())
 
-    assert [p.name for p in (tmp_path / "battles").iterdir()] == ["2026-11.json"]
+    assert [p.name for p in (tmp_path / "battles").iterdir()] == ["2026-11.json.gz"]
 
 
 def test_battle_older_than_the_window_raises(raw_dir, tmp_path):
@@ -136,7 +136,7 @@ def test_battle_at_the_edge_of_the_window_is_kept(raw_dir, tmp_path):
 
     derive.gen_battle_artifacts(tmp_path, set(), NameRegistry())
 
-    assert read(tmp_path / "battles" / "2026-10.json")["battles"]["n"] == 1
+    assert read(tmp_path / "battles" / "2026-10.json.gz")["battles"]["n"] == 1
 
 
 def test_no_raw_battlelogs_skips_the_stage(raw_dir, tmp_path, capsys):
@@ -146,7 +146,7 @@ def test_no_raw_battlelogs_skips_the_stage(raw_dir, tmp_path, capsys):
     derive.gen_names_artifact(tmp_path, registry)
 
     assert not (tmp_path / "battles").exists()
-    assert not (tmp_path / "names.json").exists()
+    assert not (tmp_path / "names.json.gz").exists()
     assert "Battles skipped" in capsys.readouterr().out
 
 
