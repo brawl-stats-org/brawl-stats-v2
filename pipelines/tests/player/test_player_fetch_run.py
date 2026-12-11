@@ -24,6 +24,7 @@ class FakeApi:
         self.fail: dict[tuple[str, str], int] = {}
         self.maintenance_at: tuple[str, str] | None = None
         self.calls: list[tuple[str, str]] = []
+        self.monitors: list[object] = []
 
     def _answer(self, kind: str, tag: str):
         self.calls.append((kind, tag))
@@ -34,10 +35,12 @@ class FakeApi:
             raise Exception(f"API call failed for {kind} {tag}: 503")
 
     def club(self, tag, monitor=None):
+        self.monitors.append(monitor)
         self._answer("club", tag)
         return {"tag": tag, "members": [{"tag": t, "name": n} for t, n in self.members.items()]}
 
     def battlelog(self, tag, monitor=None):
+        self.monitors.append(monitor)
         self._answer("battlelog", tag)
         return {"items": [{"battleTime": RECENT, "battle": {"owner": tag}}]}
 
@@ -204,8 +207,11 @@ def test_no_player_at_all_raises(api, monkeypatch, tmp_path):
     monkeypatch.setattr(paths, "TRACKED", tracked)
     api.fail[("club", "#C")] = 2
 
-    with pytest.raises(Exception, match=r"No player to collect: every club failed \(#C\)"):
+    with pytest.raises(Exception) as error:
         fetch.run(battlelogs=True, snapshots=False)
+    assert str(error.value) == (
+        "No player to collect: every club failed (#C) and no player is tracked on their own"
+    )
 
 
 def test_maintenance_writes_what_was_collected_then_propagates(api):
@@ -237,3 +243,114 @@ def test_without_remote_fallback_a_missing_file_starts_empty(api, s3: FakeS3, mo
         for call in monitor.calls
         if call[0] == "log warning"
     )
+
+
+def test_battles_inside_the_window_are_written(api):
+    fetch.run(battlelogs=True, snapshots=False)
+
+    assert battlelogs_today()["#A"] == {
+        "items": [{"battleTime": RECENT, "battle": {"owner": "#A"}}]
+    }
+
+
+def test_the_monitor_reaches_the_api(api, monitor):
+    fetch.run(battlelogs=True, snapshots=False, monitor=monitor)
+
+    assert api.monitors and all(m is monitor for m in api.monitors)
+
+
+def test_a_failure_is_a_warning_first_and_an_error_at_the_end(api, monitor):
+    api.fail[("club", "#C")] = 2
+    api.fail[("battlelog", "#D")] = 2
+
+    with pytest.raises(Exception, match="Nothing collected"):  # the club was #D's only company
+        fetch.run(battlelogs=True, snapshots=False, monitor=monitor)
+
+    levels = [
+        (kind, message.split(":")[0])
+        for kind, message, *_ in monitor.calls
+        if "Failed to fetch" in message
+    ]
+    assert levels == [
+        ("log warning", "Failed to fetch club #C"),
+        ("log warning", "Failed to fetch battlelogs #D"),
+        ("error", "Failed to fetch club #C"),
+        ("error", "Failed to fetch battlelogs #D"),
+    ]
+
+
+def test_a_failed_club_and_a_failed_player_are_both_retried(api):
+    api.fail[("club", "#C")] = 1
+    api.fail[("battlelog", "#D")] = 1
+
+    stats = fetch.run(battlelogs=True, snapshots=False)
+
+    assert sorted(battlelogs_today()) == ["#A", "#B", "#D"]
+    assert stats["Failed"] == 0
+
+
+def test_names_of_both_passes_are_kept(api, monitor, monkeypatch, tmp_path):
+    tracked = tmp_path / "two_clubs.json"
+    tracked.write_text(json.dumps({"clubs": ["#C", "#E"], "players": []}))
+    monkeypatch.setattr(paths, "TRACKED", tracked)
+    members = {"#C": {"#A": "a"}, "#E": {"#B": "b"}}
+    monkeypatch.setattr(
+        fetch,
+        "fetch_club_data",
+        lambda tag, monitor=None: (
+            api.club(tag) and {"members": [{"tag": t, "name": n} for t, n in members[tag].items()]}
+        ),
+    )
+    api.fail[("club", "#E")] = 1
+    api.fail[("battlelog", "#A")] = 2
+    api.fail[("battlelog", "#B")] = 2
+
+    with pytest.raises(Exception, match="Nothing collected"):
+        fetch.run(battlelogs=True, snapshots=False, monitor=monitor)
+    [warning] = [call for call in monitor.calls if call[0] == "warning"]
+    assert warning[2].endswith("Battlelogs: 2/2 players failed: #A (a), #B (b)")
+
+
+def test_the_snapshot_timestamp_is_utc(api):
+    fetch.run(battlelogs=False, snapshots=True)
+
+    stamp = datetime.strptime(snapshots_today()["timestamp"], "%Y-%m-%dT%H:%M:%S.%fZ")
+    assert (
+        abs((stamp.replace(tzinfo=timezone.utc) - datetime.now(timezone.utc)).total_seconds()) < 60
+    )
+
+
+def test_stats_and_completion_logs(api, monitor):
+    stats = fetch.run(battlelogs=True, snapshots=True, monitor=monitor)
+
+    assert stats["Mode"] == "battlelogs, snapshots"
+    assert 0 <= float(str(stats["Duration"]).removesuffix("s")) < 60
+    infos = [message for kind, message in monitor.calls if kind == "info"]
+    assert infos[0] == "Fetching tracked tags: 1 clubs, 1 individuals"
+    assert any(
+        m.startswith(
+            "Battlelog collection complete: 3 players fetched, 3 in today's file, 3 battles"
+        )
+        for m in infos
+    )
+    assert any(m.startswith("Snapshot collection complete: 3 players") for m in infos)
+
+
+def test_a_failed_player_without_a_name_is_shown_by_tag(api, monitor):
+    write_gz(
+        paths.snapshots_file("2026-01-01"),
+        {"timestamp": "2026-01-01T21:00:00Z", "players": [{"tag": "#D"}]},
+    )
+    api.fail[("battlelog", "#D")] = 2
+
+    fetch.run(battlelogs=True, snapshots=False, monitor=monitor)
+
+    [warning] = [call for call in monitor.calls if call[0] == "warning"]
+    assert warning[2].endswith("players failed: #D")
+
+
+def test_a_broken_todays_file_raises(api):
+    write_gz(paths.battlelogs_file(paths.utc_day()), ["not", "an", "object"])
+
+    with pytest.raises(ValueError, match="Battlelog file is not a JSON object"):
+        fetch.run(battlelogs=True, snapshots=False)

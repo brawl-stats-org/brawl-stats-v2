@@ -44,12 +44,13 @@ def test_fetch_passes_its_flags(monkeypatch):
     calls = []
 
     def run(battlelogs, snapshots, remote_fallback, verbose, monitor):
-        calls.append((battlelogs, snapshots, remote_fallback, verbose))
+        calls.append((battlelogs, snapshots, remote_fallback, verbose, monitor))
         return {"Players": 1}
 
     monkeypatch.setattr("player.fetch.run", run)
-    assert cli.cmd_fetch(args("fetch", "--snapshots", "-v"), Monitor()) == {"Players": 1}  # type: ignore[arg-type]
-    assert calls == [(False, True, False, True)]
+    monitor = Monitor()
+    assert cli.cmd_fetch(args("fetch", "--snapshots", "-v"), monitor) == {"Players": 1}  # type: ignore[arg-type]
+    assert calls == [(False, True, False, True, monitor)]
 
 
 def test_maintenance_is_not_a_failure(monkeypatch):
@@ -70,3 +71,100 @@ def test_main_returns_the_contract_exit_code(monkeypatch):
     monkeypatch.setattr(cli, "run_pipeline", lambda name, run, notify_errors, notify_success: 7)
 
     assert cli.main() == 7
+
+
+def test_upload_without_execute_is_a_dry_run(monkeypatch, capsys):
+    calls = []
+
+    def run(battlelogs, snapshots, artifacts, dry_run, verbose, monitor):
+        calls.append((battlelogs, snapshots, artifacts, dry_run, verbose, monitor))
+        return {}
+
+    monkeypatch.setattr("player.upload.run", run)
+    monitor = Monitor()
+    cli.cmd_upload(args("upload", "--artifacts"), monitor)  # type: ignore[arg-type]
+    cli.cmd_upload(args("upload", "--battlelogs", "--snapshots", "--execute", "-v"), monitor)  # type: ignore[arg-type]
+
+    assert calls == [
+        (False, False, True, True, False, monitor),
+        (True, True, False, False, True, monitor),
+    ]
+    out = capsys.readouterr().out
+    assert out.count("[DRY-RUN MODE]") == 1
+    assert out.startswith("[DRY-RUN MODE]")  # printed for the first call, the dry run
+
+
+def test_derive_passes_its_flags(monkeypatch):
+    calls = []
+    monkeypatch.setattr(
+        "player.derive.run", lambda verbose, monitor: calls.append((verbose, monitor)) or {}
+    )
+    monitor = Monitor()
+
+    cli.cmd_derive(args("derive", "-v"), monitor)  # type: ignore[arg-type]
+    assert calls == [(True, monitor)]
+
+
+def test_each_command_runs_its_own_function():
+    assert args("fetch", "--battlelogs").run is cli.cmd_fetch
+    assert args("derive").run is cli.cmd_derive
+    assert args("upload", "--artifacts").run is cli.cmd_upload
+
+
+def test_a_command_is_required():
+    with pytest.raises(SystemExit):
+        args()
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["fetch", "--snapshots"],
+        ["fetch", "--battlelogs"],
+        ["upload", "--artifacts"],
+        ["upload", "--snapshots"],
+    ],
+)
+def test_one_kind_of_data_is_enough(monkeypatch, argv):
+    monkeypatch.setattr(sys, "argv", ["player", *argv])
+    monkeypatch.setattr(cli, "run_pipeline", lambda name, run, notify_errors, notify_success: 0)
+
+    assert cli.main() == 0
+
+
+@pytest.mark.parametrize(
+    "command, message",
+    [
+        ("fetch", "fetch: pass --battlelogs and/or --snapshots"),
+        ("upload", "upload: pass --battlelogs, --snapshots and/or --artifacts"),
+    ],
+)
+def test_the_missing_data_error_says_what_to_pass(monkeypatch, capsys, command, message):
+    monkeypatch.setattr(sys, "argv", ["player", command])
+    with pytest.raises(SystemExit):
+        cli.main()
+    assert capsys.readouterr().err.endswith(f"error: {message}\n")
+
+
+def test_main_runs_the_command_under_the_contract(monkeypatch):
+    seen = {}
+
+    def run_pipeline(name, run, notify_errors, notify_success):
+        seen.update(name=name, notify_errors=notify_errors, notify_success=notify_success)
+        seen["result"] = run("the monitor")
+        return 0
+
+    def cmd_derive(args, monitor):
+        return {"command": args.command, "monitor": monitor}
+
+    monkeypatch.setattr(sys, "argv", ["player", "derive", "--notify-errors"])
+    monkeypatch.setattr(cli, "run_pipeline", run_pipeline)
+    monkeypatch.setattr(cli, "cmd_derive", cmd_derive)
+
+    assert cli.main() == 0
+    assert seen == {
+        "name": "player derive",
+        "notify_errors": True,
+        "notify_success": False,
+        "result": {"command": "derive", "monitor": "the monitor"},
+    }

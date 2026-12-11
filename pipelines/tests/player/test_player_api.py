@@ -185,3 +185,18 @@ class TestConfig:
     def test_neither_raises(self):
         with pytest.raises(ValueError, match="BRAWL_STARS_API_TOKEN not found"):
             api._config()
+
+
+def test_three_network_errors_raise_the_last_one(http):
+    http.answers = [requests.ConnectionError("reset")] * 2 + [requests.Timeout("too slow")]
+
+    with pytest.raises(Exception, match="API call failed after 3 attempts for e: too slow"):
+        api.api_call("e")
+
+
+@pytest.mark.parametrize("call", [api.fetch_player_data, api.fetch_club_data, api.fetch_battlelog])
+def test_endpoints_pass_the_monitor_to_the_call(http, monitor, call):
+    http.answers = [FakeResponse(503, {"reason": "x"}), FakeResponse(200, {"items": []})]
+
+    call("#A", monitor=monitor)
+    assert [kind for kind, *_ in monitor.calls] == ["log warning"]

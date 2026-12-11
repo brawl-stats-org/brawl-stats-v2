@@ -99,3 +99,54 @@ def test_artifacts_go_names_first_and_only_when_changed(s3: FakeS3, data: Path, 
     assert "artifacts/snapshot_detail/A.json" not in s3.objects
     assert stats["Artifact files"] == 2
     assert "Uploaded 2 artifact files (1 unchanged), deleted 1" in capsys.readouterr().out
+
+
+def test_upload_is_a_dry_run_by_default(s3: FakeS3, data: Path):
+    write(paths.battlelogs_file(TODAY), "today")
+
+    assert upload.run(battlelogs=True, snapshots=False, artifacts=False)["Dry run"] == "yes"
+    assert s3.uploads == []
+
+
+def test_stats_count_only_what_was_sent(s3: FakeS3, data: Path):
+    write(paths.battlelogs_file(TODAY), "today")
+
+    stats = upload.run(battlelogs=True, snapshots=False, artifacts=False, dry_run=False)
+
+    assert stats == {"Raw files": 1, "Artifact files": 0, "Dry run": "no"}
+
+
+def test_uploads_are_logged(s3: FakeS3, data: Path, monitor):
+    write(paths.battlelogs_file(TODAY), "today")
+    write(paths.battlelogs_file(YESTERDAY), "final")
+    write(paths.ARTIFACTS / "names.json", "{}")
+
+    upload.run(battlelogs=True, snapshots=False, artifacts=True, dry_run=False, monitor=monitor)
+
+    assert monitor.calls == [
+        ("info", f"Uploaded raw/battlelogs/{TODAY}.json.gz"),
+        ("info", f"Uploaded raw/battlelogs/{YESTERDAY}.json.gz"),
+        ("info", "Uploaded 1 artifact files (0 unchanged), deleted 0"),
+    ]
+
+
+def test_dry_run_says_what_it_would_do(s3: FakeS3, data: Path, capsys):
+    write(paths.ARTIFACTS / "names.json", "{}")
+    s3.objects["artifacts/old.json"] = b"old"
+
+    upload.run(battlelogs=False, snapshots=False, artifacts=True, dry_run=True)
+
+    assert (
+        "[DRY-RUN] Would upload 1 artifact files (0 unchanged), would delete 1"
+        in capsys.readouterr().out
+    )
+
+
+def test_both_kinds_are_counted(s3: FakeS3, data: Path):
+    for file_of in (paths.battlelogs_file, paths.snapshots_file):
+        write(file_of(TODAY), "today")
+        write(file_of(YESTERDAY), "final")
+
+    stats = upload.run(battlelogs=True, snapshots=True, artifacts=False, dry_run=False)
+
+    assert stats["Raw files"] == 4
