@@ -49,7 +49,12 @@ def test_upload_new_with_nothing_new_still_refreshes():
 def test_mirror_dir_deletes_only_keys_gone_locally(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     (tmp_path / "kept.json").write_text("{}")
     monkeypatch.setattr(
-        storage, "list_keys", lambda prefix: {"reference/kept.json", "reference/gone.json"}
+        storage,
+        "list_files",
+        lambda prefix: [
+            storage.RemoteFile(key=key, size=2, etag="etag", last_modified=datetime.now())
+            for key in ("reference/kept.json", "reference/gone.json")
+        ],
     )
     assert storage.mirror_dir(tmp_path, "reference/", dry_run=True) == storage.SyncResult(
         uploaded=1, deleted=1

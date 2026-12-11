@@ -62,10 +62,13 @@ about the same time: 14.6 s and 179 MB with both formats built side by side, 6.2
 
 R2 bills writes (class A operations: PUT, COPY, LIST) beyond 1 million a month.
 
-Each 30-minute run copies every artifact file to a backup, then uploads it again, whether
-it changed or not (`common.storage.replace_with_backup`): with 29 files, about 60 writes a
-run, 90,000 a month.
+`player upload --artifacts` sends only the files whose content changed (their MD5 differs
+from the remote ETag, `common.storage.mirror_dir`): `derive` is deterministic, so an
+unchanged file is byte-identical. A 30-minute run sends the current month of battles and
+`names.json` when a new id shows up, plus the listing it compares against: 2 to 3 writes.
+The 21:00 run also sends every player file and `accounts.json`, the new snapshot being in
+them. About 3,500 writes a month for 17 players, where re-uploading everything every run
+cost about 90,000 (#108).
 
-Each tracked player adds one `players/` file, so 2 writes per run, about 2,900 a month, and
-each month of battles adds one file. The free tier holds about 300 players at this rate.
-Uploading only the artifacts that changed would cut most of it (#108).
+Each tracked player adds about 30 writes a month (one file, once a day), so the free tier is
+far from what the number of players can reach.

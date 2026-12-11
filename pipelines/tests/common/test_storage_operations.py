@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 from botocore.exceptions import ClientError
-from fake_s3 import STAMP, FakeS3
+from fake_s3 import STAMP, FakeS3, md5
 
 from common import storage
 
@@ -41,7 +41,7 @@ def test_exists_raises_on_other_errors(s3: FakeS3, monkeypatch: pytest.MonkeyPat
 def test_list_files_describes_each_file(s3: FakeS3):
     s3.objects = {"raw/a.json": b"abc", "other/b.json": b""}
     assert storage.list_files("raw/") == [
-        storage.RemoteFile(key="raw/a.json", size=3, etag="etag-raw/a.json", last_modified=STAMP)
+        storage.RemoteFile(key="raw/a.json", size=3, etag=md5(b"abc"), last_modified=STAMP)
     ]
 
 
@@ -157,13 +157,13 @@ def test_mirror_dir_never_leaves_the_prefix_empty(s3: FakeS3, tmp_path: Path, mo
     s3.objects = {"artifacts/a.json": b"old a", "artifacts/b.json": b"old b"}
     root = write_files(tmp_path, {"a.json": "new a", "b.json": "new b"})
     seen: list[set[str]] = []
-    upload = s3.upload_file
+    upload = s3.put_object
 
-    def watching(Filename: str, Bucket: str, Key: str):
+    def watching(**kwargs):
         seen.append({key for key in s3.objects if key.startswith("artifacts/")})
-        upload(Filename=Filename, Bucket=Bucket, Key=Key)
+        upload(**kwargs)
 
-    monkeypatch.setattr(s3, "upload_file", watching)
+    monkeypatch.setattr(s3, "put_object", watching)
     storage.mirror_dir(root, "artifacts/")
     assert seen == [{"artifacts/a.json", "artifacts/b.json"}] * 2
 
@@ -256,3 +256,53 @@ def test_a_refused_delete_raises(s3: FakeS3):
     with pytest.raises(RuntimeError, match=r"Could not delete 1 keys: raw/b.json \(AccessDenied\)"):
         storage.delete_keys(["raw/a.json", "raw/b.json"])
     assert s3.objects == {"raw/b.json": b"b"}
+
+
+# --- Uploading only what changed (#108) ---
+
+
+def test_mirror_dir_skips_files_whose_content_is_on_the_storage(s3: FakeS3, tmp_path: Path):
+    s3.objects = {"artifacts/same.json": b"same", "artifacts/changed.json": b"old"}
+    root = write_files(tmp_path, {"same.json": "same", "changed.json": "new", "added.json": "a"})
+
+    result = storage.mirror_dir(root, "artifacts/")
+
+    assert result == storage.SyncResult(uploaded=2, deleted=0, unchanged=1)
+    assert s3.uploads == ["artifacts/added.json", "artifacts/changed.json"]
+    assert s3.objects["artifacts/changed.json"] == b"new"
+
+
+def test_a_second_mirror_uploads_nothing(s3: FakeS3, tmp_path: Path):
+    root = write_files(tmp_path, {"a.json": "a", "b/c.json": "c"})
+    storage.mirror_dir(root, "artifacts/")
+    s3.uploads.clear()
+
+    assert storage.mirror_dir(root, "artifacts/") == storage.SyncResult(uploaded=0, unchanged=2)
+    assert s3.uploads == []
+
+
+def test_dry_run_counts_only_what_would_change(s3: FakeS3, tmp_path: Path):
+    s3.objects = {"artifacts/same.json": b"same"}
+    root = write_files(tmp_path, {"same.json": "same", "new.json": "new"})
+
+    assert storage.mirror_dir(root, "artifacts/", dry_run=True) == storage.SyncResult(
+        uploaded=1, unchanged=1
+    )
+    assert s3.uploads == []
+
+
+def test_upload_sends_the_md5_and_a_damaged_body_is_refused(s3: FakeS3, tmp_path: Path):
+    path = write_files(tmp_path, {"a.json": "a"}) / "a.json"
+    s3.damage_uploads = True
+
+    with pytest.raises(ClientError, match="BadDigest"):
+        storage.upload_file(path, "raw/a.json")
+    assert s3.objects == {}
+    assert s3.calls.count("PutObject") == 1  # a 400 is not retried
+
+
+def test_the_md5_of_a_file_is_its_etag_once_uploaded(s3: FakeS3, tmp_path: Path):
+    path = write_files(tmp_path, {"a.json": '{"a": 1}'}) / "a.json"
+    storage.upload_file(path, "raw/a.json")
+
+    assert storage.list_files("raw/")[0].etag == storage.file_md5(path)

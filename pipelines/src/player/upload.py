@@ -41,7 +41,7 @@ def upload_artifacts(dry_run: bool, verbose: bool, monitor: PipelineMonitor | No
     )
     message = (
         f"{'[DRY-RUN] Would upload' if dry_run else 'Uploaded'} {result.uploaded} artifact files"
-        f", {'would delete' if dry_run else 'deleted'} {result.deleted}"
+        f" ({result.unchanged} unchanged), {'would delete' if dry_run else 'deleted'} {result.deleted}"
     )
     print(message)
     if monitor:

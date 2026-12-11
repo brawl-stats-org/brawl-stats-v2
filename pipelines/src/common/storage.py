@@ -7,7 +7,9 @@ another storage only changes this module. Keys mirror paths under `data/`
 Every function raises on failure; logging and notifying are the caller's job.
 """
 
+import base64
 import gzip
+import hashlib
 import json
 import os
 import time
@@ -39,6 +41,8 @@ class RemoteFile:
 class SyncResult:
     uploaded: int
     deleted: int = 0
+    unchanged: int = 0
+    """Files skipped because the remote copy has the same content."""
 
 
 @dataclass(frozen=True)
@@ -151,14 +155,26 @@ def list_keys(prefix: str) -> set[str]:
     return {file.key for file in list_files(prefix)}
 
 
+def file_md5(path: Path) -> str:
+    """The MD5 of a local file, in hex: the ETag the storage gives it once uploaded."""
+    return hashlib.md5(path.read_bytes()).hexdigest()
+
+
 def upload_file(path: Path, key: str, verbose: bool = False) -> None:
-    """Uploads `path` to `key`, overwriting it. Raises FileNotFoundError if `path` is missing."""
+    """Uploads `path` to `key`, overwriting it. Raises FileNotFoundError if `path` is missing.
+
+    One PUT with the body's MD5 (`Content-MD5`): the storage checks it on arrival and refuses
+    a body damaged on the way, so a stored file is always the local one. The ETag of a file
+    uploaded in one PUT is that MD5, which `mirror_dir` compares to skip unchanged files.
+    """
     if not path.is_file():
         raise FileNotFoundError(f"Local file not found: {path}")
     if verbose:
         print(f"Uploading {path} → {key}")
+    body = path.read_bytes()
+    md5 = base64.b64encode(hashlib.md5(body).digest()).decode()
     bucket = _bucket()
-    _retry(bucket.client.upload_file, str(path), bucket.name, key)
+    _retry(bucket.client.put_object, Bucket=bucket.name, Key=key, Body=body, ContentMD5=md5)
 
 
 def download_file(key: str, path: Path, verbose: bool = False) -> bool:
@@ -253,14 +269,21 @@ def mirror_dir(
     set, each file either its old or its new version. If an upload fails, the files sent
     before it are new, the others old, and nothing is deleted. `first` lists keys to send
     before the others (a file the others refer to).
+
+    A file whose remote copy has the same content (its MD5 equals the remote ETag) is not
+    sent again: a deterministic build re-uploads only what changed.
     """
     files = _local_keys_or_raise(root, prefix)
-    stale = sorted(list_keys(prefix) - set(files))
+    remote = {file.key: file.etag for file in list_files(prefix)}
+    stale = sorted(set(remote) - set(files))
+    changed = [key for key in upload_order(files, first) if remote.get(key) != file_md5(files[key])]
     if not dry_run:
-        for key in upload_order(files, first):
+        for key in changed:
             upload_file(files[key], key, verbose)
         delete_keys(stale)
-    return SyncResult(uploaded=len(files), deleted=len(stale))
+    return SyncResult(
+        uploaded=len(changed), deleted=len(stale), unchanged=len(files) - len(changed)
+    )
 
 
 def upload_new(
