@@ -76,6 +76,9 @@ uv run ruff check . && uv run ruff format --check . && uv run basedpyright --war
 
 Dependent pull requests are stacked: each one is based on the branch of the one before.
 
+Reviewers are requested automatically from [.github/CODEOWNERS](.github/CODEOWNERS): the
+player pipeline is @louisbgl's, the reference pipeline @lucaspujol's, everything else both.
+
 ## Code
 
 - **Test by risk, not by percentage.** Tests come from what the code must do (decision
