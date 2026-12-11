@@ -23,6 +23,41 @@ BATTLELOGS = "[BATTLELOGS]"
 SNAPSHOTS = "[SNAPSHOTS]"
 
 
+def recent_items(items: list[dict], cutoff: datetime) -> list[dict]:
+    """The battles played at or after `cutoff` (`paths.BATTLELOG_WINDOW` before now).
+
+    A battle whose time cannot be read is kept: dropping it would lose it, while keeping it
+    lets `check_raw.py` report it.
+    """
+    recent = []
+    for item in items:
+        try:
+            played = datetime.strptime(item.get("battleTime", "")[:15], "%Y%m%dT%H%M%S")
+        except ValueError, TypeError:
+            recent.append(item)
+            continue
+        if played.replace(tzinfo=timezone.utc) >= cutoff:
+            recent.append(item)
+    return recent
+
+
+def merge_items(old: list[dict], new: list[dict]) -> list[dict]:
+    """A player's battles of the day: `old` then `new`, one per `battleTime`.
+
+    A battle fetched again replaces its old copy, in place: the newest copy is the most
+    complete (stats and bans became public after some battles were first fetched).
+    """
+    merged = {item["battleTime"]: item for item in old}
+    for item in new:
+        merged[item["battleTime"]] = item
+    return list(merged.values())
+
+
+def snapshot_file(now: datetime, players: list[dict]) -> dict:
+    """The content of a raw snapshot file: the time it was taken, and every profile."""
+    return {"timestamp": now.strftime("%Y-%m-%dT%H:%M:%S.%fZ"), "players": players}
+
+
 def get_all_tracked_tags(
     verbose: bool = False, monitor: PipelineMonitor | None = None
 ) -> list[str]:
@@ -152,35 +187,16 @@ def collect_battlelogs(
         try:
             raw_log = fetch_battlelog(tag, monitor=monitor)
             new_items = raw_log.get("items", [])
-
-            # Filter to only battles from the window
-            filtered_items = []
-            for item in new_items:
-                try:
-                    battle_time_str = item.get("battleTime", "")[:15]
-                    battle_time = datetime.strptime(battle_time_str, "%Y%m%dT%H%M%S").replace(
-                        tzinfo=timezone.utc
-                    )
-                    if battle_time >= cutoff_time:
-                        filtered_items.append(item)
-                except Exception:
-                    # If parsing fails, keep the item (safer)
-                    filtered_items.append(item)
-
+            filtered_items = recent_items(new_items, cutoff_time)
             old_items = battlelog_data.get(tag, {}).get("items", [])
-
-            # Dedup by battleTime
-            seen = {item["battleTime"]: item for item in old_items}
-            for item in filtered_items:
-                seen[item["battleTime"]] = item  # Overwrites if duplicate
-
-            battlelog_data[tag] = {"items": list(seen.values())}
+            merged = merge_items(old_items, filtered_items)
+            battlelog_data[tag] = {"items": merged}
 
             if verbose:
                 new_count = len(new_items)
                 filtered_count = len(filtered_items)
                 skipped = new_count - filtered_count
-                total_count = len(seen)
+                total_count = len(merged)
                 added = total_count - len(old_items)
                 print(
                     f"{BATTLELOGS}   {tag}: {new_count} fetched, {filtered_count} recent, {skipped} skipped (too old), {added} new, {total_count} total"
@@ -274,9 +290,7 @@ def collect_snapshots(
     now = datetime.now(timezone.utc)
     local_path = paths.snapshots_file(paths.utc_day(now))
 
-    snapshot_data = {"timestamp": now.strftime("%Y-%m-%dT%H:%M:%S.%fZ"), "players": snapshots}
-
-    write_gzip_json(local_path, snapshot_data, verbose=verbose)
+    write_gzip_json(local_path, snapshot_file(now, snapshots), verbose=verbose)
 
     if verbose:
         print(f"{SNAPSHOTS} Saved to {local_path}")
