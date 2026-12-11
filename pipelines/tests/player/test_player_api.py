@@ -163,13 +163,6 @@ def test_a_battlelog_not_found_is_empty(http, monitor):
     ]
 
 
-def test_club_member_tags():
-    club = {"members": [{"tag": "#A", "name": "a"}, {"name": "no tag"}, {"tag": "#B"}]}
-
-    assert api.get_club_members_tags(club) == ["#A", "#B"]
-    assert api.get_club_members_tags({}) == []
-
-
 class TestConfig:
     @pytest.fixture(autouse=True)
     def env(self, monkeypatch):

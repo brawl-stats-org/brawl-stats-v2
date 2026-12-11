@@ -128,9 +128,3 @@ def fetch_battlelog(tag, monitor=None):
             monitor.log_warning(msg)
         return {"items": []}
     return response.json()
-
-
-def get_club_members_tags(club_data):
-    """Extract member tags from club data"""
-    members = club_data.get("members", [])
-    return [member.get("tag") for member in members if "tag" in member]
