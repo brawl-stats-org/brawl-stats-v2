@@ -1,0 +1,3564 @@
+{
+ "tag": "#9P2LUQ0JY",
+ "times": [
+  1790283624,
+  1790370021,
+  1793480434,
+  1793566828,
+  1793653227,
+  1794344422,
+  1794430820,
+  1796245222,
+  1796331627
+ ],
+ "account": {
+  "name": [
+   0,
+   "Player 1894"
+  ],
+  "name_color": [
+   0,
+   "0xfff9c908"
+  ],
+  "is_qualified_from_championship_challenge": [
+   0,
+   false
+  ],
+  "best_robo_rumble_time": [
+   0,
+   2
+  ],
+  "best_time_as_big_brawler": [
+   0,
+   0
+  ],
+  "icon": [
+   0,
+   28000156
+  ],
+  "club": [
+   0,
+   null
+  ]
+ },
+ "brawlers": {
+  "16000000": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    513,
+    2,
+    544,
+    7,
+    554
+   ],
+   "highest_trophies": [
+    0,
+    517,
+    2,
+    546,
+    7,
+    554
+   ],
+   "power": [
+    0,
+    11
+   ],
+   "rank": [
+    0,
+    3
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0,
+    7,
+    1
+   ],
+   "max_win_streak": [
+    0,
+    15
+   ],
+   "gadgets": {
+    "23000255": 7,
+    "23000288": 0
+   },
+   "star_powers": {
+    "23000076": 0,
+    "23000135": 0
+   },
+   "hypercharges": {
+    "23000613": 0
+   },
+   "skins": {
+    "29000159": 0
+   }
+  },
+  "16000001": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    405,
+    1,
+    418
+   ],
+   "highest_trophies": [
+    0,
+    405,
+    1,
+    418
+   ],
+   "power": [
+    0,
+    7
+   ],
+   "rank": [
+    0,
+    2
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    2
+   ],
+   "max_win_streak": [
+    0,
+    2
+   ],
+   "gadgets": {
+    "23000273": 0,
+    "23000319": 0
+   },
+   "skins": {
+    "29001116": 0
+   }
+  },
+  "16000002": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    260
+   ],
+   "highest_trophies": [
+    0,
+    260
+   ],
+   "power": [
+    0,
+    6
+   ],
+   "rank": [
+    0,
+    2
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    4
+   ],
+   "max_win_streak": [
+    0,
+    4
+   ],
+   "hypercharges": {
+    "23000616": 0
+   },
+   "buffies": {
+    "hypercharge": 0
+   },
+   "skins": {
+    "29001173": 0
+   }
+  },
+  "16000003": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    190
+   ],
+   "highest_trophies": [
+    0,
+    190
+   ],
+   "power": [
+    0,
+    4
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    1
+   ],
+   "max_win_streak": [
+    0,
+    1
+   ],
+   "skins": {
+    "29000864": 0
+   },
+   "hypercharges": {
+    "23000688": 7
+   },
+   "buffies": {
+    "star_power": 7
+   }
+  },
+  "16000004": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    255
+   ],
+   "highest_trophies": [
+    0,
+    261
+   ],
+   "power": [
+    0,
+    6
+   ],
+   "rank": [
+    0,
+    2
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "buffies": {
+    "star_power": 0,
+    "hypercharge": 2
+   },
+   "skins": {
+    "29000468": 0
+   }
+  },
+  "16000005": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    10,
+    7,
+    21
+   ],
+   "highest_trophies": [
+    0,
+    10,
+    7,
+    21
+   ],
+   "power": [
+    0,
+    1
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    1,
+    7,
+    2
+   ],
+   "max_win_streak": [
+    0,
+    1,
+    7,
+    2
+   ],
+   "buffies": {
+    "hypercharge": 0,
+    "star_power": 0
+   },
+   "skins": {
+    "29000751": 0
+   }
+  },
+  "16000006": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    277
+   ],
+   "highest_trophies": [
+    0,
+    282
+   ],
+   "power": [
+    0,
+    6
+   ],
+   "rank": [
+    0,
+    2
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "hypercharges": {
+    "23000757": 0
+   },
+   "skins": {
+    "29000356": 0
+   }
+  },
+  "16000007": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    198
+   ],
+   "highest_trophies": [
+    0,
+    198
+   ],
+   "power": [
+    0,
+    5
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "hypercharges": {
+    "23000630": 0
+   },
+   "skins": {
+    "29000753": 0
+   }
+  },
+  "16000008": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    324
+   ],
+   "highest_trophies": [
+    0,
+    324
+   ],
+   "power": [
+    0,
+    6
+   ],
+   "rank": [
+    0,
+    2
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "buffies": {
+    "gadget": 0,
+    "hypercharge": 0
+   },
+   "skins": {
+    "29000015": 0
+   }
+  },
+  "16000009": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    333
+   ],
+   "highest_trophies": [
+    0,
+    333
+   ],
+   "power": [
+    0,
+    7
+   ],
+   "rank": [
+    0,
+    2
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    2
+   ],
+   "max_win_streak": [
+    0,
+    2
+   ],
+   "gadgets": {
+    "23000258": 0,
+    "23000294": 0
+   },
+   "skins": {
+    "29000961": 0
+   }
+  },
+  "16000010": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    411
+   ],
+   "highest_trophies": [
+    0,
+    425
+   ],
+   "power": [
+    0,
+    5
+   ],
+   "rank": [
+    0,
+    2
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "hypercharges": {
+    "23000679": 0
+   },
+   "skins": {
+    "29000030": 0,
+    "29001288": 2
+   },
+   "buffies": {
+    "gadget": 5
+   }
+  },
+  "16000011": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    1094,
+    2,
+    1140,
+    7,
+    1201
+   ],
+   "highest_trophies": [
+    0,
+    1100,
+    2,
+    1144,
+    7,
+    1201
+   ],
+   "power": [
+    0,
+    11
+   ],
+   "rank": [
+    0,
+    5
+   ],
+   "prestige_level": [
+    0,
+    1
+   ],
+   "current_win_streak": [
+    0,
+    0,
+    7,
+    2
+   ],
+   "max_win_streak": [
+    0,
+    8
+   ],
+   "gadgets": {
+    "23000265": 0,
+    "23000290": 0
+   },
+   "star_powers": {
+    "23000087": 0,
+    "23000154": 0
+   },
+   "hypercharges": {
+    "23000819": 0
+   },
+   "skins": {
+    "29000173": 0,
+    "29001014": 2
+   }
+  },
+  "16000012": {
+   "unlocked": 7,
+   "trophies": [
+    7,
+    0
+   ],
+   "highest_trophies": [
+    7,
+    0
+   ],
+   "power": [
+    7,
+    1
+   ],
+   "rank": [
+    7,
+    1
+   ],
+   "prestige_level": [
+    7,
+    0
+   ],
+   "current_win_streak": [
+    7,
+    0
+   ],
+   "max_win_streak": [
+    7,
+    0
+   ],
+   "skins": {
+    "29000019": 7
+   }
+  },
+  "16000013": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    405
+   ],
+   "highest_trophies": [
+    0,
+    405
+   ],
+   "power": [
+    0,
+    7
+   ],
+   "rank": [
+    0,
+    2
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "gadgets": {
+    "23000267": 0,
+    "23000350": 0
+   },
+   "skins": {
+    "29001052": 0
+   },
+   "buffies": {
+    "gadget": 5,
+    "hypercharge": 5,
+    "star_power": 5
+   }
+  },
+  "16000014": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    260,
+    2,
+    293
+   ],
+   "highest_trophies": [
+    0,
+    263,
+    2,
+    293
+   ],
+   "power": [
+    0,
+    6
+   ],
+   "rank": [
+    0,
+    2
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0,
+    2,
+    3
+   ],
+   "max_win_streak": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "skins": {
+    "29000245": 0
+   },
+   "buffies": {
+    "hypercharge": 2
+   }
+  },
+  "16000015": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    200,
+    2,
+    210
+   ],
+   "highest_trophies": [
+    0,
+    201,
+    2,
+    210
+   ],
+   "power": [
+    0,
+    6
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0,
+    2,
+    1
+   ],
+   "max_win_streak": [
+    0,
+    10
+   ],
+   "skins": {
+    "29000147": 0
+   }
+  },
+  "16000016": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0,
+    7,
+    10
+   ],
+   "highest_trophies": [
+    0,
+    0,
+    7,
+    10
+   ],
+   "power": [
+    0,
+    1
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0,
+    7,
+    1
+   ],
+   "max_win_streak": [
+    0,
+    0,
+    7,
+    1
+   ],
+   "skins": {
+    "29000179": 0
+   }
+  },
+  "16000017": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0
+   ],
+   "highest_trophies": [
+    0,
+    0
+   ],
+   "power": [
+    0,
+    1
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "skins": {
+    "29000032": 0
+   }
+  },
+  "16000018": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    513,
+    7,
+    523
+   ],
+   "highest_trophies": [
+    0,
+    523
+   ],
+   "power": [
+    0,
+    7
+   ],
+   "rank": [
+    0,
+    3
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0,
+    7,
+    1
+   ],
+   "max_win_streak": [
+    0,
+    2
+   ],
+   "gadgets": {
+    "23000260": 0,
+    "23000313": 0
+   },
+   "skins": {
+    "29000596": 0,
+    "29001758": 2
+   }
+  },
+  "16000019": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    174
+   ],
+   "highest_trophies": [
+    0,
+    176
+   ],
+   "power": [
+    0,
+    4
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "skins": {
+    "29000848": 0
+   }
+  },
+  "16000020": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0
+   ],
+   "highest_trophies": [
+    0,
+    0
+   ],
+   "power": [
+    0,
+    4
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "skins": {
+    "29000125": 0
+   },
+   "buffies": {
+    "gadget": 5
+   }
+  },
+  "16000021": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0
+   ],
+   "highest_trophies": [
+    0,
+    0
+   ],
+   "power": [
+    0,
+    1
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "hypercharges": {
+    "23000690": 0
+   },
+   "skins": {
+    "29000067": 0
+   }
+  },
+  "16000022": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    252
+   ],
+   "highest_trophies": [
+    0,
+    253
+   ],
+   "power": [
+    0,
+    6
+   ],
+   "rank": [
+    0,
+    2
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "skins": {
+    "29000653": 0
+   }
+  },
+  "16000023": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    1093,
+    2,
+    1131,
+    5,
+    1127
+   ],
+   "highest_trophies": [
+    0,
+    1093,
+    2,
+    1139
+   ],
+   "power": [
+    0,
+    11
+   ],
+   "rank": [
+    0,
+    5
+   ],
+   "prestige_level": [
+    0,
+    1
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    12
+   ],
+   "gadgets": {
+    "23000276": 0,
+    "23000408": 0
+   },
+   "star_powers": {
+    "23000119": 0,
+    "23000141": 0
+   },
+   "hypercharges": {
+    "23000651": 0
+   },
+   "gears": {
+    "62000000": [
+     0,
+     3
+    ],
+    "62000002": [
+     0,
+     3
+    ]
+   },
+   "buffies": {
+    "gadget": 0,
+    "hypercharge": 0
+   },
+   "skins": {
+    "29000771": 0
+   }
+  },
+  "16000024": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    350
+   ],
+   "highest_trophies": [
+    0,
+    350
+   ],
+   "power": [
+    0,
+    5
+   ],
+   "rank": [
+    0,
+    2
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "hypercharges": {
+    "23000628": 0
+   },
+   "skins": {
+    "29000699": 0
+   }
+  },
+  "16000025": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    297
+   ],
+   "highest_trophies": [
+    0,
+    297
+   ],
+   "power": [
+    0,
+    6
+   ],
+   "rank": [
+    0,
+    2
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    2
+   ],
+   "max_win_streak": [
+    0,
+    2
+   ],
+   "hypercharges": {
+    "23000910": 0
+   },
+   "skins": {
+    "29000501": 0
+   }
+  },
+  "16000026": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0
+   ],
+   "highest_trophies": [
+    0,
+    0
+   ],
+   "power": [
+    0,
+    1
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "skins": {
+    "29000081": 0
+   }
+  },
+  "16000027": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    181
+   ],
+   "highest_trophies": [
+    0,
+    183
+   ],
+   "power": [
+    0,
+    5
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "hypercharges": {
+    "23000854": 0
+   },
+   "skins": {
+    "29000681": 0
+   }
+  },
+  "16000028": {
+   "unlocked": 7,
+   "trophies": [
+    7,
+    10
+   ],
+   "highest_trophies": [
+    7,
+    10
+   ],
+   "power": [
+    7,
+    1
+   ],
+   "rank": [
+    7,
+    1
+   ],
+   "prestige_level": [
+    7,
+    0
+   ],
+   "current_win_streak": [
+    7,
+    1
+   ],
+   "max_win_streak": [
+    7,
+    1
+   ],
+   "skins": {
+    "29000113": 7
+   }
+  },
+  "16000029": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    372,
+    2,
+    382
+   ],
+   "highest_trophies": [
+    0,
+    377,
+    2,
+    382
+   ],
+   "power": [
+    0,
+    4
+   ],
+   "rank": [
+    0,
+    2
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0,
+    2,
+    1
+   ],
+   "max_win_streak": [
+    0,
+    0,
+    2,
+    1
+   ],
+   "skins": {
+    "29000188": 0
+   }
+  },
+  "16000030": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    8,
+    7,
+    75
+   ],
+   "highest_trophies": [
+    0,
+    8,
+    7,
+    77
+   ],
+   "power": [
+    0,
+    7,
+    5,
+    11
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    1,
+    7,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    1,
+    7,
+    5
+   ],
+   "gadgets": {
+    "23000274": 0,
+    "23000459": 7
+   },
+   "hypercharges": {
+    "23000778": 0
+   },
+   "buffies": {
+    "star_power": 0
+   },
+   "skins": {
+    "29001003": 0
+   },
+   "star_powers": {
+    "23000198": 7,
+    "23000199": 5
+   }
+  },
+  "16000031": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    269
+   ],
+   "highest_trophies": [
+    0,
+    269
+   ],
+   "power": [
+    0,
+    6
+   ],
+   "rank": [
+    0,
+    2
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "hypercharges": {
+    "23000899": 0
+   },
+   "skins": {
+    "29000152": 0
+   }
+  },
+  "16000032": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    21
+   ],
+   "highest_trophies": [
+    0,
+    21
+   ],
+   "power": [
+    0,
+    7
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    2
+   ],
+   "max_win_streak": [
+    0,
+    2
+   ],
+   "gadgets": {
+    "23000254": 7,
+    "23000311": 0
+   },
+   "skins": {
+    "29000667": 0
+   }
+  },
+  "16000034": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    1034,
+    8,
+    1050
+   ],
+   "highest_trophies": [
+    0,
+    1039,
+    8,
+    1060
+   ],
+   "power": [
+    0,
+    11
+   ],
+   "rank": [
+    0,
+    5
+   ],
+   "prestige_level": [
+    0,
+    1
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    13
+   ],
+   "gadgets": {
+    "23000256": 0,
+    "23000486": 0
+   },
+   "star_powers": {
+    "23000222": 0,
+    "23000223": 0
+   },
+   "hypercharges": {
+    "23000617": 0
+   },
+   "gears": {
+    "62000000": [
+     0,
+     3
+    ]
+   },
+   "skins": {
+    "29000916": 0
+   }
+  },
+  "16000035": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0
+   ],
+   "highest_trophies": [
+    0,
+    0
+   ],
+   "power": [
+    0,
+    1
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "skins": {
+    "29000155": 0,
+    "29000386": 7
+   }
+  },
+  "16000036": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0,
+    7,
+    10
+   ],
+   "highest_trophies": [
+    0,
+    0,
+    7,
+    10
+   ],
+   "power": [
+    0,
+    4
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0,
+    7,
+    1
+   ],
+   "max_win_streak": [
+    0,
+    0,
+    7,
+    1
+   ],
+   "skins": {
+    "29000156": 0
+   }
+  },
+  "16000038": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    17
+   ],
+   "highest_trophies": [
+    0,
+    17
+   ],
+   "power": [
+    0,
+    4
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    2
+   ],
+   "max_win_streak": [
+    0,
+    2
+   ],
+   "hypercharges": {
+    "23000826": 0
+   },
+   "skins": {
+    "29001079": 0
+   }
+  },
+  "16000039": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    24
+   ],
+   "highest_trophies": [
+    0,
+    24
+   ],
+   "power": [
+    0,
+    4
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "hypercharges": {
+    "23000632": 0
+   },
+   "buffies": {
+    "gadget": 0,
+    "hypercharge": 0,
+    "star_power": 0
+   },
+   "skins": {
+    "29000962": 0
+   }
+  },
+  "16000040": {
+   "unlocked": 5,
+   "trophies": [
+    5,
+    0,
+    7,
+    159,
+    8,
+    168
+   ],
+   "highest_trophies": [
+    5,
+    0,
+    7,
+    160,
+    8,
+    169
+   ],
+   "power": [
+    5,
+    11
+   ],
+   "rank": [
+    5,
+    1
+   ],
+   "prestige_level": [
+    5,
+    0
+   ],
+   "current_win_streak": [
+    5,
+    0
+   ],
+   "max_win_streak": [
+    5,
+    0,
+    7,
+    10
+   ],
+   "gadgets": {
+    "23000309": 5
+   },
+   "star_powers": {
+    "23000307": 5,
+    "23000308": 7
+   },
+   "hypercharges": {
+    "23000970": 5
+   },
+   "skins": {
+    "29001618": 5
+   }
+  },
+  "16000042": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    1007,
+    8,
+    1013
+   ],
+   "highest_trophies": [
+    0,
+    1007,
+    8,
+    1018
+   ],
+   "power": [
+    0,
+    11
+   ],
+   "rank": [
+    0,
+    5
+   ],
+   "prestige_level": [
+    0,
+    1
+   ],
+   "current_win_streak": [
+    0,
+    1,
+    8,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    7
+   ],
+   "gadgets": {
+    "23000461": 0
+   },
+   "star_powers": {
+    "23000331": 0,
+    "23000332": 0
+   },
+   "hypercharges": {
+    "23001026": 0
+   },
+   "gears": {
+    "62000002": [
+     0,
+     3
+    ],
+    "62000004": [
+     0,
+     3
+    ]
+   },
+   "skins": {
+    "29000505": 0
+   }
+  },
+  "16000043": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    2015,
+    2,
+    2009,
+    7,
+    2007
+   ],
+   "highest_trophies": [
+    0,
+    2016
+   ],
+   "power": [
+    0,
+    11
+   ],
+   "rank": [
+    0,
+    6
+   ],
+   "prestige_level": [
+    0,
+    2
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    36
+   ],
+   "gadgets": {
+    "23000340": 0,
+    "23000403": 0
+   },
+   "star_powers": {
+    "23000338": 0,
+    "23000339": 0
+   },
+   "hypercharges": {
+    "23000654": 0
+   },
+   "gears": {
+    "62000002": [
+     0,
+     3
+    ],
+    "62000017": [
+     0,
+     3
+    ]
+   },
+   "buffies": {
+    "gadget": 0,
+    "hypercharge": 0,
+    "star_power": 0
+   },
+   "skins": {
+    "29000467": 0,
+    "29000708": 7
+   }
+  },
+  "16000044": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    8
+   ],
+   "highest_trophies": [
+    0,
+    8
+   ],
+   "power": [
+    0,
+    4
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "hypercharges": {
+    "23000860": 0
+   },
+   "skins": {
+    "29000286": 0
+   }
+  },
+  "16000045": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0,
+    7,
+    10
+   ],
+   "highest_trophies": [
+    0,
+    0,
+    7,
+    10
+   ],
+   "power": [
+    0,
+    7
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0,
+    7,
+    1
+   ],
+   "max_win_streak": [
+    0,
+    0,
+    7,
+    1
+   ],
+   "gadgets": {
+    "23000364": 0,
+    "23000401": 0
+   },
+   "hypercharges": {
+    "23000858": 0
+   },
+   "skins": {
+    "29000741": 0
+   }
+  },
+  "16000046": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    95
+   ],
+   "highest_trophies": [
+    0,
+    95
+   ],
+   "power": [
+    0,
+    7
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "skins": {
+    "29000972": 0
+   },
+   "gadgets": {
+    "23000463": 5
+   }
+  },
+  "16000047": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    13
+   ],
+   "highest_trophies": [
+    0,
+    13
+   ],
+   "power": [
+    0,
+    7
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    1
+   ],
+   "max_win_streak": [
+    0,
+    1
+   ],
+   "gadgets": {
+    "23000378": 0,
+    "23000462": 0
+   },
+   "hypercharges": {
+    "23000823": 0
+   },
+   "skins": {
+    "29000772": 0
+   }
+  },
+  "16000048": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0
+   ],
+   "highest_trophies": [
+    0,
+    0
+   ],
+   "power": [
+    0,
+    7
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "gadgets": {
+    "23000385": 0,
+    "23000460": 0
+   },
+   "skins": {
+    "29001478": 0
+   }
+  },
+  "16000049": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    274
+   ],
+   "highest_trophies": [
+    0,
+    274
+   ],
+   "power": [
+    0,
+    8
+   ],
+   "rank": [
+    0,
+    2
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    9
+   ],
+   "max_win_streak": [
+    0,
+    9
+   ],
+   "hypercharges": {
+    "23000680": 0
+   },
+   "skins": {
+    "29000847": 0
+   },
+   "gadgets": {
+    "23000490": 7
+   }
+  },
+  "16000050": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0
+   ],
+   "highest_trophies": [
+    0,
+    0
+   ],
+   "power": [
+    0,
+    1
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "skins": {
+    "29000289": 0,
+    "29001774": 2
+   }
+  },
+  "16000051": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0
+   ],
+   "highest_trophies": [
+    0,
+    0
+   ],
+   "power": [
+    0,
+    4
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "skins": {
+    "29000352": 0
+   }
+  },
+  "16000053": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0
+   ],
+   "highest_trophies": [
+    0,
+    0
+   ],
+   "power": [
+    0,
+    1
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "hypercharges": {
+    "23000909": 0
+   },
+   "skins": {
+    "29000620": 2,
+    "29001006": 0
+   }
+  },
+  "16000054": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0
+   ],
+   "highest_trophies": [
+    0,
+    0
+   ],
+   "power": [
+    0,
+    1
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "skins": {
+    "29000725": 2,
+    "29000821": 0
+   }
+  },
+  "16000058": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0
+   ],
+   "highest_trophies": [
+    0,
+    0
+   ],
+   "power": [
+    0,
+    1
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "skins": {
+    "29000496": 0
+   }
+  },
+  "16000059": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0
+   ],
+   "highest_trophies": [
+    0,
+    0
+   ],
+   "power": [
+    0,
+    3
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "gadgets": {
+    "23000497": 0
+   },
+   "skins": {
+    "29000533": 0
+   }
+  },
+  "16000060": {
+   "unlocked": 2,
+   "trophies": [
+    2,
+    0
+   ],
+   "highest_trophies": [
+    2,
+    0
+   ],
+   "power": [
+    2,
+    1
+   ],
+   "rank": [
+    2,
+    1
+   ],
+   "prestige_level": [
+    2,
+    0
+   ],
+   "current_win_streak": [
+    2,
+    0
+   ],
+   "max_win_streak": [
+    2,
+    0
+   ],
+   "skins": {
+    "29000559": 2
+   }
+  },
+  "16000061": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    1293,
+    1,
+    1309,
+    2,
+    1301,
+    5,
+    1294,
+    7,
+    2001
+   ],
+   "highest_trophies": [
+    0,
+    1301,
+    1,
+    1309,
+    5,
+    1312,
+    7,
+    2001
+   ],
+   "power": [
+    0,
+    11
+   ],
+   "rank": [
+    0,
+    5,
+    7,
+    6
+   ],
+   "prestige_level": [
+    0,
+    1,
+    7,
+    2
+   ],
+   "current_win_streak": [
+    0,
+    0,
+    7,
+    2
+   ],
+   "max_win_streak": [
+    0,
+    15
+   ],
+   "gadgets": {
+    "23000513": 0,
+    "23000514": 0
+   },
+   "star_powers": {
+    "23000511": 0,
+    "23000512": 0
+   },
+   "hypercharges": {
+    "23000919": 0
+   },
+   "gears": {
+    "62000002": [
+     0,
+     3
+    ],
+    "62000004": [
+     0,
+     3
+    ]
+   },
+   "buffies": {
+    "gadget": 0,
+    "hypercharge": 0,
+    "star_power": 0
+   },
+   "skins": {
+    "29000730": 0,
+    "29001231": 7
+   }
+  },
+  "16000063": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    13
+   ],
+   "highest_trophies": [
+    0,
+    13
+   ],
+   "power": [
+    0,
+    1
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    1
+   ],
+   "max_win_streak": [
+    0,
+    1
+   ],
+   "skins": {
+    "29000595": 0
+   }
+  },
+  "16000064": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0
+   ],
+   "highest_trophies": [
+    0,
+    0
+   ],
+   "power": [
+    0,
+    1
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "skins": {
+    "29000598": 0
+   }
+  },
+  "16000065": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0
+   ],
+   "highest_trophies": [
+    0,
+    0
+   ],
+   "power": [
+    0,
+    1
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "skins": {
+    "29000945": 0
+   },
+   "hypercharges": {
+    "23000894": 7
+   }
+  },
+  "16000067": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0
+   ],
+   "highest_trophies": [
+    0,
+    0
+   ],
+   "power": [
+    0,
+    1
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "hypercharges": {
+    "23000922": 0
+   },
+   "skins": {
+    "29000629": 0
+   }
+  },
+  "16000068": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0,
+    2,
+    310,
+    5,
+    393,
+    7,
+    416,
+    8,
+    424
+   ],
+   "highest_trophies": [
+    0,
+    0,
+    2,
+    310,
+    5,
+    393,
+    7,
+    418,
+    8,
+    424
+   ],
+   "power": [
+    0,
+    1,
+    2,
+    11
+   ],
+   "rank": [
+    0,
+    1,
+    2,
+    2
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0,
+    2,
+    5,
+    5,
+    2,
+    7,
+    0,
+    8,
+    1
+   ],
+   "max_win_streak": [
+    0,
+    0,
+    2,
+    13
+   ],
+   "skins": {
+    "29000664": 0,
+    "29001016": 2
+   },
+   "gadgets": {
+    "23000571": 2
+   },
+   "star_powers": {
+    "23000569": 2,
+    "23000570": 2
+   },
+   "hypercharges": {
+    "23000629": 2
+   }
+  },
+  "16000069": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    10,
+    7,
+    21
+   ],
+   "highest_trophies": [
+    0,
+    10,
+    7,
+    21
+   ],
+   "power": [
+    0,
+    3
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    1,
+    7,
+    2
+   ],
+   "max_win_streak": [
+    0,
+    1,
+    7,
+    2
+   ],
+   "skins": {
+    "29000665": 0
+   }
+  },
+  "16000070": {
+   "unlocked": 7,
+   "trophies": [
+    7,
+    0
+   ],
+   "highest_trophies": [
+    7,
+    0
+   ],
+   "power": [
+    7,
+    1
+   ],
+   "rank": [
+    7,
+    1
+   ],
+   "prestige_level": [
+    7,
+    0
+   ],
+   "current_win_streak": [
+    7,
+    0
+   ],
+   "max_win_streak": [
+    7,
+    0
+   ],
+   "skins": {
+    "29000676": 7
+   }
+  },
+  "16000071": {
+   "unlocked": 7,
+   "trophies": [
+    7,
+    0
+   ],
+   "highest_trophies": [
+    7,
+    0
+   ],
+   "power": [
+    7,
+    1
+   ],
+   "rank": [
+    7,
+    1
+   ],
+   "prestige_level": [
+    7,
+    0
+   ],
+   "current_win_streak": [
+    7,
+    0
+   ],
+   "max_win_streak": [
+    7,
+    0
+   ],
+   "skins": {
+    "29001768": 7
+   }
+  },
+  "16000072": {
+   "unlocked": 2,
+   "trophies": [
+    2,
+    0
+   ],
+   "highest_trophies": [
+    2,
+    0
+   ],
+   "power": [
+    2,
+    4
+   ],
+   "rank": [
+    2,
+    1
+   ],
+   "prestige_level": [
+    2,
+    0
+   ],
+   "current_win_streak": [
+    2,
+    0
+   ],
+   "max_win_streak": [
+    2,
+    0
+   ],
+   "skins": {
+    "29000696": 2
+   }
+  },
+  "16000077": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0
+   ],
+   "highest_trophies": [
+    0,
+    0
+   ],
+   "power": [
+    0,
+    1
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "skins": {
+    "29000749": 0
+   }
+  },
+  "16000079": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0
+   ],
+   "highest_trophies": [
+    0,
+    0
+   ],
+   "power": [
+    0,
+    1
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "skins": {
+    "29000776": 0
+   }
+  },
+  "16000081": {
+   "unlocked": 8,
+   "trophies": [
+    8,
+    0
+   ],
+   "highest_trophies": [
+    8,
+    0
+   ],
+   "power": [
+    8,
+    2
+   ],
+   "rank": [
+    8,
+    1
+   ],
+   "prestige_level": [
+    8,
+    0
+   ],
+   "current_win_streak": [
+    8,
+    0
+   ],
+   "max_win_streak": [
+    8,
+    0
+   ],
+   "skins": {
+    "29000854": 8
+   }
+  },
+  "16000082": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0
+   ],
+   "highest_trophies": [
+    0,
+    0
+   ],
+   "power": [
+    0,
+    1
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "hypercharges": {
+    "23000891": 0
+   },
+   "skins": {
+    "29000918": 0
+   }
+  },
+  "16000084": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0
+   ],
+   "highest_trophies": [
+    0,
+    0
+   ],
+   "power": [
+    0,
+    1
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "skins": {
+    "29000941": 0
+   }
+  },
+  "16000085": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    13
+   ],
+   "highest_trophies": [
+    0,
+    13
+   ],
+   "power": [
+    0,
+    1
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    1
+   ],
+   "max_win_streak": [
+    0,
+    1
+   ],
+   "skins": {
+    "29000968": 0
+   }
+  },
+  "16000086": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    585,
+    1,
+    632,
+    2,
+    879,
+    5,
+    1001,
+    7,
+    1013,
+    8,
+    1008
+   ],
+   "highest_trophies": [
+    0,
+    585,
+    1,
+    632,
+    2,
+    883,
+    5,
+    1001,
+    7,
+    1013
+   ],
+   "power": [
+    0,
+    11
+   ],
+   "rank": [
+    0,
+    3,
+    2,
+    4,
+    5,
+    5
+   ],
+   "prestige_level": [
+    0,
+    0,
+    5,
+    1
+   ],
+   "current_win_streak": [
+    0,
+    2,
+    1,
+    7,
+    2,
+    0,
+    5,
+    2,
+    7,
+    3,
+    8,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    14
+   ],
+   "gadgets": {
+    "23000834": 2,
+    "23000835": 0
+   },
+   "star_powers": {
+    "23000832": 0,
+    "23000833": 0
+   },
+   "hypercharges": {
+    "23000979": 0
+   },
+   "gears": {
+    "62000002": [
+     0,
+     3
+    ],
+    "62000004": [
+     0,
+     3
+    ]
+   },
+   "buffies": {
+    "gadget": 0,
+    "hypercharge": 0,
+    "star_power": 0
+   },
+   "skins": {
+    "29001023": 0,
+    "29001036": 2
+   }
+  },
+  "16000087": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0
+   ],
+   "highest_trophies": [
+    0,
+    0
+   ],
+   "power": [
+    0,
+    4
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "skins": {
+    "29001104": 0
+   }
+  },
+  "16000089": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0
+   ],
+   "highest_trophies": [
+    0,
+    0
+   ],
+   "power": [
+    0,
+    1
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "skins": {
+    "29001091": 0
+   }
+  },
+  "16000090": {
+   "unlocked": 2,
+   "trophies": [
+    2,
+    0
+   ],
+   "highest_trophies": [
+    2,
+    0
+   ],
+   "power": [
+    2,
+    1
+   ],
+   "rank": [
+    2,
+    1
+   ],
+   "prestige_level": [
+    2,
+    0
+   ],
+   "current_win_streak": [
+    2,
+    0
+   ],
+   "max_win_streak": [
+    2,
+    0
+   ],
+   "skins": {
+    "29001086": 2
+   }
+  },
+  "16000091": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    33
+   ],
+   "highest_trophies": [
+    0,
+    33
+   ],
+   "power": [
+    0,
+    7
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    3
+   ],
+   "max_win_streak": [
+    0,
+    3
+   ],
+   "gadgets": {
+    "23000907": 0,
+    "23000908": 1
+   },
+   "hypercharges": {
+    "23000980": 0
+   },
+   "skins": {
+    "29001094": 0
+   }
+  },
+  "16000092": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0
+   ],
+   "highest_trophies": [
+    0,
+    0
+   ],
+   "power": [
+    0,
+    7
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "skins": {
+    "29001095": 0
+   },
+   "gadgets": {
+    "23000917": 7
+   }
+  },
+  "16000093": {
+   "unlocked": 7,
+   "trophies": [
+    7,
+    0
+   ],
+   "highest_trophies": [
+    7,
+    0
+   ],
+   "power": [
+    7,
+    1
+   ],
+   "rank": [
+    7,
+    1
+   ],
+   "prestige_level": [
+    7,
+    0
+   ],
+   "current_win_streak": [
+    7,
+    0
+   ],
+   "max_win_streak": [
+    7,
+    0
+   ],
+   "skins": {
+    "29001155": 7
+   }
+  },
+  "16000096": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0
+   ],
+   "highest_trophies": [
+    0,
+    0
+   ],
+   "power": [
+    0,
+    1
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "skins": {
+    "29001501": 0
+   }
+  },
+  "16000097": {
+   "unlocked": 5,
+   "trophies": [
+    5,
+    0
+   ],
+   "highest_trophies": [
+    5,
+    0
+   ],
+   "power": [
+    5,
+    5
+   ],
+   "rank": [
+    5,
+    1
+   ],
+   "prestige_level": [
+    5,
+    0
+   ],
+   "current_win_streak": [
+    5,
+    0
+   ],
+   "max_win_streak": [
+    5,
+    0
+   ],
+   "skins": {
+    "29001291": 5
+   }
+  },
+  "16000099": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    146,
+    5,
+    205,
+    8,
+    265
+   ],
+   "highest_trophies": [
+    0,
+    147,
+    5,
+    206,
+    8,
+    265
+   ],
+   "power": [
+    0,
+    11
+   ],
+   "rank": [
+    0,
+    1,
+    8,
+    2
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0,
+    8,
+    5
+   ],
+   "max_win_streak": [
+    0,
+    4,
+    5,
+    5
+   ],
+   "gadgets": {
+    "23001062": 2,
+    "23001063": 0
+   },
+   "star_powers": {
+    "23001060": 0,
+    "23001061": 0
+   },
+   "skins": {
+    "29001340": 0
+   }
+  },
+  "16000100": {
+   "unlocked": 7,
+   "trophies": [
+    7,
+    0
+   ],
+   "highest_trophies": [
+    7,
+    0
+   ],
+   "power": [
+    7,
+    2
+   ],
+   "rank": [
+    7,
+    1
+   ],
+   "prestige_level": [
+    7,
+    0
+   ],
+   "current_win_streak": [
+    7,
+    0
+   ],
+   "max_win_streak": [
+    7,
+    0
+   ],
+   "skins": {
+    "29001341": 7
+   }
+  },
+  "16000101": {
+   "unlocked": 7,
+   "trophies": [
+    7,
+    0
+   ],
+   "highest_trophies": [
+    7,
+    0
+   ],
+   "power": [
+    7,
+    1
+   ],
+   "rank": [
+    7,
+    1
+   ],
+   "prestige_level": [
+    7,
+    0
+   ],
+   "current_win_streak": [
+    7,
+    0
+   ],
+   "max_win_streak": [
+    7,
+    0
+   ],
+   "skins": {
+    "29001400": 7
+   }
+  },
+  "16000104": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0
+   ],
+   "highest_trophies": [
+    0,
+    0
+   ],
+   "power": [
+    0,
+    1
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "skins": {
+    "29001564": 0
+   },
+   "hypercharges": {
+    "23001285": 5
+   }
+  },
+  "16000105": {
+   "unlocked": 2,
+   "trophies": [
+    2,
+    0
+   ],
+   "highest_trophies": [
+    2,
+    0
+   ],
+   "power": [
+    2,
+    3
+   ],
+   "rank": [
+    2,
+    1
+   ],
+   "prestige_level": [
+    2,
+    0
+   ],
+   "current_win_streak": [
+    2,
+    0
+   ],
+   "max_win_streak": [
+    2,
+    0
+   ],
+   "skins": {
+    "29001599": 2
+   }
+  },
+  "16000106": {
+   "unlocked": 0,
+   "trophies": [
+    0,
+    0
+   ],
+   "highest_trophies": [
+    0,
+    0
+   ],
+   "power": [
+    0,
+    1
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "prestige_level": [
+    0,
+    0
+   ],
+   "current_win_streak": [
+    0,
+    0
+   ],
+   "max_win_streak": [
+    0,
+    0
+   ],
+   "skins": {
+    "29001620": 0
+   }
+  },
+  "16000108": {
+   "unlocked": 7,
+   "trophies": [
+    7,
+    0
+   ],
+   "highest_trophies": [
+    7,
+    0
+   ],
+   "power": [
+    7,
+    1
+   ],
+   "rank": [
+    7,
+    1
+   ],
+   "prestige_level": [
+    7,
+    0
+   ],
+   "current_win_streak": [
+    7,
+    0
+   ],
+   "max_win_streak": [
+    7,
+    0
+   ],
+   "skins": {
+    "29001653": 7
+   }
+  }
+ }
+}
