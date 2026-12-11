@@ -16,3 +16,4 @@ packages: `docs/decisions/0001-pipeline-code-layout.md`.
 | [artifacts.md](artifacts.md) | you read or add an artifact: formats, encodings, guarantees |
 | [official-api.md](official-api.md) | you parse an API response: endpoints, battle shapes, quirks |
 | [performance.md](performance.md) | you need sizes, generation time and memory, or storage costs |
+| [golden-tests.md](golden-tests.md) | the golden test fails, or you change what `derive` builds or its test input |
