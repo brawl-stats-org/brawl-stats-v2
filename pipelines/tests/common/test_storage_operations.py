@@ -174,3 +174,89 @@ def test_failed_upload_to_an_empty_prefix_raises_the_original_error(s3: FakeS3, 
 
 def test_check_connection_lists_one_key(s3: FakeS3):
     storage.check_connection()
+
+
+# --- Transient errors (#153) ---
+
+
+def client_error(status: int, code: str) -> ClientError:
+    return ClientError(
+        {"Error": {"Code": code}, "ResponseMetadata": {"HTTPStatusCode": status}}, "Op"
+    )
+
+
+@pytest.mark.parametrize(
+    "status, code, transient",
+    [
+        (409, "Conflict", True),
+        (429, "SlowDown", True),
+        (500, "InternalError", True),
+        (503, "ServiceUnavailable", True),
+        (200, "InternalError", True),  # a batch call can carry the error code alone
+        (403, "AccessDenied", False),
+        (404, "NoSuchKey", False),
+    ],
+)
+def test_transient_errors(status: int, code: str, transient: bool):
+    assert storage._is_transient(client_error(status, code)) is transient
+
+
+def test_other_exceptions_are_not_transient():
+    assert not storage._is_transient(OSError("disk full"))
+
+
+def test_a_transient_failure_is_retried_after_each_delay(s3: FakeS3, tmp_path: Path, monkeypatch):
+    monkeypatch.setattr(storage, "RETRY_DELAYS", (1, 2, 4))
+    waits: list[float] = []
+    monkeypatch.setattr(storage.time, "sleep", waits.append)
+    s3.conflicts["PutObject"] = 3
+    path = write_files(tmp_path, {"a.json": "a"}) / "a.json"
+
+    storage.upload_file(path, "raw/a.json")
+
+    assert waits == [1, 2, 4]
+    assert s3.calls.count("PutObject") == 4
+    assert s3.objects == {"raw/a.json": b"a"}
+
+
+def test_a_failure_that_lasts_is_raised_after_the_last_retry(s3: FakeS3, tmp_path: Path):
+    s3.conflicts["PutObject"] = 4
+    path = write_files(tmp_path, {"a.json": "a"}) / "a.json"
+
+    with pytest.raises(ClientError, match="Conflict"):
+        storage.upload_file(path, "raw/a.json")
+    assert s3.calls.count("PutObject") == 4
+    assert s3.objects == {}
+
+
+def test_a_permanent_failure_is_not_retried(s3: FakeS3, monkeypatch: pytest.MonkeyPatch):
+    calls: list[str] = []
+
+    def denied(Bucket: str, MaxKeys: int):
+        calls.append("list")
+        raise client_error(403, "AccessDenied")
+
+    monkeypatch.setattr(s3, "list_objects_v2", denied)
+    with pytest.raises(ClientError, match="AccessDenied"):
+        storage.check_connection()
+    assert calls == ["list"]
+
+
+@pytest.mark.parametrize("operation", ["ListObjectsV2", "HeadObject", "DeleteObjects"])
+def test_every_kind_of_call_is_retried(s3: FakeS3, operation: str):
+    s3.objects = {"raw/a.json": b"a"}
+    s3.conflicts[operation] = 1
+
+    assert storage.list_keys("raw/") == {"raw/a.json"}
+    assert storage.exists("raw/a.json")
+    storage.delete_keys(["raw/a.json"])
+    assert s3.objects == {}
+
+
+def test_a_refused_delete_raises(s3: FakeS3):
+    s3.objects = {"raw/a.json": b"a", "raw/b.json": b"b"}
+    s3.refuse_delete = {"raw/b.json"}
+
+    with pytest.raises(RuntimeError, match=r"Could not delete 1 keys: raw/b.json \(AccessDenied\)"):
+        storage.delete_keys(["raw/a.json", "raw/b.json"])
+    assert s3.objects == {"raw/b.json": b"b"}

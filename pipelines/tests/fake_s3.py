@@ -23,6 +23,9 @@ class FakeS3:
 
     `fail_upload` and `fail_copy_to` make one upload or copy raise, to test recovery.
     `missing_code` is the error code a missing key raises (R2 and S3 differ).
+    `conflicts` maps an operation name to how many of its next calls answer a 409, like the
+    transient conflict R2 once answered (#153). `refuse_delete` lists keys a batch delete
+    reports in `Errors` instead of deleting them.
     """
 
     def __init__(self):
@@ -32,6 +35,18 @@ class FakeS3:
         self.fail_upload: str | None = None
         self.fail_copy_to: str | None = None
         self.missing_code = "404"
+        self.conflicts: dict[str, int] = {}
+        self.calls: list[str] = []
+        self.refuse_delete: set[str] = set()
+
+    def _call(self, operation: str) -> None:
+        self.calls.append(operation)
+        if self.conflicts.get(operation, 0) > 0:
+            self.conflicts[operation] -= 1
+            raise ClientError(
+                {"Error": {"Code": "Conflict"}, "ResponseMetadata": {"HTTPStatusCode": 409}},
+                operation,
+            )
 
     def list_objects_v2(self, Bucket: str, MaxKeys: int):
         _check_bucket(Bucket)
@@ -39,6 +54,7 @@ class FakeS3:
 
     def head_object(self, Bucket: str, Key: str):
         _check_bucket(Bucket)
+        self._call("HeadObject")
         if Key not in self.objects:
             raise ClientError({"Error": {"Code": self.missing_code}}, "HeadObject")
         return {}
@@ -48,6 +64,7 @@ class FakeS3:
 
     def paginate(self, Bucket: str, Prefix: str):
         _check_bucket(Bucket)
+        self._call("ListObjectsV2")
         contents = [
             {"Key": key, "Size": len(data), "ETag": f'"etag-{key}"', "LastModified": STAMP}
             for key, data in sorted(self.objects.items())
@@ -58,6 +75,7 @@ class FakeS3:
 
     def upload_file(self, Filename: str, Bucket: str, Key: str):
         _check_bucket(Bucket)
+        self._call("PutObject")
         if Key == self.fail_upload:
             raise OSError(f"upload of {Key} failed")
         self.objects[Key] = Path(Filename).read_bytes()
@@ -79,13 +97,20 @@ class FakeS3:
 
     def delete_objects(self, Bucket: str, Delete: dict):
         _check_bucket(Bucket)
+        self._call("DeleteObjects")
         self.delete_calls.append(len(Delete["Objects"]))
+        errors = []
         for obj in Delete["Objects"]:
-            self.objects.pop(obj["Key"], None)
+            if obj["Key"] in self.refuse_delete:
+                errors.append({"Key": obj["Key"], "Code": "AccessDenied"})
+            else:
+                self.objects.pop(obj["Key"], None)
+        return {"Errors": errors} if errors else {}
 
     def copy_object(self, Bucket: str, CopySource: dict, Key: str):
         _check_bucket(Bucket)
         _check_bucket(CopySource["Bucket"])
+        self._call("CopyObject")
         if self.fail_copy_to and Key.startswith(self.fail_copy_to):
             raise OSError(f"copy to {Key} failed")
         self.objects[Key] = self.objects[CopySource["Key"]]
