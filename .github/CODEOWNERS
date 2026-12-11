@@ -1,0 +1,16 @@
+# Who GitHub asks to review a pull request, by the paths it changes.
+# The last rule that matches a path wins: everything is reviewed by both of us, except the
+# player pipeline (@louisbgl) and the reference pipeline (@lucaspujol), each by its owner only.
+# The author of a pull request is never asked to review it.
+
+*                               @louisbgl @lucaspujol
+
+/pipelines/src/player/          @louisbgl
+/pipelines/tests/player/        @louisbgl
+/pipelines/inputs/player/       @louisbgl
+/docs/player/                   @louisbgl
+
+/pipelines/src/reference/       @lucaspujol
+/pipelines/tests/reference/     @lucaspujol
+/pipelines/inputs/reference/    @lucaspujol
+/docs/reference/                @lucaspujol
