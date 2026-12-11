@@ -67,9 +67,11 @@ brawl-stats-v2/
   └── reference/              # Mirror of data/reference/ (reference derive), served to the front
 ```
 
-`artifacts/` is replaced through a temporary `artifacts-backup-<timestamp>/` prefix,
-restored if the upload fails. `reference/` is mirrored in place (upload everything, then
-delete what is gone locally). A leftover `artifacts-backup-*/` means an upload was interrupted or its restore failed.
+`artifacts/` and `reference/` are mirrored in place (`common.storage.mirror_dir`): every
+file is uploaded, then what is gone locally is deleted. Each upload replaces one file at
+once, so a reader always finds a complete set; an upload that stops halfway leaves new and
+old files side by side, never a broken one (a file new in that run, a new player or month,
+is missing until it is uploaded), and the next run catches up.
 
 ## Joining player data to reference data
 

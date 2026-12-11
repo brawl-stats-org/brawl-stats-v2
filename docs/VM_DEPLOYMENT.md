@@ -299,21 +299,22 @@ and subscribe to the topic of `NTFY_TOPIC`.
 
 ### Automatic Recovery
 
-**Artifact upload failure:** the remote artifacts are restored from the backup taken
-before the upload (`common.storage.replace_with_backup`). The error says which case
-happened:
-- `Upload to artifacts/ failed, previous files restored: ...`: safe, the next run uploads
-  again.
-- `... AND restoring <backup> failed: ...`: critical, check `artifacts/` and the
-  `artifacts-backup-*/` prefix in R2 by hand.
+**Storage errors:** every call to R2 that fails with a conflict (409), throttling (429)
+or a server error (5xx) is sent again after 1, 2 and 4 seconds (`common.storage._retry`),
+on top of boto3's own retries. Only an error that lasts through them fails the step.
+
+**Artifact upload failure:** the artifacts are uploaded in place, one file at a time, and
+nothing is deleted before every upload succeeded (`common.storage.mirror_dir`). A failed
+upload leaves R2 with files from this run and the previous one, each complete: safe, the
+next run uploads again. Nothing to clean up by hand.
 
 **Collection or derive failure:** the run stops there, so artifacts are never built from
 an incomplete collection. The step notifies its own error.
 
 **Raw upload failure:** a warning only, the file is safe locally. The next run uploads
-today's battlelog file again. A failed snapshot upload is not retried: run
-`uv run player upload --snapshots --execute` before midnight UTC (the command only sends
-today's file).
+today's battlelog file again, and each upload also sends yesterday's file when R2 does not
+have its final version (`player.upload.catch_up_raw_file`): a failed snapshot upload is
+caught up by the next daily run, a failed last battlelog upload of a day by the next run.
 
 ### Manual Recovery
 

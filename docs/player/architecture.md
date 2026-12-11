@@ -25,7 +25,8 @@ tracked.json ──> fetch ──> data/raw/ ──> derive ──> data/artifac
 1. `fetch` expands the tracked clubs into player tags, calls the API for each player and
    writes today's raw file (`collection.md`).
 2. `derive` reads every raw file and rebuilds every artifact (`artifacts.md`).
-3. `upload` sends today's raw files and the whole artifacts directory to R2.
+3. `upload` sends today's raw files (and yesterday's if R2 lacks their final version) and
+   the artifacts that changed to R2.
 
 Each step is a separate command and a separate process: on the VM, `vm.py` chains them
 (`commands.md`), so a crash or a memory peak in one step cannot take the others down.

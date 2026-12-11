@@ -7,10 +7,13 @@ another storage only changes this module. Keys mirror paths under `data/`
 Every function raises on failure; logging and notifying are the caller's job.
 """
 
+import base64
 import gzip
+import hashlib
 import json
 import os
-from collections.abc import Iterable
+import time
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from datetime import datetime
 from functools import cache
@@ -21,6 +24,9 @@ from .paths import ENV
 
 DELETE_BATCH = 1000
 """Most keys one delete call accepts."""
+
+RETRY_DELAYS = (1, 2, 4)
+"""Seconds waited before each retry of a call the storage failed transiently (`_retry`)."""
 
 
 @dataclass(frozen=True)
@@ -35,6 +41,8 @@ class RemoteFile:
 class SyncResult:
     uploaded: int
     deleted: int = 0
+    unchanged: int = 0
+    """Files skipped because the remote copy has the same content."""
 
 
 @dataclass(frozen=True)
@@ -65,6 +73,36 @@ def _bucket() -> _Bucket:
     return _Bucket(client, os.getenv("R2_BUCKET_NAME", ""))
 
 
+def _is_transient(error: Exception) -> bool:
+    """Whether the storage may accept the same call if it is sent again: a conflict (409),
+    throttling (429) or a server error (5xx). R2 answered a 409 to one copy of an artifact
+    upload, and an InternalError to one delete, out of about 23,000 calls (#153)."""
+    from botocore.exceptions import ClientError
+
+    if not isinstance(error, ClientError):
+        return False
+    status = error.response.get("ResponseMetadata", {}).get("HTTPStatusCode", 0)
+    code = error.response.get("Error", {}).get("Code")
+    return status in (409, 429) or status >= 500 or code in ("Conflict", "InternalError")
+
+
+def _retry[T](call: Callable[..., T], *args, **kwargs) -> T:
+    """`call(*args, **kwargs)`, sent again after each of `RETRY_DELAYS` while it fails
+    transiently.
+
+    boto3 already retries server errors and throttling a few times (the client's
+    `retries`), not a 409; this also covers what is left when boto3 gives up.
+    """
+    for delay in RETRY_DELAYS:
+        try:
+            return call(*args, **kwargs)
+        except Exception as error:
+            if not _is_transient(error):
+                raise
+            time.sleep(delay)
+    return call(*args, **kwargs)
+
+
 # --- Basic operations ---
 
 
@@ -75,52 +113,73 @@ def check_connection() -> None:
     allow listing, head_bucket isn't guaranteed.
     """
     bucket = _bucket()
-    bucket.client.list_objects_v2(Bucket=bucket.name, MaxKeys=1)
+    _retry(bucket.client.list_objects_v2, Bucket=bucket.name, MaxKeys=1)
 
 
-def exists(key: str) -> bool:
+def remote_etag(key: str) -> str | None:
+    """The ETag of `key` (its MD5 when uploaded by `upload_file`), None if it does not exist."""
     from botocore.exceptions import ClientError
 
     bucket = _bucket()
     try:
-        bucket.client.head_object(Bucket=bucket.name, Key=key)
-        return True
+        head = _retry(bucket.client.head_object, Bucket=bucket.name, Key=key)
     except ClientError as e:
         if e.response.get("Error", {}).get("Code") in ("404", "NoSuchKey", "NotFound"):
-            return False
+            return None
         raise
+    return head["ETag"].strip('"')
+
+
+def exists(key: str) -> bool:
+    return remote_etag(key) is not None
 
 
 def list_files(prefix: str = "") -> list[RemoteFile]:
     """Every file under `prefix` (the whole storage by default)."""
     bucket = _bucket()
-    pages = bucket.client.get_paginator("list_objects_v2").paginate(
-        Bucket=bucket.name, Prefix=prefix
-    )
-    return [
-        RemoteFile(
-            key=obj["Key"],
-            size=obj["Size"],
-            etag=obj["ETag"].strip('"'),
-            last_modified=obj["LastModified"],
+
+    def list_all() -> list[RemoteFile]:
+        pages = bucket.client.get_paginator("list_objects_v2").paginate(
+            Bucket=bucket.name, Prefix=prefix
         )
-        for page in pages
-        for obj in page.get("Contents", [])
-    ]
+        return [
+            RemoteFile(
+                key=obj["Key"],
+                size=obj["Size"],
+                etag=obj["ETag"].strip('"'),
+                last_modified=obj["LastModified"],
+            )
+            for page in pages
+            for obj in page.get("Contents", [])
+        ]
+
+    return _retry(list_all)
 
 
 def list_keys(prefix: str) -> set[str]:
     return {file.key for file in list_files(prefix)}
 
 
+def file_md5(path: Path) -> str:
+    """The MD5 of a local file, in hex: the ETag the storage gives it once uploaded."""
+    return hashlib.md5(path.read_bytes()).hexdigest()
+
+
 def upload_file(path: Path, key: str, verbose: bool = False) -> None:
-    """Uploads `path` to `key`, overwriting it. Raises FileNotFoundError if `path` is missing."""
+    """Uploads `path` to `key`, overwriting it. Raises FileNotFoundError if `path` is missing.
+
+    One PUT with the body's MD5 (`Content-MD5`): the storage checks it on arrival and refuses
+    a body damaged on the way, so a stored file is always the local one. The ETag of a file
+    uploaded in one PUT is that MD5, which `mirror_dir` compares to skip unchanged files.
+    """
     if not path.is_file():
         raise FileNotFoundError(f"Local file not found: {path}")
     if verbose:
         print(f"Uploading {path} → {key}")
+    body = path.read_bytes()
+    md5 = base64.b64encode(hashlib.md5(body).digest()).decode()
     bucket = _bucket()
-    bucket.client.upload_file(str(path), bucket.name, key)
+    _retry(bucket.client.put_object, Bucket=bucket.name, Key=key, Body=body, ContentMD5=md5)
 
 
 def download_file(key: str, path: Path, verbose: bool = False) -> bool:
@@ -133,7 +192,7 @@ def download_file(key: str, path: Path, verbose: bool = False) -> bool:
     if verbose:
         print(f"Downloading {key} → {path}")
     bucket = _bucket()
-    bucket.client.download_file(bucket.name, key, str(path))
+    _retry(bucket.client.download_file, bucket.name, key, str(path))
     return True
 
 
@@ -146,29 +205,24 @@ def read_gzip_json(key: str, verbose: bool = False) -> dict | list | None:
     if verbose:
         print(f"Downloading {key}")
     bucket = _bucket()
-    body = bucket.client.get_object(Bucket=bucket.name, Key=key)["Body"].read()
+    response = _retry(bucket.client.get_object, Bucket=bucket.name, Key=key)
+    body = response["Body"].read()
     return json.loads(gzip.decompress(body).decode("utf-8"))
 
 
 def delete_keys(keys: Iterable[str]) -> None:
+    """Deletes `keys`, in batches. Raises if the storage refused any of them: a batch
+    delete answers success even when some keys failed, and lists them in `Errors`."""
     bucket = _bucket()
     keys = list(keys)
     for i in range(0, len(keys), DELETE_BATCH):
-        batch = keys[i : i + DELETE_BATCH]
-        bucket.client.delete_objects(
-            Bucket=bucket.name, Delete={"Objects": [{"Key": key} for key in batch]}
+        objects = [{"Key": key} for key in keys[i : i + DELETE_BATCH]]
+        response = _retry(
+            bucket.client.delete_objects, Bucket=bucket.name, Delete={"Objects": objects}
         )
-
-
-def _copy_prefix(keys: Iterable[str], source: str, target: str) -> None:
-    """Copies each key under `source` to the same key under `target`."""
-    bucket = _bucket()
-    for key in keys:
-        bucket.client.copy_object(
-            Bucket=bucket.name,
-            CopySource={"Bucket": bucket.name, "Key": key},
-            Key=key.replace(source, target, 1),
-        )
+        if errors := (response or {}).get("Errors"):
+            failed = ", ".join(f"{e.get('Key')} ({e.get('Code')})" for e in errors)
+            raise RuntimeError(f"Could not delete {len(errors)} keys: {failed}")
 
 
 # --- Syncing a local directory ---
@@ -198,20 +252,43 @@ def keys_to_upload_new(local: set[str], remote: set[str], refresh: set[str]) -> 
     )
 
 
+def upload_order(keys: Iterable[str], first: Iterable[str] = ()) -> list[str]:
+    """`keys` in upload order: the ones of `first` in their order, then the others sorted."""
+    keys = set(keys)
+    head = [key for key in first if key in keys]
+    return head + sorted(keys - set(head))
+
+
 def mirror_dir(
-    root: Path, prefix: str, *, dry_run: bool = False, verbose: bool = False
+    root: Path,
+    prefix: str,
+    *,
+    first: Iterable[str] = (),
+    dry_run: bool = False,
+    verbose: bool = False,
 ) -> SyncResult:
     """Makes `prefix` an exact copy of `root`: uploads every file, then deletes keys gone locally.
 
-    Uploading before deleting means no moment where a file present locally is missing remotely.
+    Uploading before deleting means no moment where a file present locally is missing
+    remotely, and each upload replaces one file at once: a reader always finds a complete
+    set, each file either its old or its new version. If an upload fails, the files sent
+    before it are new, the others old, and nothing is deleted. `first` lists keys to send
+    before the others (a file the others refer to).
+
+    A file whose remote copy has the same content (its MD5 equals the remote ETag) is not
+    sent again: a deterministic build re-uploads only what changed.
     """
     files = _local_keys_or_raise(root, prefix)
-    stale = sorted(list_keys(prefix) - set(files))
+    remote = {file.key: file.etag for file in list_files(prefix)}
+    stale = sorted(set(remote) - set(files))
+    changed = [key for key in upload_order(files, first) if remote.get(key) != file_md5(files[key])]
     if not dry_run:
-        for key, path in sorted(files.items()):
-            upload_file(path, key, verbose)
+        for key in changed:
+            upload_file(files[key], key, verbose)
         delete_keys(stale)
-    return SyncResult(uploaded=len(files), deleted=len(stale))
+    return SyncResult(
+        uploaded=len(changed), deleted=len(stale), unchanged=len(files) - len(changed)
+    )
 
 
 def upload_new(
@@ -234,46 +311,3 @@ def upload_new(
         for key in to_upload:
             upload_file(files[key], key, verbose)
     return SyncResult(uploaded=len(to_upload))
-
-
-def replace_with_backup(
-    root: Path, prefix: str, *, dry_run: bool = False, verbose: bool = False
-) -> SyncResult:
-    """Replaces everything under `prefix` with the files of `root`, restoring the old ones on failure.
-
-    Flow: copy `prefix` to a timestamped backup prefix, delete `prefix`, upload `root`,
-    delete the backup. If any step fails, `prefix` is emptied, the backup is copied back
-    and removed, then the error is raised again: `prefix` holds exactly the old files.
-    """
-    files = _local_keys_or_raise(root, prefix)
-    if dry_run:
-        return SyncResult(uploaded=len(files))
-
-    existing = sorted(list_keys(prefix))
-    stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")[:-3]
-    backup = f"{prefix.rstrip('/')}-backup-{stamp}/"
-    if verbose:
-        print(f"Replacing {len(existing)} keys under {prefix} (backup: {backup})")
-
-    try:
-        _copy_prefix(existing, prefix, backup)
-        delete_keys(existing)
-        for key, path in sorted(files.items()):
-            upload_file(path, key, verbose)
-        delete_keys(list_keys(backup))
-    except Exception as error:
-        if not existing:
-            raise
-        try:
-            backed_up = list_keys(backup)
-            delete_keys(list_keys(prefix))  # the partial upload, new files included
-            _copy_prefix(backed_up, backup, prefix)
-            delete_keys(backed_up)
-        except Exception as restore_error:
-            raise RuntimeError(
-                f"Upload to {prefix} failed ({error}) AND restoring {backup} failed: {restore_error}"
-            ) from restore_error
-        raise RuntimeError(
-            f"Upload to {prefix} failed, previous files restored: {error}"
-        ) from error
-    return SyncResult(uploaded=len(files), deleted=len(existing))
