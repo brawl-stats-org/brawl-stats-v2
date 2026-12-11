@@ -61,3 +61,12 @@ uv run pytest     # the tests
 Then [CONTRIBUTING.md](CONTRIBUTING.md) for how we work (issues, branches, commits, pull
 requests), [docs/commands.md](docs/commands.md) for every command, and
 [docs/README.md](docs/README.md) for the docs index.
+
+## License
+
+The code is under the [MIT license](LICENSE). It covers this repository only: the game's
+content (names, data, images) belongs to Supercell, and the reference data comes from
+[Brawlify](https://brawlify.com).
+
+This material is unofficial and is not endorsed by Supercell. For more information see
+Supercell's Fan Content Policy: [www.supercell.com/fan-content-policy](https://www.supercell.com/fan-content-policy).
