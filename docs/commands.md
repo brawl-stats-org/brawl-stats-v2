@@ -72,6 +72,17 @@ a missing test or an equivalent mutant (a change with no visible effect). Run it
 module you just tested, one at a time: a full run lists thousands of survivors no one
 triages. Details and the setup quirks: [decisions/0004-testing-policy.md](decisions/0004-testing-policy.md).
 
+Without `browse` (to script it, or in a terminal it cannot open in), from `pipelines/` after
+a run:
+
+```bash
+uv run mutmut results                                    # the survivors, one per line
+uv run mutmut show player.battles.merge.x_merge_copies__mutmut_13   # one mutant's diff
+```
+
+A line that must never be mutated takes a `# pragma: no mutate` comment; patterns and
+mutation types skipped for the whole project are in `pipelines/setup.cfg`.
+
 ## Data
 
 ```bash
