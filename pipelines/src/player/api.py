@@ -1,7 +1,5 @@
-"""
-API client for Brawl Stars API.
-Handles all HTTP requests and caching.
-"""
+"""Client of the official Brawl Stars API: one call, retried on transient errors, and the
+three endpoints collection uses (clubs, profiles, battlelogs)."""
 
 import os
 import time
@@ -45,8 +43,9 @@ class NotFoundError(Exception):
     pass
 
 
-# Cache for brawlers data to avoid repeated API calls
-_BRAWLERS_CACHE = None
+TIMEOUT = (5, 30)
+"""Seconds to connect, and to wait for the answer. Without them a call that hangs blocks the
+run forever, and the next cron run starts next to it. The API answers in under a second."""
 
 _RETRY_COUNT = 3
 _RETRY_BACKOFF = 2  # sleeps: 2s, 4s, 8s (backoff_factor * 2^attempt)
@@ -67,7 +66,7 @@ def api_call(endpoint, monitor=None):
     for attempt in range(1, _RETRY_COUNT + 1):
         # Only network errors and _RETRY_STATUS codes are retried; everything else raises immediately
         try:
-            response = requests.get(url, headers=headers)
+            response = requests.get(url, headers=headers, timeout=TIMEOUT)
         except requests.RequestException as e:
             last_exc = e
         else:
@@ -100,22 +99,6 @@ def api_call(endpoint, monitor=None):
             time.sleep(delay)
 
     raise Exception(f"API call failed after {_RETRY_COUNT} attempts for {endpoint}: {last_exc}")
-
-
-def get_all_brawlers_data():
-    """Fetch complete brawler data including all available items (cached)"""
-    global _BRAWLERS_CACHE
-    if _BRAWLERS_CACHE is None:
-        response = api_call("brawlers")
-        data = response.json()
-        _BRAWLERS_CACHE = {brawler["name"]: brawler for brawler in data.get("items", [])}
-    return _BRAWLERS_CACHE
-
-
-def fetch_brawlers_reference():
-    """Fetch complete brawlers reference data (for brawlers.json)"""
-    response = api_call("brawlers")
-    return response.json()
 
 
 def fetch_club_data(tag, monitor=None):

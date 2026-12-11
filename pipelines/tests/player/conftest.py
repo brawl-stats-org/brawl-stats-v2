@@ -10,6 +10,12 @@ class FakeMonitor:
     def log_info(self, message):
         self.calls.append(("info", message))
 
+    def log_warning(self, message):
+        self.calls.append(("log warning", message))
+
+    def log_error(self, message, exc=None):
+        self.calls.append(("error", message))
+
     def notify_warning(self, title, message):
         self.calls.append(("warning", title, message))
 
