@@ -43,3 +43,24 @@ def test_force_overwrites(tmp_path):
 
     assert main([str(path), "-o", str(out), "--force"]) == 0
     assert out.read_text() == '{"a":1}\n'
+
+
+def test_a_reader_that_stops_early_is_not_an_error(tmp_path):
+    import subprocess
+    import sys
+
+    path = tmp_path / "a.json.gz"
+    path.write_bytes(gzip.compress(b'{"a":[' + b"1," * 200_000 + b"1]}"))  # long enough to block
+    script = __import__("read_json_gz").__file__
+    reader = subprocess.Popen(
+        [sys.executable, script, str(path), "--pretty"],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    assert reader.stdout is not None
+    reader.stdout.read(10)
+    reader.stdout.close()  # like `| head`
+    _, err = reader.communicate()
+
+    assert reader.returncode == 0
+    assert b"BrokenPipe" not in err
