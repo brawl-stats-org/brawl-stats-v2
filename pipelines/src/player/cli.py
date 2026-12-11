@@ -79,7 +79,9 @@ def parser() -> argparse.ArgumentParser:
     upload.add_argument("--battlelogs", action="store_true", help="upload today's raw battlelogs")
     upload.add_argument("--snapshots", action="store_true", help="upload today's raw snapshots")
     upload.add_argument(
-        "--artifacts", action="store_true", help="replace the remote artifacts with data/artifacts/"
+        "--artifacts",
+        action="store_true",
+        help="send the artifacts of data/artifacts/ that changed",
     )
     upload.add_argument("--execute", action="store_true", help="actually upload")
     upload.set_defaults(run=cmd_upload)
