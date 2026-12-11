@@ -7,9 +7,9 @@ Everything goes through one CLI: `uv run player <command>`.
 | `fetch --battlelogs` | collects the last battles of every tracked player, merged into today's file | API, today's raw file | `data/raw/battlelogs/{day}.json.gz` |
 | `fetch --snapshots` | collects the profile of every tracked player | API | `data/raw/snapshots/{day}.json.gz` |
 | `derive` | rebuilds every artifact from all raw files | `data/raw/` | `data/artifacts/` |
-| `upload --battlelogs` | sends today's raw battlelog file | `data/raw/battlelogs/` | R2 `raw/battlelogs/` |
-| `upload --snapshots` | sends today's raw snapshot file | `data/raw/snapshots/` | R2 `raw/snapshots/` |
-| `upload --artifacts` | replaces the remote artifacts with the local ones | `data/artifacts/` | R2 `artifacts/` |
+| `upload --battlelogs` | sends today's raw battlelog file, and yesterday's if R2 does not have its final version | `data/raw/battlelogs/` | R2 `raw/battlelogs/` |
+| `upload --snapshots` | sends today's raw snapshot file, and yesterday's if R2 does not have its final version | `data/raw/snapshots/` | R2 `raw/snapshots/` |
+| `upload --artifacts` | sends the artifacts that changed, deletes the ones gone locally | `data/artifacts/` | R2 `artifacts/` |
 
 `{day}` is today's UTC date (`YYYY-MM-DD`). `--battlelogs` and `--snapshots` can be
 combined in one `fetch`, and the three `upload` flags in one `upload`.
@@ -59,9 +59,9 @@ the same run as the reference data. 21:30 is a normal battlelog run.
 
 A failed `fetch` or `derive` stops the run with exit code `1`. A failed upload only logs
 an error: the data is safe locally. The next run sends today's battlelog file and the
-artifacts again. A failed snapshot upload is not retried, since the next one sends the
-next day's file. Run `player upload --snapshots --execute` by hand before midnight UTC:
-the command only sends today's file.
+changed artifacts again, and the first run of a day also sends the previous day's files
+when R2 does not have their final version: a failed snapshot upload is caught up by the
+next daily run, a failed battlelog upload by the next run.
 
 So artifacts are rebuilt after every successful collection, every 30 minutes.
 

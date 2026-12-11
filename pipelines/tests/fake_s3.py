@@ -64,7 +64,7 @@ class FakeS3:
         self._call("HeadObject")
         if Key not in self.objects:
             raise ClientError({"Error": {"Code": self.missing_code}}, "HeadObject")
-        return {}
+        return {"ETag": f'"{md5(self.objects[Key])}"'}
 
     def get_paginator(self, operation: str):
         return self

@@ -1,5 +1,6 @@
 """Sends the player data to remote storage: today's raw files and the artifacts."""
 
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from common import paths as common_paths
@@ -23,6 +24,23 @@ def upload_raw_file(
     print(f"Uploaded {key}")
     if monitor:
         monitor.log_info(f"Uploaded {key}")
+
+
+def catch_up_raw_file(
+    path: Path, dry_run: bool, verbose: bool, monitor: PipelineMonitor | None
+) -> bool:
+    """Uploads a past day's raw file if the remote copy differs from it. Returns whether it did.
+
+    Each run uploads only the file of its own day. If the last run of a day fails its upload,
+    the runs of the next day would never send that day's final version: the first of them
+    does, here. A file missing locally (a rebuilt VM) is left alone.
+    """
+    if not path.is_file():
+        return False
+    if storage.remote_etag(common_paths.remote_key(path)) == storage.file_md5(path):
+        return False
+    upload_raw_file(path, dry_run, verbose, monitor)
+    return True
 
 
 def upload_artifacts(dry_run: bool, verbose: bool, monitor: PipelineMonitor | None) -> int:
@@ -59,23 +77,27 @@ def run(
 ) -> dict[str, str | int]:
     """Uploads the selected data. Dry run unless told otherwise. Raises on failure, returns stats.
 
-    Raw files: today's file only (UTC), the one fetch just wrote.
+    Raw files: today's file (UTC), the one fetch just wrote, and yesterday's if its remote
+    copy is not the final version (`catch_up_raw_file`).
     """
-    day = paths.utc_day()
-    raw_files = [
-        file
-        for file, selected in (
-            (paths.battlelogs_file(day), battlelogs),
-            (paths.snapshots_file(day), snapshots),
+    now = datetime.now(timezone.utc)
+    today, yesterday = paths.utc_day(now), paths.utc_day(now - timedelta(days=1))
+    kinds = [
+        kind
+        for kind, selected in (
+            (paths.battlelogs_file, battlelogs),
+            (paths.snapshots_file, snapshots),
         )
         if selected
     ]
-    for file in raw_files:
-        upload_raw_file(file, dry_run, verbose, monitor)
+    sent = 0
+    for file_of in kinds:
+        upload_raw_file(file_of(today), dry_run, verbose, monitor)
+        sent += 1 + catch_up_raw_file(file_of(yesterday), dry_run, verbose, monitor)
     artifact_count = upload_artifacts(dry_run, verbose, monitor) if artifacts else 0
 
     return {
-        "Raw files": len(raw_files),
+        "Raw files": sent,
         "Artifact files": artifact_count,
         "Dry run": "yes" if dry_run else "no",
     }

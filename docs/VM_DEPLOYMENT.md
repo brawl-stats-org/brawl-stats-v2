@@ -312,9 +312,9 @@ next run uploads again. Nothing to clean up by hand.
 an incomplete collection. The step notifies its own error.
 
 **Raw upload failure:** a warning only, the file is safe locally. The next run uploads
-today's battlelog file again. A failed snapshot upload is not retried: run
-`uv run player upload --snapshots --execute` before midnight UTC (the command only sends
-today's file).
+today's battlelog file again, and each upload also sends yesterday's file when R2 does not
+have its final version (`player.upload.catch_up_raw_file`): a failed snapshot upload is
+caught up by the next daily run, a failed last battlelog upload of a day by the next run.
 
 ### Manual Recovery
 

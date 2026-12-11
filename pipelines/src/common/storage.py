@@ -116,17 +116,22 @@ def check_connection() -> None:
     _retry(bucket.client.list_objects_v2, Bucket=bucket.name, MaxKeys=1)
 
 
-def exists(key: str) -> bool:
+def remote_etag(key: str) -> str | None:
+    """The ETag of `key` (its MD5 when uploaded by `upload_file`), None if it does not exist."""
     from botocore.exceptions import ClientError
 
     bucket = _bucket()
     try:
-        _retry(bucket.client.head_object, Bucket=bucket.name, Key=key)
-        return True
+        head = _retry(bucket.client.head_object, Bucket=bucket.name, Key=key)
     except ClientError as e:
         if e.response.get("Error", {}).get("Code") in ("404", "NoSuchKey", "NotFound"):
-            return False
+            return None
         raise
+    return head["ETag"].strip('"')
+
+
+def exists(key: str) -> bool:
+    return remote_etag(key) is not None
 
 
 def list_files(prefix: str = "") -> list[RemoteFile]:
