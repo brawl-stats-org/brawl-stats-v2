@@ -114,6 +114,7 @@ player pipeline is @louisbgl's, the reference pipeline @lucaspujol's, everything
   index. A change to how something works updates its doc in the same pull request; a new
   component gets one.
 - A choice that shapes the project gets a **decision record** in `docs/decisions/`: the
-  context, the decision, the alternatives considered and why they were rejected.
+  context, the decision, the alternatives considered and why they were rejected. The index,
+  the rules and the template are in [docs/decisions/README.md](docs/decisions/README.md).
 - Write for a reader who was not there: short paragraphs of plain prose, the reason next to
   the rule, numbers measured on real data with their date.
