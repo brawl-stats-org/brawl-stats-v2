@@ -1,6 +1,6 @@
 // What the simulator offers, by hand: the reference data has every container of the game
 // files (event boxes, unused ones), under internal names. An entry is added once checked
-// against the game; `npm run sim` lists the entries and checks them against data/reference/.
+// against the game; `npm run sim -- list` lists the entries and checks them against data/reference/.
 
 import type { Source } from "./draws.ts";
 import type { Reference } from "./types.ts";

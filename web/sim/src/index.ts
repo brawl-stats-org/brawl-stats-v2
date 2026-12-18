@@ -8,6 +8,8 @@ export {
 } from "./collection.ts";
 export type { Source } from "./draws.ts";
 export { expected, type Totals } from "./expected.ts";
+export { lootPool, type LootContainer, type LootRow } from "./loot.ts";
+export { randomSeed } from "./random.ts";
 export { rarityName } from "./rarity.ts";
 export { simulate, type Note, type Run } from "./simulate.ts";
 export type * from "./types.ts";

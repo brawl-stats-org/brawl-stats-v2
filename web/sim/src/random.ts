@@ -13,6 +13,11 @@ export function seeded(seed: number): Random {
   };
 }
 
+/** A fresh seed for seeded(), in node and in the browser: show it so the run can be replayed. */
+export function randomSeed(): number {
+  return crypto.getRandomValues(new Uint32Array(1))[0]!;
+}
+
 /** One item, with probability its tickets over the total. */
 export function pickWeighted<T extends { tickets: number }>(items: T[], random: Random): T {
   const total = items.reduce((sum, item) => sum + item.tickets, 0);
