@@ -45,7 +45,9 @@ or left out for a brand-new account.
   a run.
 - **Buffies** ("Buddy" in the data): one per brawler and kind (gadget, star power,
   hypercharge), for an owned brawler only, at any level and with or without the kit. A new
-  account does not track them: they count as new, like cosmetics.
+  account does not track them: they count as new, like cosmetics. Known limit: the API gives
+  buffies only in snapshots from 2026-05-09 on, and `collectionOf()` fails on older ones
+  (#174). The CLI reads the latest snapshot, so it is not affected.
 - **Cosmetics** (skins, pins, sprays): the official API cannot tell if they are owned, so
   they always count as new, with a note of their fallback.
 

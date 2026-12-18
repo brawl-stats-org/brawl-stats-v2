@@ -26,6 +26,7 @@ export type ApiPlayer = {
     gadgets: { id: number }[];
     starPowers: { id: number }[];
     hyperCharges: { id: number }[];
+    /** In snapshots from 2026-05-09 on only: collectionOf() fails on older ones (#174). */
     buffies: { gadget: boolean; starPower: boolean; hyperCharge: boolean };
   }[];
 };
