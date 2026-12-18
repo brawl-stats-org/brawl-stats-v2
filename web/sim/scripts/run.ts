@@ -71,18 +71,19 @@ function account(reference: Reference, tag: string | undefined): { collection: C
 }
 
 const command = process.argv[2];
-const reference = readReference();
 
+// The reference is read by each command, after its arguments: -h and errors need no data/.
 if (process.argv.slice(2).some((arg) => arg === "-h" || arg === "--help")) {
   console.log(USAGE);
 } else if (command === "list") {
   args(0);
-  printCatalog(reference);
+  printCatalog(readReference());
 } else if (command === "loot") {
-  printLoot(reference, args(1).entry!);
+  const { entry } = args(1);
+  printLoot(readReference(), entry!);
 } else if (command === "expected") {
   const { entry, flags } = args(1, { openings: { type: "string", default: "1" } });
-  printExpected(reference, entry!, wholeNumber(flags.openings, "openings"));
+  printExpected(readReference(), entry!, wholeNumber(flags.openings, "openings"));
 } else if (command === "simulate") {
   const { entry, flags } = args(1, {
     openings: { type: "string", default: "1" },
@@ -91,6 +92,7 @@ if (process.argv.slice(2).some((arg) => arg === "-h" || arg === "--help")) {
   });
   const openings = wholeNumber(flags.openings, "openings");
   const seed = wholeNumber(flags.seed, "seed", 0);
+  const reference = readReference();
   const { collection, name } = account(reference, flags.account as string | undefined);
   const run = simulate(reference, collection, sourceOf(reference, entry!), openings, seed);
   printRun(reference, entry!, run, openings, seed, name);
