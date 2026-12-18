@@ -84,7 +84,9 @@ from a pool counts its splits, so its rows are likelier than a Chaos Drop of a k
 | `src/names.ts` | in-game names of rarities and reward types (`Overcharge` is a Hypercharge) |
 | `src/types.ts` | the shape of `data/reference/` files read here |
 | `src/fixture.ts` | a hand-sized reference for the tests |
-| `scripts/run.ts` | the command line, on the local `data/` |
+| `scripts/run.ts` | the command line: arguments, errors, which command runs |
+| `scripts/data.ts` | reads the local `data/`: the reference and the latest raw snapshot |
+| `scripts/print.ts` | what each command prints |
 
 ## Add a catalog entry
 
