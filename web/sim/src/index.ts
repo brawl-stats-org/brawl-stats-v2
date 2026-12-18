@@ -1,4 +1,4 @@
-export { CATALOG, containerName, sourceOf, type CatalogEntry } from "./catalog.ts";
+export { CATALOG, catalogEntry, containerName, sourceOf, type CatalogEntry } from "./catalog.ts";
 export {
   collectionOf,
   fullCollection,

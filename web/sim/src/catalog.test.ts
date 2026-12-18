@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { CATALOG, containerName, sourceOf, type CatalogEntry } from "./catalog.ts";
+import { CATALOG, catalogEntry, containerName, sourceOf, type CatalogEntry } from "./catalog.ts";
 import { REFERENCE } from "./fixture.ts";
 
 const entry = (source: CatalogEntry["source"]): CatalogEntry => ({ id: "x", name: "X", source });
@@ -29,6 +29,11 @@ describe("CATALOG", () => {
   it("gives the in-game name of a container, or its own name", () => {
     expect(containerName("UltraSplittingStar")).toBe("Ultra Chaos Drop");
     expect(containerName("PierceBox")).toBe("PierceBox");
+  });
+
+  it("finds an entry by id, for the command line and URLs", () => {
+    expect(catalogEntry("mega-box")?.name).toBe("Mega Box");
+    expect(catalogEntry("nope")).toBeUndefined();
   });
 
   it("has unique ids", () => {

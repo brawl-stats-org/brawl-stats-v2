@@ -4,7 +4,7 @@
 import { parseArgs, type ParseArgsConfig } from "node:util";
 
 import {
-  CATALOG,
+  catalogEntry,
   collectionOf,
   fullCollection,
   newAccount,
@@ -37,8 +37,8 @@ function fail(message: string): never {
   process.exit(2);
 }
 
-function catalogEntry(id: string): CatalogEntry {
-  const entry = CATALOG.find((e) => e.id === id);
+function knownEntry(id: string): CatalogEntry {
+  const entry = catalogEntry(id);
   if (entry === undefined) fail(`${id} is not in the catalog: run \`npm run sim -- list\` to list it`);
   return entry;
 }
@@ -52,7 +52,7 @@ function args(ids: number, options: ParseArgsConfig["options"] = {}) {
     fail((error as Error).message);
   }
   if (parsed.positionals.length !== ids) fail(`${command} takes ${ids === 0 ? "no" : ids} catalog id`);
-  return { entry: ids === 0 ? undefined : catalogEntry(parsed.positionals[0]!), flags: parsed.values };
+  return { entry: ids === 0 ? undefined : knownEntry(parsed.positionals[0]!), flags: parsed.values };
 }
 
 function wholeNumber(value: unknown, flag: string, min = 1): number {

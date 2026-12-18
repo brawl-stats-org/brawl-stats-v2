@@ -50,6 +50,11 @@ export const CATALOG: CatalogEntry[] = [
   container("ultra-trophy-box", "Ultra Trophy Box", "SeasonBoxLevel5"),
 ];
 
+/** The entry of a stable id (from the command line, a URL), if the catalog has it. */
+export function catalogEntry(id: string): CatalogEntry | undefined {
+  return CATALOG.find((entry) => entry.id === id);
+}
+
 /** What the entry opens, checked against the reference: throws if the data lacks it. */
 export function sourceOf(reference: Reference, entry: CatalogEntry): Source {
   const { source } = entry;
