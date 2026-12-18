@@ -17,6 +17,7 @@ import {
   expected,
   fullCollection,
   newAccount,
+  rarityName,
   simulate,
   sourceOf,
   type ApiPlayer,
@@ -67,7 +68,7 @@ const round = (totals: Totals) =>
 
 const notes = (list: Note[], verb: string) =>
   list.map(({ type, rarity, count, fallback }) => {
-    const what = rarity === undefined ? label(type) : `${label(type)} (rarity ${rarity})`;
+    const what = rarity === undefined ? label(type) : `${rarityName(rarity)} ${label(type)}`;
     return fallback === undefined
       ? `${count} ${what}`
       : `${count} ${what} ${verb} ${fallback.amount} ${fallback.type} each`;
@@ -100,7 +101,10 @@ if (id === undefined) {
 
   console.log(`${n} x ${entry.name}, from ${account}, seed ${seed}\n`);
   const drops = Object.values(run.opened).reduce((sum, k) => sum + k, 0);
-  console.log(`opened (${drops} drops, after Chaos Drop splits):`, Object.fromEntries(Object.entries(run.opened).map(([c, k]) => [containerName(c), k])));
+  const split = drops === n ? "" : `, ${drops} after Chaos Drop splits`;
+  const rarityOf = (name: string) => reference.containers.find((c) => c.name === name)?.rarity ?? Infinity;
+  const opened = Object.entries(run.opened).sort(([a], [b]) => rarityOf(a) - rarityOf(b));
+  console.log(`opened (${n}${split}):`, Object.fromEntries(opened.map(([c, k]) => [containerName(c), k])));
   console.log("received:", relabel(run.totals));
   const gained: Totals = {};
   for (const { type } of run.gained) gained[label(type)] = (gained[label(type)] ?? 0) + 1;
