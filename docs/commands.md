@@ -2,7 +2,7 @@
 
 The commands for working on the repository: setup, the checks CI runs, tests and coverage,
 mutation testing, and the scripts that check or fetch data. Every command runs from the
-repository root, through `uv`.
+repository root, through `uv`, except the reward simulator's (TypeScript, in `web/sim/`).
 
 What each pipeline command does (`player fetch`, `reference derive`, ...) is in
 [player/commands.md](player/commands.md) and [reference/commands.md](reference/commands.md).
@@ -127,3 +127,14 @@ uv run player upload --artifacts   # dry run: what an upload would send
 
 Uploads are dry runs unless given `--execute`. Collecting (`player fetch`) needs the API
 proxy and normally runs on the VM only.
+
+## Reward simulator
+
+TypeScript, not Python: these run from `web/sim/`, through npm, on node 22.18+. CI does not
+run them yet. What the simulator does: [web/sim/README.md](../web/sim/README.md).
+
+```bash
+npm install                     # once
+npm run check                   # the typecheck and the tests: run it before pushing
+npm run sim -- -h               # the commands: list, loot, expected, simulate
+```

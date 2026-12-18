@@ -1,0 +1,23 @@
+{
+  "name": "sim",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reward simulator: the odds, the average and seeded runs of Brawl Stars drops and boxes",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "sim": "node scripts/run.ts",
+    "typecheck": "tsc && tsc -p scripts",
+    "check": "npm run typecheck && npm test"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

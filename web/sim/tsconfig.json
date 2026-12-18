@@ -1,0 +1,28 @@
+{
+  // src/ runs in the browser: browser types only, so a node API fails the typecheck.
+  // scripts/ runs in node: scripts/tsconfig.json adds the node types.
+  "include": ["src"],
+  "compilerOptions": {
+    "target": "es2022",
+    "lib": ["es2022", "dom"],
+    "types": [],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "noUncheckedSideEffectImports": true,
+    "moduleDetection": "force",
+    "skipLibCheck": true,
+
+    // Imports end in .ts so node runs scripts/ directly, by stripping the types.
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+
+    "noEmit": true
+  }
+}
