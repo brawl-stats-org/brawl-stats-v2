@@ -19,8 +19,7 @@ npm run sim -- expected mega-box --openings 10      # the exact average, before 
 npm run sim -- simulate random-chaos-drop --openings 100            # one run, from a new account
 npm run sim -- simulate random-starr-drop --seed 42 --account 8uryq02p9    # from that player
 npm run sim -- simulate ultra-chaos-drop --account full             # from an account that owns everything
-npm test                                            # vitest
-npm run typecheck
+npm run check                                       # typecheck, then the tests (vitest)
 ```
 
 One subcommand per function, like `uv run reference`. `npm run sim` alone prints the usage.
