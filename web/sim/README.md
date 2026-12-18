@@ -17,7 +17,7 @@ npm run sim -- list                                 # the catalog, checked again
 npm run sim -- loot mega-box                        # each reward and its chance per opening
 npm run sim -- expected mega-box --openings 10      # the exact average, before fallbacks
 npm run sim -- simulate random-chaos-drop --openings 100            # one run, from a new account
-npm run sim -- simulate random-starr-drop --seed 42 --account '#8URYQ02P9'  # from that player
+npm run sim -- simulate random-starr-drop --seed 42 --account 8uryq02p9    # from that player
 npm run sim -- simulate ultra-chaos-drop --account full             # from an account that owns everything
 npm test                                            # vitest
 npm run typecheck
@@ -25,8 +25,8 @@ npm run typecheck
 
 One subcommand per function, like `uv run reference`. `npm run sim` alone prints the usage.
 `--openings` defaults to 1. `--seed` defaults to a random one, printed so the run can be
-replayed. `--account` is a player tag (latest raw snapshot),
-`full`, or left out for a brand-new account.
+replayed. `--account` is a player tag (latest raw snapshot; any case, `#` optional), `full`,
+or left out for a brand-new account.
 
 ## How it thinks
 

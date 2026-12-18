@@ -29,7 +29,7 @@ const USAGE = `usage: npm run sim -- <command>
                                 with --seed to replay the run). Account: a player tag (latest
                                 raw snapshot), full (owns everything), or a new account by default
 
-  e.g. npm run sim -- simulate random-chaos-drop --openings 100 --seed 42 --account '#8URYQ02P9'`;
+  e.g. npm run sim -- simulate random-chaos-drop --openings 100 --seed 42 --account 8uryq02p9`;
 
 /** Like argparse: the usage on stderr, exit code 2. */
 function fail(message: string): never {
@@ -61,10 +61,20 @@ function wholeNumber(value: unknown, flag: string, min = 1): number {
   return n;
 }
 
+/**
+ * A player tag as the API writes it, typed in any case and without its # (no shell quoting).
+ * Letter O is read as zero, like normalize_tag in pipelines/src/player/tracked.py.
+ */
+function normalizeTag(typed: string): string {
+  const tag = typed.trim().toUpperCase().replaceAll("O", "0");
+  return tag.startsWith("#") ? tag : `#${tag}`;
+}
+
 /** The account `--account` names, and how the output calls it. */
-function account(reference: Reference, tag: string | undefined): { collection: Collection; name: string } {
-  if (tag === undefined) return { collection: newAccount(), name: "a new account" };
-  if (tag === "full") return { collection: fullCollection(reference), name: "a full account" };
+function account(reference: Reference, typed: string | undefined): { collection: Collection; name: string } {
+  if (typed === undefined) return { collection: newAccount(), name: "a new account" };
+  if (typed === "full") return { collection: fullCollection(reference), name: "a full account" };
+  const tag = normalizeTag(typed);
   const { player, snapshot } = latestSnapshotPlayer(tag);
   console.log(`collection of ${tag} from ${snapshot}`);
   return { collection: collectionOf(player), name: tag };
