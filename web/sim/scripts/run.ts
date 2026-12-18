@@ -119,7 +119,7 @@ function args(ids: number, options: ParseArgsConfig["options"] = {}) {
   return { entry: ids === 0 ? undefined : catalogEntry(parsed.positionals[0]!), flags: parsed.values };
 }
 
-function count(value: unknown, flag: string, min = 1): number {
+function wholeNumber(value: unknown, flag: string, min = 1): number {
   const n = Number(value);
   if (!Number.isInteger(n) || n < min) fail(`--${flag} must be a whole number from ${min}, not ${String(value)}`);
   return n;
@@ -194,7 +194,7 @@ if (process.argv.slice(2).some((arg) => arg === "-h" || arg === "--help")) {
   printLoot(args(1).entry!);
 } else if (command === "expected") {
   const { entry, flags } = args(1, { openings: { type: "string", default: "1" } });
-  printExpected(entry!, count(flags.openings, "openings"));
+  printExpected(entry!, wholeNumber(flags.openings, "openings"));
 } else if (command === "simulate") {
   const { entry, flags } = args(1, {
     openings: { type: "string", default: "1" },
@@ -202,7 +202,8 @@ if (process.argv.slice(2).some((arg) => arg === "-h" || arg === "--help")) {
     account: { type: "string" },
   });
   const account = flags.account as string | undefined;
-  printSimulate(entry!, count(flags.openings, "openings"), count(flags.seed, "seed", 0), account);
+  const openings = wholeNumber(flags.openings, "openings");
+  printSimulate(entry!, openings, wholeNumber(flags.seed, "seed", 0), account);
 } else {
   fail(command === undefined ? "a command is required" : `unknown command: ${command}`);
 }
