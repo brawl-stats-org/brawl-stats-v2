@@ -68,6 +68,15 @@ urgent hotfix. A pull request:
 - is merged green: CI runs the lint, the formatting, the type check and the tests, and a
   merge to `main` deploys to the VM ([decisions/0002-auto-deploy.md](docs/decisions/0002-auto-deploy.md)).
 
+The `main-protection` ruleset enforces this: no push to `main` without a pull request, and
+no merge until the checks and the title check pass. Repository admins can bypass it, for the
+hotfix. It is kept in [.github/rulesets/main.json](.github/rulesets/main.json); after a change
+to that file is merged, apply it:
+
+```bash
+gh api -X PUT repos/brawl-stats-org/brawl-stats-v2/rulesets/27103238 --input .github/rulesets/main.json
+```
+
 Run the same checks before pushing:
 
 ```bash
