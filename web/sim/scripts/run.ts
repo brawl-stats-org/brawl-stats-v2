@@ -72,30 +72,51 @@ function account(reference: Reference, tag: string | undefined): { collection: C
 
 const command = process.argv[2];
 
-// The reference is read by each command, after its arguments: -h and errors need no data/.
-if (process.argv.slice(2).some((arg) => arg === "-h" || arg === "--help")) {
-  console.log(USAGE);
-} else if (command === "list") {
-  args(0);
-  printCatalog(readReference());
-} else if (command === "loot") {
-  const { entry } = args(1);
-  printLoot(readReference(), entry!);
-} else if (command === "expected") {
-  const { entry, flags } = args(1, { openings: { type: "string", default: "1" } });
-  printExpected(readReference(), entry!, wholeNumber(flags.openings, "openings"));
-} else if (command === "simulate") {
-  const { entry, flags } = args(1, {
-    openings: { type: "string", default: "1" },
-    seed: { type: "string", default: String(randomSeed()) },
-    account: { type: "string" },
-  });
-  const openings = wholeNumber(flags.openings, "openings");
-  const seed = wholeNumber(flags.seed, "seed", 0);
-  const reference = readReference();
-  const { collection, name } = account(reference, flags.account as string | undefined);
-  const run = simulate(reference, collection, sourceOf(reference, entry!), openings, seed);
-  printRun(reference, entry!, run, openings, seed, name);
-} else {
-  fail(command === undefined ? "a command is required" : `unknown command: ${command}`);
+/** Runs the command. The reference is read after the arguments: -h and their errors need no data/. */
+function main(): void {
+  if (process.argv.slice(2).some((arg) => arg === "-h" || arg === "--help")) {
+    console.log(USAGE);
+    return;
+  }
+  switch (command) {
+    case "list": {
+      args(0);
+      printCatalog(readReference());
+      return;
+    }
+    case "loot": {
+      const { entry } = args(1);
+      printLoot(readReference(), entry!);
+      return;
+    }
+    case "expected": {
+      const { entry, flags } = args(1, { openings: { type: "string", default: "1" } });
+      printExpected(readReference(), entry!, wholeNumber(flags.openings, "openings"));
+      return;
+    }
+    case "simulate": {
+      const { entry, flags } = args(1, {
+        openings: { type: "string", default: "1" },
+        seed: { type: "string", default: String(randomSeed()) },
+        account: { type: "string" },
+      });
+      const openings = wholeNumber(flags.openings, "openings");
+      const seed = wholeNumber(flags.seed, "seed", 0);
+      const reference = readReference();
+      const { collection, name } = account(reference, flags.account as string | undefined);
+      const run = simulate(reference, collection, sourceOf(reference, entry!), openings, seed);
+      printRun(reference, entry!, run, openings, seed, name);
+      return;
+    }
+    default:
+      fail(command === undefined ? "a command is required" : `unknown command: ${command}`);
+  }
+}
+
+// Like the pipeline commands: functions throw, the entry point prints the error and exits with 1.
+try {
+  main();
+} catch (error) {
+  console.error(`error: ${(error as Error).message}`);
+  process.exit(1);
 }
