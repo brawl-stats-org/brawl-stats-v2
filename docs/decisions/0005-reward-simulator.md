@@ -71,7 +71,7 @@ fallback (an Epic brawler gives 500 Credits, a Mythic one 1000): the UI formats 
 - One copy of the rules, tested on a hand-sized fixture: the mean of many runs must match
   `expected()`.
 - **The catalog goes stale.** A new drop in a game update is not offered until someone adds
-  it. `npm run sim` checks every entry against the data, so a renamed or removed container
+  it. `npm run sim -- list` checks every entry against the data, so a renamed or removed container
   shows up; nothing yet lists new containers to review.
 - **Names are English only**, written in the catalog. The rest of the reference data keeps
   TIDs and translates them; pools have no TID.

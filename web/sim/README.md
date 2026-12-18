@@ -12,16 +12,20 @@ Needs node 22+ and the local `data/reference/` (`uv run reference derive`).
 
 ```bash
 npm install
-npm run sim                                         # the catalog, checked against data/reference/
-npm run sim -- random-chaos-drop 100                # 100 Chaos Drops, from a new account
-npm run sim -- random-starr-drop 100 42 '#8URYQ02P9'  # seed 42, from that player (latest raw snapshot)
-npm run sim -- ultra-chaos-drop 10 1 full           # from an account that owns everything
+npm run sim -- list                                 # the catalog, checked against data/reference/
+npm run sim -- loot mega-box                        # each reward and its chance per opening
+npm run sim -- expected mega-box --openings 10      # the exact average, before fallbacks
+npm run sim -- simulate random-chaos-drop --openings 100            # one run, from a new account
+npm run sim -- simulate random-starr-drop --seed 42 --account '#8URYQ02P9'  # from that player
+npm run sim -- simulate ultra-chaos-drop --account full             # from an account that owns everything
 npm test                                            # vitest
 npm run typecheck
 ```
 
-Arguments: `<catalog id> [openings] [seed] [account]`. The account is a player tag, `full`,
-or nothing for a brand-new account.
+One subcommand per function, like `uv run reference`. `npm run sim` alone prints the usage.
+`--openings` defaults to 1. `--seed` defaults to a random one, printed so the run can be
+replayed. `--account` is a player tag (latest raw snapshot),
+`full`, or left out for a brand-new account.
 
 ## How it thinks
 
@@ -58,6 +62,11 @@ or nothing for a brand-new account.
 
 `expected()` is exact (no sampling): odds x draws x openings, before fallbacks.
 
+`lootPool()` is the loot pool screen, exact too: each reward row with its amount, fallback,
+and chance of coming out at least once per opening (all 10 draws of a Mega Box counted). A
+pool is nested by rarity: the chance of each container, then its rows. A Chaos Drop rolled
+from a pool counts its splits, so its rows are likelier than a Chaos Drop of a known rarity.
+
 ## Files
 
 | file | role |
@@ -66,6 +75,7 @@ or nothing for a brand-new account.
 | `src/catalog.ts` | what can be opened, and its in-game name |
 | `src/draws.ts` | the rules of one opening: splits, draw counts, premium draws |
 | `src/expected.ts` | the exact average |
+| `src/loot.ts` | the loot pool: each reward and its chance per opening |
 | `src/simulate.ts` | one seeded run, with fallbacks |
 | `src/collection.ts` | accounts: from the API, new, full; which brawler or kit a draw can give |
 | `src/random.ts` | seeded random numbers (mulberry32), weighted picks |
@@ -79,4 +89,4 @@ or nothing for a brand-new account.
    (`reward_rolls.json`, by `draw` and `group`).
 2. Check it is in the game, and its odds against the in-game probability screen if it has
    one.
-3. Add it to `CATALOG`, then run `npm run sim`: every entry must say `ok`.
+3. Add it to `CATALOG`, then run `npm run sim -- list`: every entry must say `ok`.
