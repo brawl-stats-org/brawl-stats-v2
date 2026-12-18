@@ -1,0 +1,7209 @@
+{
+ "brawler": {
+  "16000000": {
+   "names": [
+    "SHELLY"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000001": {
+   "names": [
+    "COLT"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000002": {
+   "names": [
+    "BULL"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000003": {
+   "names": [
+    "BROCK"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000004": {
+   "names": [
+    "RICO"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000005": {
+   "names": [
+    "SPIKE"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000006": {
+   "names": [
+    "BARLEY"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000007": {
+   "names": [
+    "JESSIE"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000008": {
+   "names": [
+    "NITA"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000009": {
+   "names": [
+    "DYNAMIKE"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000010": {
+   "names": [
+    "EL PRIMO"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000011": {
+   "names": [
+    "MORTIS"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000012": {
+   "names": [
+    "CROW"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000013": {
+   "names": [
+    "POCO"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000014": {
+   "names": [
+    "BO"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000015": {
+   "names": [
+    "PIPER"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000016": {
+   "names": [
+    "PAM"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000017": {
+   "names": [
+    "TARA"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000018": {
+   "names": [
+    "DARRYL"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000019": {
+   "names": [
+    "PENNY"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000020": {
+   "names": [
+    "FRANK"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000021": {
+   "names": [
+    "GENE"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000022": {
+   "names": [
+    "TICK"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000023": {
+   "names": [
+    "LEON"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000024": {
+   "names": [
+    "ROSA"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000025": {
+   "names": [
+    "CARL"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000026": {
+   "names": [
+    "BIBI"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000027": {
+   "names": [
+    "8-BIT"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000028": {
+   "names": [
+    "SANDY"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000029": {
+   "names": [
+    "BEA"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000030": {
+   "names": [
+    "EMZ"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000031": {
+   "names": [
+    "MR. P"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000032": {
+   "names": [
+    "MAX"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000034": {
+   "names": [
+    "JACKY"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000035": {
+   "names": [
+    "GALE"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000036": {
+   "names": [
+    "NANI"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000037": {
+   "names": [
+    "SPROUT"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000038": {
+   "names": [
+    "SURGE"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000039": {
+   "names": [
+    "COLETTE"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000040": {
+   "names": [
+    "AMBER"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000041": {
+   "names": [
+    "LOU"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000042": {
+   "names": [
+    "BYRON"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000043": {
+   "names": [
+    "EDGAR"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000044": {
+   "names": [
+    "RUFFS"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000045": {
+   "names": [
+    "STU"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000046": {
+   "names": [
+    "BELLE"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000047": {
+   "names": [
+    "SQUEAK"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000048": {
+   "names": [
+    "GROM"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000049": {
+   "names": [
+    "BUZZ"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000050": {
+   "names": [
+    "GRIFF"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000051": {
+   "names": [
+    "ASH"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000052": {
+   "names": [
+    "MEG"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000053": {
+   "names": [
+    "LOLA"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000054": {
+   "names": [
+    "FANG"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000056": {
+   "names": [
+    "EVE"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000057": {
+   "names": [
+    "JANET"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000058": {
+   "names": [
+    "BONNIE"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000059": {
+   "names": [
+    "OTIS"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000060": {
+   "names": [
+    "SAM"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000061": {
+   "names": [
+    "GUS"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000062": {
+   "names": [
+    "BUSTER"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000063": {
+   "names": [
+    "CHESTER"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000064": {
+   "names": [
+    "GRAY"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000065": {
+   "names": [
+    "MANDY"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000066": {
+   "names": [
+    "R-T"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000067": {
+   "names": [
+    "WILLOW"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000068": {
+   "names": [
+    "MAISIE"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000069": {
+   "names": [
+    "HANK"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000070": {
+   "names": [
+    "CORDELIUS"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000071": {
+   "names": [
+    "DOUG"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000072": {
+   "names": [
+    "PEARL"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000073": {
+   "names": [
+    "CHUCK"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000074": {
+   "names": [
+    "CHARLIE"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000075": {
+   "names": [
+    "MICO"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000076": {
+   "names": [
+    "KIT"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000077": {
+   "names": [
+    "LARRY & LAWRIE"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000078": {
+   "names": [
+    "MELODIE"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000079": {
+   "names": [
+    "ANGELO"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000080": {
+   "names": [
+    "DRACO"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000081": {
+   "names": [
+    "LILY"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000082": {
+   "names": [
+    "BERRY"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000083": {
+   "names": [
+    "CLANCY"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000084": {
+   "names": [
+    "MOE"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000085": {
+   "names": [
+    "KENJI"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000086": {
+   "names": [
+    "SHADE"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000087": {
+   "names": [
+    "JUJU"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000089": {
+   "names": [
+    "MEEPLE"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000090": {
+   "names": [
+    "OLLIE"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000091": {
+   "names": [
+    "LUMI"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000092": {
+   "names": [
+    "FINX"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000093": {
+   "names": [
+    "JAE-YONG"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000094": {
+   "names": [
+    "KAZE"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000095": {
+   "names": [
+    "ALLI"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000096": {
+   "names": [
+    "TRUNK"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000097": {
+   "names": [
+    "MINA"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000098": {
+   "names": [
+    "ZIGGY"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000099": {
+   "names": [
+    "PIERCE"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000100": {
+   "names": [
+    "GIGI"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000101": {
+   "names": [
+    "GLOWBERT",
+    "GLOWY"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000102": {
+   "names": [
+    "SIRIUS"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000103": {
+   "names": [
+    "NAJIA"
+   ],
+   "first_seen": 1776726910
+  },
+  "16000104": {
+   "names": [
+    "DAMIAN"
+   ],
+   "first_seen": 1785539714
+  },
+  "16000105": {
+   "names": [
+    "STARR NOVA"
+   ],
+   "first_seen": 1785539714
+  },
+  "16000106": {
+   "names": [
+    "BOLT"
+   ],
+   "first_seen": 1785539714
+  },
+  "16000107": {
+   "names": [
+    "NORI"
+   ],
+   "first_seen": 1785539714
+  },
+  "16000108": {
+   "names": [
+    "WENDY"
+   ],
+   "first_seen": 1790056680
+  },
+  "16000109": {
+   "names": [
+    "COSMO"
+   ],
+   "first_seen": 1790247637
+  },
+  "16000110": {
+   "names": [
+    "VINCE"
+   ],
+   "first_seen": 1793266460
+  },
+  "16000111": {
+   "names": [
+    "THUNDER FROGS"
+   ],
+   "first_seen": 1796122542
+  }
+ },
+ "gadget": {
+  "23000242": {
+   "names": [
+    "GROW LIGHT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000243": {
+   "names": [
+    "INSTAPOISON"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000244": {
+   "names": [
+    "GARDEN MULCHER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000245": {
+   "names": [
+    "ROCKET LACES"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000246": {
+   "names": [
+    "MULTIBALL LAUNCHER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000247": {
+   "names": [
+    "POPPING PINCUSHION"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000248": {
+   "names": [
+    "SALTY BARREL"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000249": {
+   "names": [
+    "BEAR PAWS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000250": {
+   "names": [
+    "STICKY SYRUP MIXER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000251": {
+   "names": [
+    "SPARK PLUG"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000252": {
+   "names": [
+    "LAMP BLOWOUT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000253": {
+   "names": [
+    "MINE MANIA"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000254": {
+   "names": [
+    "PHASE SHIFTER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000255": {
+   "names": [
+    "FAST FORWARD"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000256": {
+   "names": [
+    "PNEUMATIC BOOSTER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000257": {
+   "names": [
+    "PULSE MODULATOR"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000258": {
+   "names": [
+    "FIDGET SPINNER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000259": {
+   "names": [
+    "CHEAT CARTRIDGE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000260": {
+   "names": [
+    "RECOILING ROTATOR"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000261": {
+   "names": [
+    "ACTIVE NOISE CANCELING"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000262": {
+   "names": [
+    "HEAT EJECTOR"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000263": {
+   "names": [
+    "SUPER TOTEM"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000264": {
+   "names": [
+    "SUPLEX SUPPLEMENT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000265": {
+   "names": [
+    "COMBO SPINNER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000266": {
+   "names": [
+    "PSYCHIC ENHANCER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000267": {
+   "names": [
+    "TUNING FORK"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000268": {
+   "names": [
+    "AUTO AIMER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000269": {
+   "names": [
+    "SERVICE BELL"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000270": {
+   "names": [
+    "SLEEP STIMULATOR"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000271": {
+   "names": [
+    "HONEY MOLASSES"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000272": {
+   "names": [
+    "T-BONE MISSILE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000273": {
+   "names": [
+    "SPEEDLOADER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000274": {
+   "names": [
+    "FRIENDZONER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000275": {
+   "names": [
+    "VITAMIN BOOSTER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000276": {
+   "names": [
+    "CLONE PROJECTOR"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000277": {
+   "names": [
+    "SPRING EJECTOR",
+    "NORTH WIND WALL"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000278": {
+   "names": [
+    "WARPIN' TIME"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000285": {
+   "names": [
+    "POWER SURGE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000286": {
+   "names": [
+    "SLOWING TOXIN"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000287": {
+   "names": [
+    "TRUSTY SPYGLASS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000288": {
+   "names": [
+    "CLAY PIGEONS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000289": {
+   "names": [
+    "TRIPWIRE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000290": {
+   "names": [
+    "CREATURE OF THE NIGHT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000291": {
+   "names": [
+    "HOMEMADE RECIPE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000292": {
+   "names": [
+    "ASTEROID BELT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000293": {
+   "names": [
+    "HERBAL TONIC"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000294": {
+   "names": [
+    "SATCHEL CHARGE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000295": {
+   "names": [
+    "RECOIL SPRING"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000302": {
+   "names": [
+    "NA-AH!"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000309": {
+   "names": [
+    "FIRE STARTERS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000310": {
+   "names": [
+    "STOMPER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000311": {
+   "names": [
+    "SNEAKY SNEAKERS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000312": {
+   "names": [
+    "RATTLED HIVE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000313": {
+   "names": [
+    "TAR BARREL"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000314": {
+   "names": [
+    "FAUX FUR"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000315": {
+   "names": [
+    "TRANSPLANT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000316": {
+   "names": [
+    "ROCKET FUEL"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000317": {
+   "names": [
+    "FLYING HOOK"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000318": {
+   "names": [
+    "EXTRA CREDITS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000319": {
+   "names": [
+    "SILVER BULLET"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000326": {
+   "names": [
+    "ICE BLOCK"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000333": {
+   "names": [
+    "SHOT IN THE ARM"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000340": {
+   "names": [
+    "LET'S FLY"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000347": {
+   "names": [
+    "TAKE COVER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000348": {
+   "names": [
+    "UNFRIENDLY BUSHES"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000349": {
+   "names": [
+    "PORTER REINFORCEMENTS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000350": {
+   "names": [
+    "PROTECTIVE TUNES"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000351": {
+   "names": [
+    "IRRESISTIBLE ATTRACTION"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000352": {
+   "names": [
+    "VENGEFUL SPIRITS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000353": {
+   "names": [
+    "RETURN TO SENDER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000355": {
+   "names": [
+    "LAST HURRAH"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000356": {
+   "names": [
+    "SUPPORT FROM BEYOND"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000364": {
+   "names": [
+    "SPEED ZONE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000371": {
+   "names": [
+    "NEST EGG"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000378": {
+   "names": [
+    "WINDUP"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000385": {
+   "names": [
+    "WATCHTOWER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000392": {
+   "names": [
+    "RESERVE BUOY"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000399": {
+   "names": [
+    "PIGGY BANK"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000400": {
+   "names": [
+    "CRYO SYRUP",
+    "AVALANCHE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000401": {
+   "names": [
+    "BREAKTHROUGH"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000402": {
+   "names": [
+    "AIR SUPPORT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000403": {
+   "names": [
+    "HARDCORE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000404": {
+   "names": [
+    "SCRAPSUCKER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000405": {
+   "names": [
+    "SWEET DREAMS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000406": {
+   "names": [
+    "LIFE PLANT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000407": {
+   "names": [
+    "TWISTER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000408": {
+   "names": [
+    "LOLLIPOP DROP"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000409": {
+   "names": [
+    "BOUNCY CASTLE",
+    "MULTIBALL"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000416": {
+   "names": [
+    "CHILL PILL"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000423": {
+   "names": [
+    "JOLTING VOLTS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000433": {
+   "names": [
+    "FREEZE FRAME"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000440": {
+   "names": [
+    "CORN-FU"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000454": {
+   "names": [
+    "GOTTA GO!"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000455": {
+   "names": [
+    "MOTHERLY LOVE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000456": {
+   "names": [
+    "STUNT DOUBLE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000457": {
+   "names": [
+    "GOTCHA!"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000458": {
+   "names": [
+    "EXTRA STICKY"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000459": {
+   "names": [
+    "ACID SPRAY"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000460": {
+   "names": [
+    "RADIO CHECK"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000461": {
+   "names": [
+    "BOOSTER SHOTS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000462": {
+   "names": [
+    "RESIDUE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000463": {
+   "names": [
+    "REVERSE POLARITY"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000464": {
+   "names": [
+    "ROUNDHOUSE KICK"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000465": {
+   "names": [
+    "ROTTEN BANANA"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000472": {
+   "names": [
+    "DROP THE BASS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000473": {
+   "names": [
+    "BACKSTAGE PASS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000480": {
+   "names": [
+    "SUGAR RUSH"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000481": {
+   "names": [
+    "CRASH TEST"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000485": {
+   "names": [
+    "POWER SHIELD"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000486": {
+   "names": [
+    "REBUILD"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000487": {
+   "names": [
+    "COIN SHOWER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000488": {
+   "names": [
+    "DANCING FLAMES"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000489": {
+   "names": [
+    "TOOLBOX",
+    "REPURPOSE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000490": {
+   "names": [
+    "X-RAY-SHADES"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000497": {
+   "names": [
+    "DORMANT STAR"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000498": {
+   "names": [
+    "PHAT SPLATTER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000505": {
+   "names": [
+    "MAGNETIC FIELD"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000506": {
+   "names": [
+    "PULSE REPELLENT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000513": {
+   "names": [
+    "KOOKY POPPER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000514": {
+   "names": [
+    "SOUL SWITCHER",
+    "KNOCKBACK SPIRIT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000521": {
+   "names": [
+    "UTILITY BELT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000522": {
+   "names": [
+    "SLO-MO REPLAY"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000529": {
+   "names": [
+    "SPICY DICE",
+    "PRANKSTER'S SURPRISE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000530": {
+   "names": [
+    "CANDY BEANS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000537": {
+   "names": [
+    "WALKING CANE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000538": {
+   "names": [
+    "GRAND PIANO"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000545": {
+   "names": [
+    "CARAMELIZE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000546": {
+   "names": [
+    "COOKIE CRUMBS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000555": {
+   "names": [
+    "OUT OF LINE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000556": {
+   "names": [
+    "HACKS!"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000563": {
+   "names": [
+    "SPELLBOUND"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000564": {
+   "names": [
+    "DIVE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000571": {
+   "names": [
+    "DISENGAGE!"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000572": {
+   "names": [
+    "FINISH THEM!"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000579": {
+   "names": [
+    "WATER BALLOONS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000580": {
+   "names": [
+    "BARRICADE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000587": {
+   "names": [
+    "REPLANTING"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000588": {
+   "names": [
+    "POISON MUSHROOM"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000595": {
+   "names": [
+    "DOUBLE SAUSAGE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000596": {
+   "names": [
+    "EXTRA MUSTARD"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000603": {
+   "names": [
+    "OVERCOOKED"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000604": {
+   "names": [
+    "MADE WITH LOVE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000611": {
+   "names": [
+    "REROUTING"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000612": {
+   "names": [
+    "GHOST TRAIN"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000625": {
+   "names": [
+    "SPIDERS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000626": {
+   "names": [
+    "PERSONAL SPACE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000639": {
+   "names": [
+    "CLIPPING SCREAM"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000640": {
+   "names": [
+    "PRESTO"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000648": {
+   "names": [
+    "CARDBOARD BOX"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000649": {
+   "names": [
+    "CHEESEBURGER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000661": {
+   "names": [
+    "ORDER: SWAP"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000662": {
+   "names": [
+    "ORDER: FALL BACK"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000669": {
+   "names": [
+    "PERFECT PITCH"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000670": {
+   "names": [
+    "INTERLUDE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000677": {
+   "names": [
+    "STINGING FLIGHT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000678": {
+   "names": [
+    "MASTER FLETCHER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000736": {
+   "names": [
+    "UPPER CUT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000737": {
+   "names": [
+    "LAST STAND"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000754": {
+   "names": [
+    "VANISH"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000755": {
+   "names": [
+    "REPOT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000766": {
+   "names": [
+    "FRIENDSHIP IS GREAT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000767": {
+   "names": [
+    "HEALTHY ADDITIVES",
+    "SECRET FORMULA"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000774": {
+   "names": [
+    "SNAPPY SHOOTING"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000775": {
+   "names": [
+    "TACTICAL RETREAT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000806": {
+   "names": [
+    "DODGY DIGGING"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000807": {
+   "names": [
+    "RAT RACE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000817": {
+   "names": [
+    "DASHI DASH"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000818": {
+   "names": [
+    "HOSOMAKI HEALING"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000834": {
+   "names": [
+    "LONGARMS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000835": {
+   "names": [
+    "JUMP SCARE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000850": {
+   "names": [
+    "VOODOO CHILE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000851": {
+   "names": [
+    "ELEMENTALIST"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000877": {
+   "names": [
+    "MANSIONS OF MEEPLE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000878": {
+   "names": [
+    "RAGEQUIT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000885": {
+   "names": [
+    "REGULATE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000886": {
+   "names": [
+    "ALL EYEZ ON ME"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000907": {
+   "names": [
+    "HIT THE LIGHTS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000908": {
+   "names": [
+    "GRIM AND FROSTBITTEN"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000917": {
+   "names": [
+    "BACK TO THE FINXTURE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000918": {
+   "names": [
+    "NO ESCAPE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000931": {
+   "names": [
+    "WEEKEND WARRIOR"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000932": {
+   "names": [
+    "TIME FOR A SLOW SONG"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000940": {
+   "names": [
+    "GRACIOUS HOST"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000941": {
+   "names": [
+    "HENSOJUTSU"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000991": {
+   "names": [
+    "FEED THE GATORS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000992": {
+   "names": [
+    "COLD-BLOODED"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001000": {
+   "names": [
+    "FOR THE QUEEN!"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001001": {
+   "names": [
+    "WORKER ANTS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001041": {
+   "names": [
+    "WINDMILL"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001042": {
+   "names": [
+    "CAPO-WHAT?"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001049": {
+   "names": [
+    "ELECTRIC SHUFFLE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001050": {
+   "names": [
+    "NOW YOU SEE ME..."
+   ],
+   "first_seen": 1776726910
+  },
+  "23001062": {
+   "names": [
+    "BOTTOMLESS MAGS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001063": {
+   "names": [
+    "YOU ONLY BRAWL TWICE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001070": {
+   "names": [
+    "LONGER STRINGS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001071": {
+   "names": [
+    "DISAPPEARING ACT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001183": {
+   "names": [
+    "SLIPPERY SAVIOR"
+   ],
+   "first_seen": 1776899709
+  },
+  "23001184": {
+   "names": [
+    "MORE LUMENS!"
+   ],
+   "first_seen": 1776899709
+  },
+  "23001191": {
+   "names": [
+    "A STARR IS BORN"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001192": {
+   "names": [
+    "MASTER OF SHADOWS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001218": {
+   "names": [
+    "POISON PUDDLES"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001219": {
+   "names": [
+    "NAJIA JAR"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001247": {
+   "names": [
+    "SPIRITUAL HEALING"
+   ],
+   "first_seen": 1785539714
+  },
+  "23001248": {
+   "names": [
+    "WALL OF SOUND"
+   ],
+   "first_seen": 1785539714
+  },
+  "23001255": {
+   "names": [
+    "FLOATY TIME"
+   ],
+   "first_seen": 1785539714
+  },
+  "23001256": {
+   "names": [
+    "SHINING STARR OF FRIENDSHIP AND JUSTICE"
+   ],
+   "first_seen": 1785539714
+  },
+  "23001281": {
+   "names": [
+    "OIL CHANGE"
+   ],
+   "first_seen": 1785539714
+  },
+  "23001282": {
+   "names": [
+    "BOUNCY BALL"
+   ],
+   "first_seen": 1785539714
+  },
+  "23001297": {
+   "names": [
+    "SUSHI SNACK"
+   ],
+   "first_seen": 1785539714
+  },
+  "23001298": {
+   "names": [
+    "GONNA NEED A BIGGER NET"
+   ],
+   "first_seen": 1785539714
+  },
+  "23001320": {
+   "names": [
+    "WIND-POWERED"
+   ],
+   "first_seen": 1790283624
+  },
+  "23001321": {
+   "names": [
+    "GREEN GRENADE"
+   ],
+   "first_seen": 1790283624
+  },
+  "23001444": {
+   "names": [
+    "PLANETARY PUSHBACK"
+   ],
+   "first_seen": 1793480434
+  },
+  "23001445": {
+   "names": [
+    "TELESCOPE TRAP"
+   ],
+   "first_seen": 1793480434
+  },
+  "23001452": {
+   "names": [
+    "HOT COFFEE"
+   ],
+   "first_seen": 1793480434
+  },
+  "23001453": {
+   "names": [
+    "METAMOTHOSIS"
+   ],
+   "first_seen": 1793480434
+  },
+  "23001498": {
+   "names": [
+    "DOUBLE JUMPERS"
+   ],
+   "first_seen": 1796245222
+  },
+  "23001499": {
+   "names": [
+    "SOOTHING SHOCK"
+   ],
+   "first_seen": 1796245222
+  }
+ },
+ "gear": {
+  "62000000": {
+   "names": [
+    "SPEED"
+   ],
+   "first_seen": 1776726910
+  },
+  "62000001": {
+   "names": [
+    "HEALTH"
+   ],
+   "first_seen": 1776726910
+  },
+  "62000002": {
+   "names": [
+    "DAMAGE"
+   ],
+   "first_seen": 1776726910
+  },
+  "62000003": {
+   "names": [
+    "VISION"
+   ],
+   "first_seen": 1776726910
+  },
+  "62000004": {
+   "names": [
+    "SHIELD"
+   ],
+   "first_seen": 1776726910
+  },
+  "62000005": {
+   "names": [
+    "RELOAD SPEED"
+   ],
+   "first_seen": 1776726910
+  },
+  "62000006": {
+   "names": [
+    "SUPER CHARGE"
+   ],
+   "first_seen": 1776726910
+  },
+  "62000007": {
+   "names": [
+    "THICC HEAD"
+   ],
+   "first_seen": 1776726910
+  },
+  "62000008": {
+   "names": [
+    "TALK TO THE HAND"
+   ],
+   "first_seen": 1776726910
+  },
+  "62000012": {
+   "names": [
+    "EXHAUSTING STORM"
+   ],
+   "first_seen": 1776726910
+  },
+  "62000014": {
+   "names": [
+    "PET POWER"
+   ],
+   "first_seen": 1776726910
+  },
+  "62000016": {
+   "names": [
+    "SUPER TURRET"
+   ],
+   "first_seen": 1785539714
+  },
+  "62000017": {
+   "names": [
+    "GADGET COOLDOWN"
+   ],
+   "first_seen": 1776726910
+  }
+ },
+ "hypercharge": {
+  "23000613": {
+   "names": [
+    "DOUBLE BARREL"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000614": {
+   "names": [
+    "DUAL WIELDING"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000615": {
+   "names": [
+    "BLOOMING SEASON"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000616": {
+   "names": [
+    "JAWS OF STEEL"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000617": {
+   "names": [
+    "SEISMIC EVENT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000618": {
+   "names": [
+    "PYROLYTIC"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000627": {
+   "names": [
+    "PESTILENCE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000628": {
+   "names": [
+    "GRASPING ROOTS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000629": {
+   "names": [
+    "AFTERMATH"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000630": {
+   "names": [
+    "SCRAPPY 2.0"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000631": {
+   "names": [
+    "SLUSHIE STORM"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000632": {
+   "names": [
+    "TEEN SPIRIT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000641": {
+   "names": [
+    "SOUND CHECK"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000650": {
+   "names": [
+    "UTILITY KNIVES"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000651": {
+   "names": [
+    "LIMBO"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000652": {
+   "names": [
+    "BOOMER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000653": {
+   "names": [
+    "DRAGON KICK"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000654": {
+   "names": [
+    "OUTBURST"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000679": {
+   "names": [
+    "GRAVITY LEAP"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000680": {
+   "names": [
+    "BUZZWATCH"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000681": {
+   "names": [
+    "THORNS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000682": {
+   "names": [
+    "MAGNETIC"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000683": {
+   "names": [
+    "OUT OF BOUNDS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000684": {
+   "names": [
+    "COMPLETE DARKNESS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000685": {
+   "names": [
+    "SWIFT WINDS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000686": {
+   "names": [
+    "HYPERBEARING"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000687": {
+   "names": [
+    "HEADSTRONG"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000688": {
+   "names": [
+    "ROCKET BARRAGE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000689": {
+   "names": [
+    "UNLIMITED ENERGY"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000690": {
+   "names": [
+    "HYPER HANDS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000756": {
+   "names": [
+    "BLIZZARD",
+    "RAGING BLIZZARD"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000757": {
+   "names": [
+    "BOTTLED-UP RAGE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000758": {
+   "names": [
+    "SEISMIC SMASH"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000759": {
+   "names": [
+    "IN MY ELEMENT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000776": {
+   "names": [
+    "TRICK SHOT KING"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000777": {
+   "names": [
+    "BOPPIN'"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000778": {
+   "names": [
+    "OVERHYPED HAZE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000819": {
+   "names": [
+    "BLOOD BOOMERANG"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000822": {
+   "names": [
+    "MEDIC'S MELODY"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000823": {
+   "names": [
+    "BOUNCY BLOB"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000824": {
+   "names": [
+    "SUPERMASSIVE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000825": {
+   "names": [
+    "BIG PEEP"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000826": {
+   "names": [
+    "STAGE 5",
+    "JUICED UP!"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000854": {
+   "names": [
+    "AIMBOT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000857": {
+   "names": [
+    "SILENT STUNNER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000858": {
+   "names": [
+    "INFINITRO"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000859": {
+   "names": [
+    "BARREL O' BULLETS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000860": {
+   "names": [
+    "THE GOODEST BOY"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000861": {
+   "names": [
+    "NEW LOBBER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000887": {
+   "names": [
+    "FLASH MOB"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000888": {
+   "names": [
+    "MAGNUM OPUS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000889": {
+   "names": [
+    "ANOTHER DIMENSION"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000890": {
+   "names": [
+    "RAT KING"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000891": {
+   "names": [
+    "DOUBLE SCOOPS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000892": {
+   "names": [
+    "GENERATIONS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000893": {
+   "names": [
+    "HOMING FISH-ILES"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000894": {
+   "names": [
+    "SUGAR FOR ALL!"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000895": {
+   "names": [
+    "PROTECT THE QUEEN"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000896": {
+   "names": [
+    "CATCH A BEAR"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000897": {
+   "names": [
+    "TUNGSTEN TOUGHNESS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000898": {
+   "names": [
+    "MAMA'S LOVE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000899": {
+   "names": [
+    "SUPER PORTERS! ASSEMBLE!"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000900": {
+   "names": [
+    "CRUNCHY, CHEWY, GOOEY"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000909": {
+   "names": [
+    "INFLATED EGO"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000910": {
+   "names": [
+    "FLAMESPIN"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000919": {
+   "names": [
+    "SPOOKY POP"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000920": {
+   "names": [
+    "GROM BOMB GOES BOOM!"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000921": {
+   "names": [
+    "PLOT ARMOR"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000922": {
+   "names": [
+    "PSYCHIC SAFETY"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000923": {
+   "names": [
+    "HYPER FIST"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000924": {
+   "names": [
+    "GERMINATE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000933": {
+   "names": [
+    "RECALL OF DUTY"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000943": {
+   "names": [
+    "ANCIENT ENERGY"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000970": {
+   "names": [
+    "OIL SPILL"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000971": {
+   "names": [
+    "TAX REBATE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000972": {
+   "names": [
+    "ALL YOU CAN EAT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000979": {
+   "names": [
+    "THE FRIGHTENER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000980": {
+   "names": [
+    "DRUM SOLO"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000993": {
+   "names": [
+    "FIRE AND FLAMES"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001002": {
+   "names": [
+    "THE BIG CHEESE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001003": {
+   "names": [
+    "DAREDEVIL"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001004": {
+   "names": [
+    "360-DEGREE SURVEILLANCE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001005": {
+   "names": [
+    "FULL STEAM AHEAD!"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001006": {
+   "names": [
+    "FREE TOPPINGS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001007": {
+   "names": [
+    "MAKING BISCUITS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001026": {
+   "names": [
+    "UNSTABLE CONCOCTION"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001033": {
+   "names": [
+    "AIN'T NO HALF-SUPERING"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001034": {
+   "names": [
+    "BOKOR"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001051": {
+   "names": [
+    "TEMPORAL TRAVELING"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001052": {
+   "names": [
+    "RETREAD"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001053": {
+   "names": [
+    "THE THREE-BOT PROBLEM"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001054": {
+   "names": [
+    "CROWD-PLEASER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001055": {
+   "names": [
+    "THE LAST RULEBENDER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001137": {
+   "names": [
+    "THE GRAND VORTEX"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001138": {
+   "names": [
+    "TRIPLECANE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001139": {
+   "names": [
+    "SWAMP SNACKING"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001211": {
+   "names": [
+    "PAS DE DEUX"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001220": {
+   "names": [
+    "SECOND WAVE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001221": {
+   "names": [
+    "YOU NEED A FRIEND"
+   ],
+   "first_seen": 1776899709
+  },
+  "23001231": {
+   "names": [
+    "UNLIMITED POWER!"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001283": {
+   "names": [
+    "TWIN SNAKES"
+   ],
+   "first_seen": 1785539714
+  },
+  "23001284": {
+   "names": [
+    "STARR NOVA: THE HYPERCHARGE"
+   ],
+   "first_seen": 1785539714
+  },
+  "23001285": {
+   "names": [
+    "JUMP IN THE FIRE"
+   ],
+   "first_seen": 1785539714
+  },
+  "23001431": {
+   "names": [
+    "BOWLING BOLT"
+   ],
+   "first_seen": 1785539714
+  },
+  "23001472": {
+   "names": [
+    "MASTER FISHERMAN"
+   ],
+   "first_seen": 1790283624
+  },
+  "23001473": {
+   "names": [
+    "GREEN ENERGY"
+   ],
+   "first_seen": 1790283624
+  },
+  "23001500": {
+   "names": [
+    "TRIPLE THE TRICKS"
+   ],
+   "first_seen": 1796245222
+  },
+  "23001527": {
+   "names": [
+    "COSMIC CAPTURE"
+   ],
+   "first_seen": 1794344422
+  },
+  "23001528": {
+   "names": [
+    "BUG SWARM"
+   ],
+   "first_seen": 1794344422
+  }
+ },
+ "level": {
+  "0": {
+   "names": [
+    "Normal"
+   ],
+   "first_seen": 1790156787
+  },
+  "1": {
+   "names": [
+    "Hard"
+   ],
+   "first_seen": 1790056201
+  },
+  "2": {
+   "names": [
+    "Expert"
+   ],
+   "first_seen": 1790056349
+  },
+  "3": {
+   "names": [
+    "Master"
+   ],
+   "first_seen": 1776934483
+  },
+  "4": {
+   "names": [
+    "Insane"
+   ],
+   "first_seen": 1776934615
+  },
+  "5": {
+   "names": [
+    "Impossible"
+   ],
+   "first_seen": 1776934770
+  },
+  "6": {
+   "names": [
+    "Impossible II"
+   ],
+   "first_seen": 1776934894
+  },
+  "7": {
+   "names": [
+    "Impossible III"
+   ],
+   "first_seen": 1776934989
+  },
+  "8": {
+   "names": [
+    "Impossible IV"
+   ],
+   "first_seen": 1776935080
+  },
+  "9": {
+   "names": [
+    "Impossible V"
+   ],
+   "first_seen": 1776935370
+  },
+  "10": {
+   "names": [
+    "Impossible VI"
+   ],
+   "first_seen": 1776935528
+  }
+ },
+ "map": {
+  "15000005": {
+   "names": [
+    "Shooting Star"
+   ],
+   "first_seen": 1794236478
+  },
+  "15000010": {
+   "names": [
+    "Gem Fort"
+   ],
+   "first_seen": 1794234668
+  },
+  "15000011": {
+   "names": [
+    "Undermine"
+   ],
+   "first_seen": 1794232625
+  },
+  "15000019": {
+   "names": [
+    "Safe Zone"
+   ],
+   "first_seen": 1794235571
+  },
+  "15000022": {
+   "names": [
+    "Hideout"
+   ],
+   "first_seen": 1794234326
+  },
+  "15000024": {
+   "names": [
+    "Backyard Bowl"
+   ],
+   "first_seen": 1793559984
+  },
+  "15000025": {
+   "names": [
+    "Triple Dribble"
+   ],
+   "first_seen": 1793384551
+  },
+  "15000026": {
+   "names": [
+    "Pinhole Punt"
+   ],
+   "first_seen": 1776940878
+  },
+  "15000050": {
+   "names": [
+    "Sneaky Fields"
+   ],
+   "first_seen": 1793456663
+  },
+  "15000053": {
+   "names": [
+    "Hot Potato"
+   ],
+   "first_seen": 1796125378
+  },
+  "15000072": {
+   "names": [
+    "Bridge Too Far"
+   ],
+   "first_seen": 1794233125
+  },
+  "15000082": {
+   "names": [
+    "Layer Cake"
+   ],
+   "first_seen": 1785605091
+  },
+  "15000083": {
+   "names": [
+    "Dry Season"
+   ],
+   "first_seen": 1790348286
+  },
+  "15000115": {
+   "names": [
+    "Double Swoosh"
+   ],
+   "first_seen": 1794236338
+  },
+  "15000118": {
+   "names": [
+    "Pinball Dreams"
+   ],
+   "first_seen": 1776846899
+  },
+  "15000132": {
+   "names": [
+    "Center Stage"
+   ],
+   "first_seen": 1794233582
+  },
+  "15000143": {
+   "names": [
+    "Beach Ball"
+   ],
+   "first_seen": 1776766866
+  },
+  "15000144": {
+   "names": [
+    "Sunny Soccer"
+   ],
+   "first_seen": 1785572730
+  },
+  "15000292": {
+   "names": [
+    "Open Business"
+   ],
+   "first_seen": 1796141325
+  },
+  "15000293": {
+   "names": [
+    "Parallel Plays"
+   ],
+   "first_seen": 1794331276
+  },
+  "15000295": {
+   "names": [
+    "No Excuses"
+   ],
+   "first_seen": 1790249904
+  },
+  "15000300": {
+   "names": [
+    "Ring of Fire"
+   ],
+   "first_seen": 1794235040
+  },
+  "15000367": {
+   "names": [
+    "Goldarm Gulch"
+   ],
+   "first_seen": 1794232222
+  },
+  "15000368": {
+   "names": [
+    "Belle's Rock"
+   ],
+   "first_seen": 1776780010
+  },
+  "15000440": {
+   "names": [
+    "Flaring Phoenix"
+   ],
+   "first_seen": 1794232807
+  },
+  "15000460": {
+   "names": [
+    "No Surrender"
+   ],
+   "first_seen": 1790316509
+  },
+  "15000463": {
+   "names": [
+    "Warrior's Way"
+   ],
+   "first_seen": 1785572896
+  },
+  "15000502": {
+   "names": [
+    "Flowing Springs"
+   ],
+   "first_seen": 1794234847
+  },
+  "15000528": {
+   "names": [
+    "New Perspective"
+   ],
+   "first_seen": 1793472997
+  },
+  "15000548": {
+   "names": [
+    "Out in the Open"
+   ],
+   "first_seen": 1796117783
+  },
+  "15000703": {
+   "names": [
+    "New Horizons"
+   ],
+   "first_seen": 1794233301
+  },
+  "15000953": {
+   "names": [
+    "Cavern Churn"
+   ],
+   "first_seen": 1776860341
+  },
+  "15000954": {
+   "names": [
+    "Cavern Churn"
+   ],
+   "first_seen": 1776848716
+  },
+  "15000955": {
+   "names": [
+    "Cavern Churn"
+   ],
+   "first_seen": 1793380775
+  },
+  "15000956": {
+   "names": [
+    "Acid Lakes"
+   ],
+   "first_seen": 1796032459
+  },
+  "15000958": {
+   "names": [
+    "Acid Lakes"
+   ],
+   "first_seen": 1796031897
+  },
+  "15000997": {
+   "names": [
+    "Mirage Arena"
+   ],
+   "first_seen": 1796206332
+  },
+  "15001018": {
+   "names": [
+    "Double Decker"
+   ],
+   "first_seen": 1793399477
+  },
+  "15001019": {
+   "names": [
+    "Streets with No Name"
+   ],
+   "first_seen": 1794410761
+  },
+  "15001021": {
+   "names": [
+    "Spiraling Out"
+   ],
+   "first_seen": 1776752579
+  },
+  "15001054": {
+   "names": [
+    "Match 1123581321"
+   ],
+   "first_seen": 1794211442
+  },
+  "15001058": {
+   "names": [
+    "Think Ahead"
+   ],
+   "first_seen": 1796226786
+  },
+  "15001080": {
+   "names": [
+    "Plague Doctor Crow"
+   ],
+   "first_seen": 1793446392
+  },
+  "15001120": {
+   "names": [
+    "Lotus"
+   ],
+   "first_seen": 1785577928
+  },
+  "15001121": {
+   "names": [
+    "Gated Community"
+   ],
+   "first_seen": 1776752383
+  },
+  "15001127": {
+   "names": [
+    "Chivalry"
+   ],
+   "first_seen": 1794300013
+  },
+  "15001168": {
+   "names": [
+    "Nutmeg"
+   ],
+   "first_seen": 1785573824
+  },
+  "15001187": {
+   "names": [
+    "BOSS CROW"
+   ],
+   "first_seen": 1776934483
+  },
+  "15001212": {
+   "names": [
+    "Jumpscare Lair"
+   ],
+   "first_seen": 1796293926
+  },
+  "15001216": {
+   "names": [
+    "Starfruit Supernova"
+   ],
+   "first_seen": 1776923033
+  },
+  "15001218": {
+   "names": [
+    "Starfruit Supernova"
+   ],
+   "first_seen": 1796316503
+  },
+  "15001241": {
+   "names": [
+    "Crimson Divide"
+   ],
+   "first_seen": 1796320748
+  },
+  "15001268": {
+   "names": [
+    "Reach for the Stars"
+   ],
+   "first_seen": 1796229388
+  },
+  "15001270": {
+   "names": [
+    "Bustling Business"
+   ],
+   "first_seen": 1790337415
+  },
+  "15001273": {
+   "names": [
+    "Jedna"
+   ],
+   "first_seen": 1785580272
+  },
+  "15001280": {
+   "names": [
+    "Crossing the Coast"
+   ],
+   "first_seen": 1794299596
+  },
+  "15001281": {
+   "names": [
+    "Doom Shroom"
+   ],
+   "first_seen": 1794418320
+  },
+  "15001284": {
+   "names": [
+    "Rice Field"
+   ],
+   "first_seen": 1793395038
+  },
+  "15001299": {
+   "names": [
+    "MEGA BOSS DUO (5 player)"
+   ],
+   "first_seen": 1790056201
+  },
+  "15001300": {
+   "names": [
+    "MEGA BOSS DUO (20 player)"
+   ],
+   "first_seen": 1790156787
+  },
+  "15001303": {
+   "names": [
+    "Cavern Churn"
+   ],
+   "first_seen": 1790335277
+  },
+  "15001307": {
+   "names": [
+    "Rockwall Brawl"
+   ],
+   "first_seen": 1790254044
+  },
+  "15001309": {
+   "names": [
+    "Rockwall Brawl"
+   ],
+   "first_seen": 1790056680
+  },
+  "15001323": {
+   "names": [
+    "Triple Threat"
+   ],
+   "first_seen": 1796124010
+  },
+  "15001324": {
+   "names": [
+    "Brawler's Rift"
+   ],
+   "first_seen": 1794409631
+  },
+  "15001331": {
+   "names": [
+    "Pump It Up"
+   ],
+   "first_seen": 1793266460
+  },
+  "15001359": {
+   "names": [
+    "de_brawl2"
+   ],
+   "first_seen": 1796294641
+  },
+  "15001360": {
+   "names": [
+    "Brawl Clutch"
+   ],
+   "first_seen": 1796315899
+  },
+  "15001363": {
+   "names": [
+    "Patchwork Peril"
+   ],
+   "first_seen": 1794279225
+  },
+  "15001365": {
+   "names": [
+    "Roundabout Rumble"
+   ],
+   "first_seen": 1794138397
+  },
+  "15001368": {
+   "names": [
+    "Roundabout Rumble"
+   ],
+   "first_seen": 1794286298
+  },
+  "15001369": {
+   "names": [
+    "Quadrant Clash"
+   ],
+   "first_seen": 1794139499
+  },
+  "15001370": {
+   "names": [
+    "Quadrant Clash"
+   ],
+   "first_seen": 1794156283
+  },
+  "15001378": {
+   "names": [
+    "Human Nature"
+   ],
+   "first_seen": 1796117250
+  },
+  "15001380": {
+   "names": [
+    "Front Tackle"
+   ],
+   "first_seen": 1794408620
+  },
+  "15001382": {
+   "names": [
+    "Sectioned"
+   ],
+   "first_seen": 1796328652
+  }
+ },
+ "mode": {
+  "0": {
+   "names": [
+    "gemGrab"
+   ],
+   "first_seen": 1794232625
+  },
+  "2": {
+   "names": [
+    "heist"
+   ],
+   "first_seen": 1785580272
+  },
+  "3": {
+   "names": [
+    "bounty"
+   ],
+   "first_seen": 1785605091
+  },
+  "5": {
+   "names": [
+    "brawlBall"
+   ],
+   "first_seen": 1776752579
+  },
+  "6": {
+   "names": [
+    "soloShowdown"
+   ],
+   "first_seen": 1776752383
+  },
+  "9": {
+   "names": [
+    "duoShowdown"
+   ],
+   "first_seen": 1776848716
+  },
+  "17": {
+   "names": [
+    "hotZone"
+   ],
+   "first_seen": 1794235040
+  },
+  "20": {
+   "names": [
+    "knockout"
+   ],
+   "first_seen": 1776780010
+  },
+  "24": {
+   "names": [
+    "tagTeam"
+   ],
+   "first_seen": 1785572896
+  },
+  "38": {
+   "names": [
+    "trioShowdown"
+   ],
+   "first_seen": 1790056680
+  },
+  "48": {
+   "names": [
+    "brawlArena"
+   ],
+   "first_seen": 1794409631
+  },
+  "61": {
+   "names": [
+    "megaBoss"
+   ],
+   "first_seen": 1776934483
+  },
+  "75": {
+   "names": [
+    "megaShowdown"
+   ],
+   "first_seen": 1794138397
+  },
+  "77": {
+   "names": [
+    "megaBoss5P"
+   ],
+   "first_seen": 1790056201
+  },
+  "84": {
+   "names": [
+    "megaBoss20P"
+   ],
+   "first_seen": 1790156787
+  },
+  "85": {
+   "names": [
+    "searchAndDestroy"
+   ],
+   "first_seen": 1796294641
+  },
+  "86": {
+   "names": [
+    "megaDuoShowdown"
+   ],
+   "first_seen": 1794156283
+  }
+ },
+ "mode_family": {
+  "0": {
+   "names": [
+    "gemGrab"
+   ],
+   "first_seen": 1794232625
+  },
+  "2": {
+   "names": [
+    "heist"
+   ],
+   "first_seen": 1785580272
+  },
+  "3": {
+   "names": [
+    "bounty"
+   ],
+   "first_seen": 1785605091
+  },
+  "5": {
+   "names": [
+    "brawlBall"
+   ],
+   "first_seen": 1776752579
+  },
+  "6": {
+   "names": [
+    "soloShowdown"
+   ],
+   "first_seen": 1776752383
+  },
+  "9": {
+   "names": [
+    "duoShowdown"
+   ],
+   "first_seen": 1776848716
+  },
+  "17": {
+   "names": [
+    "hotZone"
+   ],
+   "first_seen": 1794235040
+  },
+  "20": {
+   "names": [
+    "knockout"
+   ],
+   "first_seen": 1776780010
+  },
+  "24": {
+   "names": [
+    "duels"
+   ],
+   "first_seen": 1785572896
+  },
+  "38": {
+   "names": [
+    "duoShowdown"
+   ],
+   "first_seen": 1790056680
+  },
+  "48": {
+   "names": [
+    "siege"
+   ],
+   "first_seen": 1794409631
+  },
+  "61": {
+   "names": [
+    "lastStand"
+   ],
+   "first_seen": 1776934483
+  },
+  "75": {
+   "names": [
+    "soloShowdown"
+   ],
+   "first_seen": 1794138397
+  },
+  "77": {
+   "names": [
+    "lastStand"
+   ],
+   "first_seen": 1790056201
+  },
+  "84": {
+   "names": [
+    "lastStand"
+   ],
+   "first_seen": 1790156787
+  },
+  "85": {
+   "names": [
+    "siege"
+   ],
+   "first_seen": 1796294641
+  },
+  "86": {
+   "names": [
+    "duoShowdown"
+   ],
+   "first_seen": 1794156283
+  }
+ },
+ "mode_stat": {
+  "0": {
+   "names": [
+    "gemsHeld"
+   ],
+   "first_seen": 1794234668
+  },
+  "2": {
+   "names": [
+    "safeDamage"
+   ],
+   "first_seen": 1794235571
+  },
+  "3": {
+   "names": [
+    "bountyStars"
+   ],
+   "first_seen": 1794233467
+  },
+  "5": {
+   "names": [
+    "goals"
+   ],
+   "first_seen": 1794233582
+  },
+  "17": {
+   "names": [
+    "hotZoneTime"
+   ],
+   "first_seen": 1794235040
+  }
+ },
+ "skin": {
+  "29000011": {
+   "names": [
+    "SAKURA SPIKE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000015": {
+   "names": [
+    "PANDA NITA"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000019": {
+   "names": [
+    "CROW"
+   ],
+   "first_seen": 1796245222
+  },
+  "29000026": {
+   "names": [
+    "LOADED RICO"
+   ],
+   "first_seen": 1793480434
+  },
+  "29000027": {
+   "names": [
+    "GOLDEN BARLEY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000029": {
+   "names": [
+    "BANDITA SHELLY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000030": {
+   "names": [
+    "EL REY PRIMO"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000032": {
+   "names": [
+    "TARA"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000049": {
+   "names": [
+    "PHOENIX CROW"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000052": {
+   "names": [
+    "STAR SHELLY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000067": {
+   "names": [
+    "GENE"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000081": {
+   "names": [
+    "BIBI"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000092": {
+   "names": [
+    "MAPLE BARLEY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000095": {
+   "names": [
+    "MECHA CROW"
+   ],
+   "first_seen": 1796245222
+  },
+  "29000110": {
+   "names": [
+    "SHARK LEON"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000113": {
+   "names": [
+    "SANDY"
+   ],
+   "first_seen": 1796245222
+  },
+  "29000120": {
+   "names": [
+    "CALAVERA PIPER"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000123": {
+   "names": [
+    "SHADOW KNIGHT JESSIE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000125": {
+   "names": [
+    "DJ FRANK"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000135": {
+   "names": [
+    "CORSAIR COLT"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000147": {
+   "names": [
+    "CUPID PIPER"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000148": {
+   "names": [
+    "KOALA NITA"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000152": {
+   "names": [
+    "AGENT P"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000155": {
+   "names": [
+    "GALE"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000156": {
+   "names": [
+    "NANI"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000157": {
+   "names": [
+    "SPROUT"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000158": {
+   "names": [
+    "MASCOT DARRYL"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000159": {
+   "names": [
+    "PSG SHELLY"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000165": {
+   "names": [
+    "DARK BUNNY PENNY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000173": {
+   "names": [
+    "ROGUE MORTIS"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000179": {
+   "names": [
+    "HOLIDAY PAM"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000180": {
+   "names": [
+    "MERCHANT GALE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000188": {
+   "names": [
+    "MEGA BEETLE BEA"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000189": {
+   "names": [
+    "ULTRA DRILLER JACKY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000194": {
+   "names": [
+    "RETRO NANI"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000202": {
+   "names": [
+    "STREETWEAR MAX"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000207": {
+   "names": [
+    "AMBER"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000216": {
+   "names": [
+    "UNDERWORLD BO"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000222": {
+   "names": [
+    "ZOMBIBI"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000236": {
+   "names": [
+    "BELLHOP MIKE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000237": {
+   "names": [
+    "KING LOU"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000244": {
+   "names": [
+    "HOLIDAY PARTY FRANK"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000245": {
+   "names": [
+    "WARRIOR BO"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000263": {
+   "names": [
+    "DARK LORD SPIKE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000264": {
+   "names": [
+    "D4R-RY1"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000267": {
+   "names": [
+    "DARK TIDE CARL"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000281": {
+   "names": [
+    "QUICKDRAW EDGAR"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000282": {
+   "names": [
+    "MISFORTUNE TARA"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000284": {
+   "names": [
+    "NEKO BEA"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000286": {
+   "names": [
+    "MARSHAL RUFFS"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000287": {
+   "names": [
+    "LANTERN SANDY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000288": {
+   "names": [
+    "BUZZ"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000289": {
+   "names": [
+    "GRIFF"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000290": {
+   "names": [
+    "ARCHVILLAIN BEA"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000303": {
+   "names": [
+    "GUNSLINGER COLT"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000310": {
+   "names": [
+    "HERMES MAX"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000343": {
+   "names": [
+    "BORN BAD BUZZ"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000352": {
+   "names": [
+    "ASH"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000353": {
+   "names": [
+    "EL DRAGÓN VERDOSO"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000356": {
+   "names": [
+    "UNICORN KNIGHT BARLEY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000359": {
+   "names": [
+    "EL DRAGÓN ROSADO"
+   ],
+   "first_seen": 1793480434
+  },
+  "29000386": {
+   "names": [
+    "SQUEAKBUSTER GALE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000387": {
+   "names": [
+    "SWAMP GENE"
+   ],
+   "first_seen": 1794344422
+  },
+  "29000390": {
+   "names": [
+    "POTATO SQUEAK"
+   ],
+   "first_seen": 1794344422
+  },
+  "29000395": {
+   "names": [
+    "MOLDY MIKE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000406": {
+   "names": [
+    "V8-BIT"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000412": {
+   "names": [
+    "COUNT PENGULA"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000415": {
+   "names": [
+    "GHOST SQUEAK"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000416": {
+   "names": [
+    "SURGE KONG"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000417": {
+   "names": [
+    "HEADLESS RIDER STU"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000441": {
+   "names": [
+    "HO HO HO BO"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000455": {
+   "names": [
+    "FURIOUS FANG"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000467": {
+   "names": [
+    "DOCTOR EDGAR"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000468": {
+   "names": [
+    "FIREFLY RICO"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000473": {
+   "names": [
+    "MR. FLY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000477": {
+   "names": [
+    "MANTIS ROSA"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000478": {
+   "names": [
+    "SPIKY EVE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000482": {
+   "names": [
+    "CORRUPTED SPROUT"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000496": {
+   "names": [
+    "BONNIE"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000501": {
+   "names": [
+    "BIKER CARL"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000505": {
+   "names": [
+    "OVERLORD BYRON"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000506": {
+   "names": [
+    "DARUMA MR. P"
+   ],
+   "first_seen": 1794344422
+  },
+  "29000533": {
+   "names": [
+    "OTIS"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000537": {
+   "names": [
+    "SHARKTOOTH COLT"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000540": {
+   "names": [
+    "OCTO FANG"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000556": {
+   "names": [
+    "STONKS PAM"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000558": {
+   "names": [
+    "MECHA MORTIS"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000559": {
+   "names": [
+    "SAM"
+   ],
+   "first_seen": 1793480434
+  },
+  "29000561": {
+   "names": [
+    "CROWBONE"
+   ],
+   "first_seen": 1793480434
+  },
+  "29000562": {
+   "names": [
+    "DESPERADO POCO"
+   ],
+   "first_seen": 1794344422
+  },
+  "29000568": {
+   "names": [
+    "LAWLESS LOLA"
+   ],
+   "first_seen": 1793480434
+  },
+  "29000570": {
+   "names": [
+    "TRUE GOLD GRIFF"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000586": {
+   "names": [
+    "BUSTER"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000593": {
+   "names": [
+    "G-FORCE JANET"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000595": {
+   "names": [
+    "CHESTER"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000596": {
+   "names": [
+    "CUPCAKE DARRYL"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000597": {
+   "names": [
+    "FROST QUEEN AMBER"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000598": {
+   "names": [
+    "GRAY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000599": {
+   "names": [
+    "PIÑATA ASH"
+   ],
+   "first_seen": 1793480434
+  },
+  "29000602": {
+   "names": [
+    "BUZZETTE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000606": {
+   "names": [
+    "GUMMYBEAR NITA"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000615": {
+   "names": [
+    "WORLD CHAMPION GUS"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000618": {
+   "names": [
+    "SAM THE TEDDY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000619": {
+   "names": [
+    "SPIRIT KNIGHT FRANK"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000620": {
+   "names": [
+    "KITSUNE LOLA"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000621": {
+   "names": [
+    "ONI OTIS"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000622": {
+   "names": [
+    "TENGU MIKE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000625": {
+   "names": [
+    "ALLEYCAT BULL"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000626": {
+   "names": [
+    "MARIPOSA PIPER"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000627": {
+   "names": [
+    "R-T"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000629": {
+   "names": [
+    "WILLOW"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000634": {
+   "names": [
+    "SULTAN CARL"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000636": {
+   "names": [
+    "CRIMSON R-T"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000653": {
+   "names": [
+    "CERBERUS TICK"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000655": {
+   "names": [
+    "ARES NANI"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000656": {
+   "names": [
+    "ZEUS BROCK"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000657": {
+   "names": [
+    "HARAJUKU EMZ"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000660": {
+   "names": [
+    "LEON THE STRAY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000661": {
+   "names": [
+    "JAGUAR SPIRIT MEG"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000664": {
+   "names": [
+    "MAISIE"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000665": {
+   "names": [
+    "HANK"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000667": {
+   "names": [
+    "LEOPARD MAX"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000668": {
+   "names": [
+    "CROCODILE BUSTER"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000673": {
+   "names": [
+    "TECH MAISIE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000675": {
+   "names": [
+    "JUNGLE QUEEN MAISIE"
+   ],
+   "first_seen": 1793480434
+  },
+  "29000676": {
+   "names": [
+    "CORDELIUS"
+   ],
+   "first_seen": 1796245222
+  },
+  "29000678": {
+   "names": [
+    "STONE TROLL LOU"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000679": {
+   "names": [
+    "SUNKEN CHEST GRIFF"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000680": {
+   "names": [
+    "WOOD SPIRIT CHESTER"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000681": {
+   "names": [
+    "HAUNTED HOUSE 8-BIT"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000682": {
+   "names": [
+    "CURSED PIRATE BIBI"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000683": {
+   "names": [
+    "MEGALODON"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000686": {
+   "names": [
+    "UNICORN BONNIE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000689": {
+   "names": [
+    "KRAKEN SURGE"
+   ],
+   "first_seen": 1796245222
+  },
+  "29000690": {
+   "names": [
+    "DARK FAIRY JANET"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000691": {
+   "names": [
+    "FOOTBONNIE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000694": {
+   "names": [
+    "POISON CAP CORDELIUS"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000695": {
+   "names": [
+    "SPOREMIND CORDELIUS"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000696": {
+   "names": [
+    "PEARL"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000699": {
+   "names": [
+    "CHEERLEADER ROSA"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000700": {
+   "names": [
+    "RODEO HANK"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000701": {
+   "names": [
+    "JOCK STU"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000705": {
+   "names": [
+    "HANBOK MANDY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000707": {
+   "names": [
+    "LUNAR JANET"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000708": {
+   "names": [
+    "MECHA EDGAR"
+   ],
+   "first_seen": 1796245222
+  },
+  "29000709": {
+   "names": [
+    "VINTAGE PEARL"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000710": {
+   "names": [
+    "INFERNO CHUCK"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000711": {
+   "names": [
+    "PERISCOPE PEARL"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000712": {
+   "names": [
+    "DASIS GROM"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000715": {
+   "names": [
+    "DARK CLOWN SAM"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000718": {
+   "names": [
+    "RINGMASTER BYRON"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000723": {
+   "names": [
+    "TUSKED NITA"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000725": {
+   "names": [
+    "KABOCHA FANG"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000726": {
+   "names": [
+    "COBRA LOLA"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000728": {
+   "names": [
+    "ROSIE CHARLIE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000730": {
+   "names": [
+    "BOY SCOUT GUS"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000731": {
+   "names": [
+    "BROTHER BO"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000732": {
+   "names": [
+    "AMAZING CHARLIE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000738": {
+   "names": [
+    "MICO"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000739": {
+   "names": [
+    "KIT"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000741": {
+   "names": [
+    "SANTA STU"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000744": {
+   "names": [
+    "EL QUARTERBACK"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000746": {
+   "names": [
+    "MACARON MICO"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000749": {
+   "names": [
+    "LARRY & LAWRIE"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000751": {
+   "names": [
+    "TOON SPIKE"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000752": {
+   "names": [
+    "GROUCH MICO"
+   ],
+   "first_seen": 1793480434
+  },
+  "29000753": {
+   "names": [
+    "DOLL JESSIE"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000758": {
+   "names": [
+    "FINAL BOSS\nRICO"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000761": {
+   "names": [
+    "DARK ANGEL\nCOLT"
+   ],
+   "first_seen": 1793480434
+  },
+  "29000769": {
+   "names": [
+    "THIEF EDGAR"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000771": {
+   "names": [
+    "MECHA LEON"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000772": {
+   "names": [
+    "SQUEAKY NOTE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000773": {
+   "names": [
+    "MELODIE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000775": {
+   "names": [
+    "DYNASTY MIKE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000776": {
+   "names": [
+    "ANGELO"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000783": {
+   "names": [
+    "SURGENIE"
+   ],
+   "first_seen": 1793480434
+  },
+  "29000788": {
+   "names": [
+    "RED PITCHER\nFANG"
+   ],
+   "first_seen": 1793480434
+  },
+  "29000792": {
+   "names": [
+    "ODIN\nCORDELIUS"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000802": {
+   "names": [
+    "MØRK FENRIR\nBUZZ"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000804": {
+   "names": [
+    "SHADOW MECHA\nLEON"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000805": {
+   "names": [
+    "PARAGON MECHA\nCOLT"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000807": {
+   "names": [
+    "LOKI CHESTER"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000815": {
+   "names": [
+    "VIRUS CHARLIE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000818": {
+   "names": [
+    "HACKER BROCK"
+   ],
+   "first_seen": 1793480434
+  },
+  "29000819": {
+   "names": [
+    "GLITCH\nLARRY & LAWRIE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000821": {
+   "names": [
+    "FANGUARD"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000829": {
+   "names": [
+    "PARASOL FRANK"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000830": {
+   "names": [
+    "BEACH BYRON"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000831": {
+   "names": [
+    "GALA MORTIS"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000832": {
+   "names": [
+    "NIGHTMARE SANDY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000833": {
+   "names": [
+    "DARK SAMURAI\nGENE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000835": {
+   "names": [
+    "URBAN NINJA TARA"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000838": {
+   "names": [
+    "SUPER RANGER BROCK BLUE"
+   ],
+   "first_seen": 1794344422
+  },
+  "29000839": {
+   "names": [
+    "SUPER RANGER BROCK YELLOW"
+   ],
+   "first_seen": 1793480434
+  },
+  "29000840": {
+   "names": [
+    "SUPER RANGER BROCK PINK"
+   ],
+   "first_seen": 1793480434
+  },
+  "29000841": {
+   "names": [
+    "SUPER RANGER BROCK BLACK"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000845": {
+   "names": [
+    "BYRON\nTHE WHITE"
+   ],
+   "first_seen": 1793480434
+  },
+  "29000846": {
+   "names": [
+    "WAVE HOPPER JACKY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000847": {
+   "names": [
+    "FILMMAKER BUZZ"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000848": {
+   "names": [
+    "MOON-CURSER PENNY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000849": {
+   "names": [
+    "PIANO 8-BIT"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000850": {
+   "names": [
+    "RUI SHOU NITA"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000853": {
+   "names": [
+    "DRACO"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000854": {
+   "names": [
+    "LILY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000863": {
+   "names": [
+    "RGB HACKER\nBROCK"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000864": {
+   "names": [
+    "GOLD HACKER\nBROCK"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000871": {
+   "names": [
+    "DARK KNIGHT\nDRACO"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000891": {
+   "names": [
+    "AQUAMARINE SPROUT"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000892": {
+   "names": [
+    "TENTACLE BONNIE"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000894": {
+   "names": [
+    "MAN-O-WAR DOUG"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000895": {
+   "names": [
+    "STELLAR SHELLY"
+   ],
+   "first_seen": 1794344422
+  },
+  "29000897": {
+   "names": [
+    "DIONYSUS ANGELO"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000898": {
+   "names": [
+    "POSEIDON R-T"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000902": {
+   "names": [
+    "MINOTAUR BULL"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000903": {
+   "names": [
+    "HARPY MELODIE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000911": {
+   "names": [
+    "BUBBLE TROUBLE AMBER"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000912": {
+   "names": [
+    "MR. DRAGONFRUIT"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000916": {
+   "names": [
+    "CUTTLEFISH JACKY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000918": {
+   "names": [
+    "BERRY"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000919": {
+   "names": [
+    "CLANCY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000921": {
+   "names": [
+    "HIGH STAKES CLANCY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000924": {
+   "names": [
+    "SAPPHIRE MEDUSA\nEMZ"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000925": {
+   "names": [
+    "SOVEREIGN BLING RICO"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000927": {
+   "names": [
+    "NEON JELLYFISH SANDY"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000941": {
+   "names": [
+    "MOE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000943": {
+   "names": [
+    "DREAD KNIGHT DRACO"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000944": {
+   "names": [
+    "DARK KEEP PEARL"
+   ],
+   "first_seen": 1796245222
+  },
+  "29000945": {
+   "names": [
+    "MALICIOUS MANDY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000947": {
+   "names": [
+    "SKELETAL SURGE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000948": {
+   "names": [
+    "LOCKPICKIT"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000949": {
+   "names": [
+    "KNIGHTMARE NANI"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000951": {
+   "names": [
+    "MOON GUARDIAN CHESTER"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000952": {
+   "names": [
+    "MOON GUARDIAN HANK"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000959": {
+   "names": [
+    "GRUESOME GUS"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000961": {
+   "names": [
+    "DECAYING DYNAMIKE"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000962": {
+   "names": [
+    "CUCKOO COLETTE"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000968": {
+   "names": [
+    "KENJI"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000972": {
+   "names": [
+    "DRAGOON BELLE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000992": {
+   "names": [
+    "SUGARPLUM ROSA"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000993": {
+   "names": [
+    "AMAZING MAISIE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000994": {
+   "names": [
+    "ASH BOY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000996": {
+   "names": [
+    "ANGEL LARRY & LAWRIE"
+   ],
+   "first_seen": 1790283624
+  },
+  "29000997": {
+   "names": [
+    "DARK ANGEL EDGAR"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000998": {
+   "names": [
+    "ANGEL MAX"
+   ],
+   "first_seen": 1785539714
+  },
+  "29000999": {
+   "names": [
+    "ANGEL LILY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001000": {
+   "names": [
+    "DEMON WILLOW"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001002": {
+   "names": [
+    "DEMON OTIS"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001003": {
+   "names": [
+    "DEMON EMZ"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001006": {
+   "names": [
+    "HIGH FLYER LOLA"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001008": {
+   "names": [
+    "IMPIE COLETTE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001010": {
+   "names": [
+    "DARK ANGEL LARRY & LAWRIE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001014": {
+   "names": [
+    "LAMBENT MORTIS"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001015": {
+   "names": [
+    "FUCHSIA MAISIE"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001016": {
+   "names": [
+    "TITANIUM MAISIE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001017": {
+   "names": [
+    "ANGEL GENE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001018": {
+   "names": [
+    "LIGHT ANGEL COLT"
+   ],
+   "first_seen": 1793480434
+  },
+  "29001023": {
+   "names": [
+    "SHADE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001036": {
+   "names": [
+    "CINEMA SHADE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001038": {
+   "names": [
+    "UNLUCKY JUJU"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001047": {
+   "names": [
+    "AODAISHO KENJI"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001052": {
+   "names": [
+    "QUIT PLAYING POCO"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001062": {
+   "names": [
+    "MOON DRILLER MOE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001064": {
+   "names": [
+    "POP MELODIE"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001075": {
+   "names": [
+    "POP-UP DARRYL"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001076": {
+   "names": [
+    "CUDDLY KIT"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001077": {
+   "names": [
+    "POP PENNY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001079": {
+   "names": [
+    "SURGE LIGHTYEAR"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001086": {
+   "names": [
+    "OLLIE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001091": {
+   "names": [
+    "STRIKE MEEPLE"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001092": {
+   "names": [
+    "OLLIE-G"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001094": {
+   "names": [
+    "LUMI"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001095": {
+   "names": [
+    "FINX"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001096": {
+   "names": [
+    "INSECTOR CARL"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001097": {
+   "names": [
+    "ELECTROID CHUCK"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001098": {
+   "names": [
+    "SPECTACULOR SAM"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001100": {
+   "names": [
+    "EQUILIBRIUM BUSTER"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001101": {
+   "names": [
+    "PROTECTOR GROM"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001103": {
+   "names": [
+    "PHARAOLLIE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001104": {
+   "names": [
+    "QUEEN JUJU"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001106": {
+   "names": [
+    "MYSTIC MEEPLE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001107": {
+   "names": [
+    "SCARAB SQUEAK"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001108": {
+   "names": [
+    "RUFFESSES II"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001116": {
+   "names": [
+    "ASTRAL COLT I"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001126": {
+   "names": [
+    "HYPERION COLT"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001127": {
+   "names": [
+    "FIRST MATE FANG"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001129": {
+   "names": [
+    "CORED EVE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001135": {
+   "names": [
+    "CHARCOAL FRANK"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001155": {
+   "names": [
+    "JAE-YONG"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001156": {
+   "names": [
+    "KAZE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001160": {
+   "names": [
+    "WANDERER GRAY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001161": {
+   "names": [
+    "TANUKI SPROUT"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001162": {
+   "names": [
+    "TENGU ANGELO"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001163": {
+   "names": [
+    "SHUKUTEKI TARA"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001167": {
+   "names": [
+    "KAIJU CLANCY"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001172": {
+   "names": [
+    "WITCH MANDY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001173": {
+   "names": [
+    "KANSAI DRAGON BULL"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001177": {
+   "names": [
+    "SUNFLOWEROSA"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001180": {
+   "names": [
+    "SECRET SURGEVICE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001188": {
+   "names": [
+    "CURSED KENJI"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001198": {
+   "names": [
+    "SHINOBI ASH"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001208": {
+   "names": [
+    "FRUITY KAZE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001212": {
+   "names": [
+    "HADES MORTIS"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001214": {
+   "names": [
+    "ICARUS BONNIE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001215": {
+   "names": [
+    "PERSEPHONE LUMI"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001220": {
+   "names": [
+    "KNIGHT AMBER"
+   ],
+   "first_seen": 1796245222
+  },
+  "29001221": {
+   "names": [
+    "KNIGHT DOUG"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001224": {
+   "names": [
+    "KNIGHT BELLE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001226": {
+   "names": [
+    "ASCENDED 8-BIT"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001230": {
+   "names": [
+    "HELLBULL"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001231": {
+   "names": [
+    "GRIM GUS"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001232": {
+   "names": [
+    "BIKER BUSTER"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001235": {
+   "names": [
+    "KING ARCHER BO"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001238": {
+   "names": [
+    "PLUTO MORTIS"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001244": {
+   "names": [
+    "YUKI KIT"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001249": {
+   "names": [
+    "TRUNK"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001251": {
+   "names": [
+    "KIZU KENJI"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001253": {
+   "names": [
+    "SWIMMING TRUNK"
+   ],
+   "first_seen": 1794344422
+  },
+  "29001282": {
+   "names": [
+    "AEB"
+   ],
+   "first_seen": 1793480434
+  },
+  "29001283": {
+   "names": [
+    "GARGOYLE R-T"
+   ],
+   "first_seen": 1793480434
+  },
+  "29001284": {
+   "names": [
+    "TEEN RUFFS"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001288": {
+   "names": [
+    "EL GRILO"
+   ],
+   "first_seen": 1793480434
+  },
+  "29001289": {
+   "names": [
+    "CRAZY CLOWN CARL"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001291": {
+   "names": [
+    "MINA"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001292": {
+   "names": [
+    "ZIGGY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001294": {
+   "names": [
+    "PRANKSTER CHESTER"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001295": {
+   "names": [
+    "TRUANT PENNY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001317": {
+   "names": [
+    "BEATCHASER MINA"
+   ],
+   "first_seen": 1793480434
+  },
+  "29001319": {
+   "names": [
+    "HIGH SCORER MINA"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001336": {
+   "names": [
+    "SCRATCHER POCO"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001340": {
+   "names": [
+    "PIERCE"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001341": {
+   "names": [
+    "GIGI"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001346": {
+   "names": [
+    "ELEVEN LUMI"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001356": {
+   "names": [
+    "MECHA LOTUS PIPER"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001389": {
+   "names": [
+    "MECHA SHADE MANDY"
+   ],
+   "first_seen": 1794344422
+  },
+  "29001390": {
+   "names": [
+    "MECHA ROSE PIPER"
+   ],
+   "first_seen": 1793480434
+  },
+  "29001391": {
+   "names": [
+    "MECHA PETAL PIPER"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001392": {
+   "names": [
+    "SHINING MECHA JESSIE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001400": {
+   "names": [
+    "GLOWY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001401": {
+   "names": [
+    "SIRIUS"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001402": {
+   "names": [
+    "SCARECROW GIGI"
+   ],
+   "first_seen": 1796245222
+  },
+  "29001403": {
+   "names": [
+    "AUTUMN SCARECROW GIGI"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001404": {
+   "names": [
+    "WINTER SCARECROW GIGI"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001405": {
+   "names": [
+    "PEAKY SAM"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001408": {
+   "names": [
+    "STEAMPUNK STU"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001409": {
+   "names": [
+    "CLOCKWORK KAZE"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001414": {
+   "names": [
+    "BADDIE ALLI"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001415": {
+   "names": [
+    "BRAWLENTINE'S BEAR SHADE"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001416": {
+   "names": [
+    "SNOW GLOBE NANI"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001431": {
+   "names": [
+    "PIERCE: VAMPIRE HUNTER"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001433": {
+   "names": [
+    "HIGH STAKES PIERCE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001460": {
+   "names": [
+    "FANCY MAN GALE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001478": {
+   "names": [
+    "DRAGROM"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001490": {
+   "names": [
+    "DRAGON CROW VI"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001495": {
+   "names": [
+    "GHOST DRAGON CROW"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001496": {
+   "names": [
+    "SANDSTALKER LILY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001501": {
+   "names": [
+    "ROYALE TRUNK"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001506": {
+   "names": [
+    "DYNASTY DOUG"
+   ],
+   "first_seen": 1793480434
+  },
+  "29001510": {
+   "names": [
+    "NAJIA"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001544": {
+   "names": [
+    "HOARDER\nGRIFF"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001547": {
+   "names": [
+    "DARK FAERIE BONNIE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001551": {
+   "names": [
+    "SANDWALKER LILY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001564": {
+   "names": [
+    "DAMIAN"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001596": {
+   "names": [
+    "BAKUGO: EDGAR"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001599": {
+   "names": [
+    "STARR NOVA"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001609": {
+   "names": [
+    "STARR PATROL AMBER"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001612": {
+   "names": [
+    "VOID MASTER FINX"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001616": {
+   "names": [
+    "WHITE DWARF COLETTE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001618": {
+   "names": [
+    "VOID AMBER"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001620": {
+   "names": [
+    "BOLT"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001622": {
+   "names": [
+    "GRIDIRON OTIS"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001628": {
+   "names": [
+    "KEEPER GENE"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001630": {
+   "names": [
+    "STRIKER CARL"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001640": {
+   "names": [
+    "NORI"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001653": {
+   "names": [
+    "WENDY"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001661": {
+   "names": [
+    "CYBER SHELLY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001662": {
+   "names": [
+    "MASTER MICO"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001663": {
+   "names": [
+    "FIRE MASTER MICO"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001665": {
+   "names": [
+    "WINDSTOCK GRAY"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001669": {
+   "names": [
+    "TURBINE MOE"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001671": {
+   "names": [
+    "TICKOYAKI"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001673": {
+   "names": [
+    "TECH TARA"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001686": {
+   "names": [
+    "CYBERPUNK JAE-YONG"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001687": {
+   "names": [
+    "NANO JAE-YONG"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001689": {
+   "names": [
+    "BIOTECH BYRON"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001692": {
+   "names": [
+    "FIGHTER BERRY"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001693": {
+   "names": [
+    "GRIZZLED KENJI"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001717": {
+   "names": [
+    "MEGA MECHA MEG"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001723": {
+   "names": [
+    "NANO NORI"
+   ],
+   "first_seen": 1785539714
+  },
+  "29001725": {
+   "names": [
+    "ENERGIZED SPROUT"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001740": {
+   "names": [
+    "RENEWABLES ROSA"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001756": {
+   "names": [
+    "COSMO"
+   ],
+   "first_seen": 1793480434
+  },
+  "29001757": {
+   "names": [
+    "VINCE"
+   ],
+   "first_seen": 1793480434
+  },
+  "29001758": {
+   "names": [
+    "TRASH GOBLIN\nDARRYL"
+   ],
+   "first_seen": 1793480434
+  },
+  "29001768": {
+   "names": [
+    "JÖRMUNGANDR DOUG"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001774": {
+   "names": [
+    "GRAVESTONE GRIFF"
+   ],
+   "first_seen": 1793480434
+  },
+  "29001776": {
+   "names": [
+    "HEAD COACH HANK"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001818": {
+   "names": [
+    "PRINCIPAL NANI"
+   ],
+   "first_seen": 1790283624
+  },
+  "29001821": {
+   "names": [
+    "XENOMECH MAX"
+   ],
+   "first_seen": 1793480434
+  },
+  "29001830": {
+   "names": [
+    "JOLLY GHOST SHADE"
+   ],
+   "first_seen": 1793480434
+  },
+  "29001883": {
+   "names": [
+    "THUNDER FROGS"
+   ],
+   "first_seen": 1796245222
+  },
+  "29001894": {
+   "names": [
+    "NUTCRACKER DRACO"
+   ],
+   "first_seen": 1796331627
+  },
+  "29001911": {
+   "names": [
+    "CITY DAYS EMZ"
+   ],
+   "first_seen": 1796245222
+  }
+ },
+ "star_power": {
+  "23000076": {
+   "names": [
+    "SHELL SHOCK"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000077": {
+   "names": [
+    "SLICK BOOTS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000078": {
+   "names": [
+    "BERSERKER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000079": {
+   "names": [
+    "MORE ROCKETS!"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000080": {
+   "names": [
+    "SUPER BOUNCY"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000081": {
+   "names": [
+    "FERTILIZE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000082": {
+   "names": [
+    "MEDICAL USE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000083": {
+   "names": [
+    "ENERGIZE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000084": {
+   "names": [
+    "BEAR WITH ME"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000085": {
+   "names": [
+    "DYNA-JUMP"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000086": {
+   "names": [
+    "EL FUEGO"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000087": {
+   "names": [
+    "CREEPY HARVEST"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000088": {
+   "names": [
+    "EXTRA TOXIC"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000089": {
+   "names": [
+    "DA CAPO!"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000090": {
+   "names": [
+    "CIRCLING EAGLE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000091": {
+   "names": [
+    "AMBUSH"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000092": {
+   "names": [
+    "MAMA'S HUG"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000093": {
+   "names": [
+    "BLACK PORTAL"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000094": {
+   "names": [
+    "STEEL HOOPS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000099": {
+   "names": [
+    "HEAVY COFFERS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000104": {
+   "names": [
+    "POWER GRAB"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000109": {
+   "names": [
+    "MAGIC PUFFS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000114": {
+   "names": [
+    "WELL OILED"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000119": {
+   "names": [
+    "SMOKE TRAILS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000124": {
+   "names": [
+    "PLANT LIFE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000129": {
+   "names": [
+    "POWER THROW"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000134": {
+   "names": [
+    "HOME RUN"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000135": {
+   "names": [
+    "BAND-AID"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000136": {
+   "names": [
+    "HYPER BEAR"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000137": {
+   "names": [
+    "TOUGH GUY"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000138": {
+   "names": [
+    "MAGNUM SPECIAL"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000139": {
+   "names": [
+    "MAMA'S SQUEEZE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000140": {
+   "names": [
+    "METEOR RUSH"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000141": {
+   "names": [
+    "INVISIHEAL"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000142": {
+   "names": [
+    "MASTER BLASTER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000143": {
+   "names": [
+    "CARRION CROW"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000144": {
+   "names": [
+    "SCREECHING SOLO"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000145": {
+   "names": [
+    "PROTECTIVE PIROUETTE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000146": {
+   "names": [
+    "BATTING STANCE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000147": {
+   "names": [
+    "THORNY GLOVES"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000148": {
+   "names": [
+    "SNARE A BEAR"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000149": {
+   "names": [
+    "SHOCKY"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000150": {
+   "names": [
+    "ROCKET NO. 4"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000151": {
+   "names": [
+    "CURVEBALL"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000152": {
+   "names": [
+    "SNAPPY SNIPING"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000153": {
+   "names": [
+    "SPONGE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000154": {
+   "names": [
+    "COILED SNAKE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000155": {
+   "names": [
+    "DEMOLITION"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000156": {
+   "names": [
+    "ROBO RETREAT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000157": {
+   "names": [
+    "ROLLING RELOAD"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000158": {
+   "names": [
+    "EXTRA NOXIOUS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000159": {
+   "names": [
+    "SPIRIT SLAP"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000160": {
+   "names": [
+    "HEALING SHADE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000161": {
+   "names": [
+    "AUTOMA-TICK RELOAD"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000168": {
+   "names": [
+    "BOOSTED BOOSTER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000181": {
+   "names": [
+    "PLUGGED IN"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000186": {
+   "names": [
+    "RUDE SANDS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000187": {
+   "names": [
+    "HEALING WINDS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000192": {
+   "names": [
+    "INSTA BEALOAD"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000193": {
+   "names": [
+    "HONEYCOMB"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000198": {
+   "names": [
+    "BAD KARMA"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000199": {
+   "names": [
+    "HYPE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000204": {
+   "names": [
+    "HANDLE WITH CARE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000205": {
+   "names": [
+    "REVOLVING DOOR"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000210": {
+   "names": [
+    "SUPER CHARGED"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000211": {
+   "names": [
+    "RUN N GUN"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000222": {
+   "names": [
+    "COUNTER CRUSH"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000223": {
+   "names": [
+    "HARDY HARD HAT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000228": {
+   "names": [
+    "BLUSTERY BLOW"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000229": {
+   "names": [
+    "FREEZING SNOW"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000234": {
+   "names": [
+    "AUTOFOCUS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000235": {
+   "names": [
+    "TEMPERED STEEL"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000240": {
+   "names": [
+    "OVERGROWTH"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000241": {
+   "names": [
+    "PHOTOSYNTHESIS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000283": {
+   "names": [
+    "TO THE MAX!"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000284": {
+   "names": [
+    "SERVE ICE COLD"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000300": {
+   "names": [
+    "PUSH IT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000301": {
+   "names": [
+    "MASS TAX"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000307": {
+   "names": [
+    "WILD FLAMES"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000308": {
+   "names": [
+    "SCORCHIN' SIPHON"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000324": {
+   "names": [
+    "SUPERCOOL",
+    "COLD SNAP"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000325": {
+   "names": [
+    "HYPOTHERMIA"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000331": {
+   "names": [
+    "MALAISE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000332": {
+   "names": [
+    "INJECTION"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000338": {
+   "names": [
+    "HARD LANDING"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000339": {
+   "names": [
+    "FISTICUFFS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000345": {
+   "names": [
+    "AIR SUPERIORITY"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000346": {
+   "names": [
+    "FIELD PROMOTION"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000362": {
+   "names": [
+    "ZERO DRAG"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000363": {
+   "names": [
+    "GASO-HEAL"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000369": {
+   "names": [
+    "POSITIVE FEEDBACK"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000370": {
+   "names": [
+    "GROUNDED"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000376": {
+   "names": [
+    "CHAIN REACTION"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000377": {
+   "names": [
+    "SUPER STICKY"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000383": {
+   "names": [
+    "FOOT PATROL"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000384": {
+   "names": [
+    "X-FACTOR"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000390": {
+   "names": [
+    "TOUGHER TORPEDO"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000391": {
+   "names": [
+    "EYES SHARP"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000397": {
+   "names": [
+    "KEEP THE CHANGE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000398": {
+   "names": [
+    "BUSINESS RESILIENCE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000414": {
+   "names": [
+    "FIRST BASH"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000415": {
+   "names": [
+    "MAD AS HECK"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000421": {
+   "names": [
+    "FORCE FIELD"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000422": {
+   "names": [
+    "HEAVY METAL"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000431": {
+   "names": [
+    "IMPROVISE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000432": {
+   "names": [
+    "SEALED WITH A KISS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000438": {
+   "names": [
+    "FRESH KICKS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000439": {
+   "names": [
+    "DIVINE SOLES"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000452": {
+   "names": [
+    "UNNATURAL ORDER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000453": {
+   "names": [
+    "HAPPY SURPRISE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000470": {
+   "names": [
+    "STAGE VIEW"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000471": {
+   "names": [
+    "VOCAL WARM UP"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000478": {
+   "names": [
+    "BLACK POWDER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000479": {
+   "names": [
+    "WISDOM TOOTH"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000495": {
+   "names": [
+    "STENCIL GLUE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000496": {
+   "names": [
+    "INK REFILLS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000503": {
+   "names": [
+    "HEARTY RECOVERY"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000504": {
+   "names": [
+    "REMOTE RECHARGE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000511": {
+   "names": [
+    "HEALTH BONANZA"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000512": {
+   "names": [
+    "SPIRIT ANIMAL"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000519": {
+   "names": [
+    "BLOCKBUSTER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000520": {
+   "names": [
+    "KEVLAR VEST"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000527": {
+   "names": [
+    "SINGLE BELL'O'MANIA"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000528": {
+   "names": [
+    "SNEAK PEEK",
+    "JESTER'S PRIVILEGE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000535": {
+   "names": [
+    "FAKE INJURY"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000536": {
+   "names": [
+    "NEW PERSPECTIVE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000543": {
+   "names": [
+    "IN MY SIGHTS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000544": {
+   "names": [
+    "HARD CANDY",
+    "GOBSTOPPER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000553": {
+   "names": [
+    "QUICK MATHS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000554": {
+   "names": [
+    "RECORDING"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000561": {
+   "names": [
+    "LOVE IS BLIND"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000562": {
+   "names": [
+    "OBSESSION"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000569": {
+   "names": [
+    "PINPOINT PRECISION"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000570": {
+   "names": [
+    "TREMORS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000577": {
+   "names": [
+    "IT'S GONNA BLOW"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000578": {
+   "names": [
+    "TAKE COVER!"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000585": {
+   "names": [
+    "COMBOSHROOMS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000586": {
+   "names": [
+    "MUSHROOM KINGDOM"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000593": {
+   "names": [
+    "FAST FOOD"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000594": {
+   "names": [
+    "SELF SERVICE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000601": {
+   "names": [
+    "HEAT RETENTION"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000602": {
+   "names": [
+    "HEAT SHIELD"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000609": {
+   "names": [
+    "PIT STOP"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000610": {
+   "names": [
+    "TICKETS PLEASE!"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000623": {
+   "names": [
+    "DIGESTIVE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000624": {
+   "names": [
+    "SLIMY"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000637": {
+   "names": [
+    "MONKEY BUSINESS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000638": {
+   "names": [
+    "RECORD SMASH"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000646": {
+   "names": [
+    "POWER HUNGRY"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000647": {
+   "names": [
+    "OVERLY ATTACHED"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000659": {
+   "names": [
+    "PROTOCOL: PROTECT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000660": {
+   "names": [
+    "PROTOCOL: ASSIST"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000667": {
+   "names": [
+    "FAST BEATS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000668": {
+   "names": [
+    "EXTENDED MIX"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000675": {
+   "names": [
+    "EMPOWER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000676": {
+   "names": [
+    "FLOW"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000734": {
+   "names": [
+    "EXPOSE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000735": {
+   "names": [
+    "SHREDDING"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000752": {
+   "names": [
+    "SPIKY"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000753": {
+   "names": [
+    "VIGILANCE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000764": {
+   "names": [
+    "FLOOR IS FINE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000765": {
+   "names": [
+    "MAKING A MESS",
+    "STICKY TOPPINGS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000772": {
+   "names": [
+    "RECON"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000773": {
+   "names": [
+    "PUMPING UP"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000804": {
+   "names": [
+    "SKIPPING STONES"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000805": {
+   "names": [
+    "SPEEDING TICKET"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000815": {
+   "names": [
+    "STUDIED THE BLADE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000816": {
+   "names": [
+    "NIGIRI NEMESIS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000832": {
+   "names": [
+    "SPOOKY SPEEDSTER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000833": {
+   "names": [
+    "HARDENED HOODIE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000848": {
+   "names": [
+    "GUARDED GRIS-GRIS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000849": {
+   "names": [
+    "NUMBING NEEDLES"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000875": {
+   "names": [
+    "DO NOT PASS GO"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000876": {
+   "names": [
+    "RULE BENDING"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000883": {
+   "names": [
+    "KICK, PUSH"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000884": {
+   "names": [
+    "RENEGADE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000905": {
+   "names": [
+    "42% BURNT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000906": {
+   "names": [
+    "HALF-TIME"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000915": {
+   "names": [
+    "HIEROGLYPH HALT"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000916": {
+   "names": [
+    "PRIMER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000929": {
+   "names": [
+    "THE CROWD GOES MILD"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000930": {
+   "names": [
+    "EXTRA HIGH NOTE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000938": {
+   "names": [
+    "ADVANCED TECHNIQUES"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000939": {
+   "names": [
+    "GRATUITY INCLUDED"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000989": {
+   "names": [
+    "LIZARD LIMBS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000990": {
+   "names": [
+    "YOU BETTER RUN, YOU BETTER TAKE COVER"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000998": {
+   "names": [
+    "NEW INSECT OVERLORDS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23000999": {
+   "names": [
+    "COLONY SCOUTS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001039": {
+   "names": [
+    "ZUM ZUM ZUM"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001040": {
+   "names": [
+    "BLOWN AWAY"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001047": {
+   "names": [
+    "THUNDERSTRUCK"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001048": {
+   "names": [
+    "THE GREAT ZIGGINI"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001060": {
+   "names": [
+    "MISSION: SWIMPOSSIBLE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001061": {
+   "names": [
+    "SLIP 'N SNIPE"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001068": {
+   "names": [
+    "PLIÉ PROTECTION"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001069": {
+   "names": [
+    "A HELPING HAND"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001181": {
+   "names": [
+    "BIOTIC ECOSYSTEM"
+   ],
+   "first_seen": 1776899709
+  },
+  "23001182": {
+   "names": [
+    "PARASITISM"
+   ],
+   "first_seen": 1776899709
+  },
+  "23001189": {
+   "names": [
+    "DUSK RUNNERS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001190": {
+   "names": [
+    "THE DARKEST STARR"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001216": {
+   "names": [
+    "POISONOUS PROTECTOR"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001217": {
+   "names": [
+    "VENOMOUS"
+   ],
+   "first_seen": 1776726910
+  },
+  "23001245": {
+   "names": [
+    "CROWDKILL"
+   ],
+   "first_seen": 1785539714
+  },
+  "23001246": {
+   "names": [
+    "VULGAR DISPLAY OF PUNCH"
+   ],
+   "first_seen": 1785539714
+  },
+  "23001253": {
+   "names": [
+    "POWER LEVEL: MAXIMUM"
+   ],
+   "first_seen": 1785539714
+  },
+  "23001254": {
+   "names": [
+    "MYSTICAL STARR TECHNIQUE"
+   ],
+   "first_seen": 1785539714
+  },
+  "23001279": {
+   "names": [
+    "TOSS UP"
+   ],
+   "first_seen": 1785539714
+  },
+  "23001280": {
+   "names": [
+    "UNSTOPPABALL"
+   ],
+   "first_seen": 1785539714
+  },
+  "23001295": {
+   "names": [
+    "BIG HAUL"
+   ],
+   "first_seen": 1785539714
+  },
+  "23001296": {
+   "names": [
+    "HIS MOTHER’S SON",
+    "HIS MOTHER'S SON"
+   ],
+   "first_seen": 1785539714
+  },
+  "23001318": {
+   "names": [
+    "SLOWING SHIELD"
+   ],
+   "first_seen": 1790283624
+  },
+  "23001319": {
+   "names": [
+    "SOLAR SHIELD"
+   ],
+   "first_seen": 1790283624
+  },
+  "23001442": {
+   "names": [
+    "PRECESSION"
+   ],
+   "first_seen": 1793480434
+  },
+  "23001443": {
+   "names": [
+    "AMMO ATTRACTOR"
+   ],
+   "first_seen": 1793480434
+  },
+  "23001450": {
+   "names": [
+    "COME TO PAPA"
+   ],
+   "first_seen": 1793480434
+  },
+  "23001451": {
+   "names": [
+    "BUG BANDAGE"
+   ],
+   "first_seen": 1793480434
+  },
+  "23001496": {
+   "names": [
+    "LEECH LANDING"
+   ],
+   "first_seen": 1796245222
+  },
+  "23001497": {
+   "names": [
+    "SWAMP STOMPS"
+   ],
+   "first_seen": 1796245222
+  }
+ }
+}

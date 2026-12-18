@@ -92,6 +92,9 @@ module, on synthetic data. Changes are also checked against real data:
   bad file and exit code `1` (`--all` lists every problem). Rules: `player/raw_check.py`.
 - `uv run pipelines/scripts/verify_determinism.py`: runs `derive` twice in separate
   processes, with different `PYTHONHASHSEED` and `TZ`, and compares the outputs byte for byte.
+- The golden test (`test_player_golden.py`, part of `uv run pytest`): `derive` on 13 real
+  days, anonymized, compared with committed expected artifacts. What it checks and what to
+  do when it fails: `golden-tests.md`.
 - For a refactor: copy `data/artifacts/` aside, run `player derive`, `diff -r` the two.
   A refactor must give identical files; an intended output change is its own commit, with
   before/after numbers.

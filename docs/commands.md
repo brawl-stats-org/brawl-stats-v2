@@ -47,6 +47,24 @@ time (so they need `.env`) and skip without it, which is why CI's numbers withou
 secrets are lower than a local run. How tests are written and what is in scope:
 [decisions/0004-testing-policy.md](decisions/0004-testing-policy.md).
 
+### Golden tests
+
+Both pipelines have a golden test: their derive run on a fixed input, compared with expected
+output committed in the repository. When one fails because the output changed on purpose,
+regenerate the expected files and **read their diff** before committing it with the change:
+
+```bash
+uv run python pipelines/tests/player/regenerate_player_golden.py   # player derive
+uv run python pipelines/tests/reference/regenerate_golden.py       # reference derive
+git diff pipelines/tests/*/golden/
+```
+
+Never regenerate just to turn a test green: a golden regenerated without reading its diff
+freezes whatever the code does, bugs included. The player golden's input is real raw days,
+anonymized; changing it (`anonymize_player_golden.py`) is rare and needs the real raw data.
+Details: [player/golden-tests.md](player/golden-tests.md), and "Tests" in
+[reference/architecture.md](reference/architecture.md).
+
 ## Coverage
 
 ```bash
@@ -90,12 +108,15 @@ uv run pipelines/scripts/sync_from_r2.py             # compare data/ with R2 (dr
 uv run pipelines/scripts/sync_from_r2.py --execute   # download what differs
 uv run pipelines/scripts/check_raw.py                       # every raw player file in the format derive reads
 uv run pipelines/scripts/verify_determinism.py              # player derive twice, byte-identical outputs
+uv run pipelines/scripts/read_json_gz.py data/artifacts/names.json.gz --pretty   # read a .json.gz
 ```
 
 `data/` is git-ignored and R2 is its backup: sync before working on real data. `check_raw.py`
 prints nothing and exits with 0 when every file is fine. `verify_determinism.py` runs
 `player derive` in two processes with different hash seeds and time zones and compares the
-outputs: run it after a change to `derive`.
+outputs: run it after a change to `derive`. Artifacts and raw files are gzipped JSON:
+`read_json_gz.py` prints one (`--pretty` to indent), or writes it with `-o file.json`, never
+over an existing file unless given `--force`.
 
 ## What is in pipelines/scripts/
 
@@ -111,6 +132,7 @@ nothing useful at best.
 | `check_raw.py` | **in use**, by hand | checks the format of every raw player file |
 | `verify_determinism.py` | **in use**, by hand | checks that `player derive` is deterministic |
 | `mutate.sh` | **in use**, by hand | mutation testing of one module |
+| `read_json_gz.py` | **in use**, by hand | prints a `.json.gz` file (artifact or raw) as JSON |
 | `battlelog_v1_to_v2_raw.py` | one-off, done (#102) | converted v1 raw battlelogs to the v2 format |
 | `snapshot_v1_to_v2_raw.py` | one-off, done (#102) | converted v1 raw snapshots to the v2 format |
 | `restore_snapshot_brawler_ids.py` | one-off, done (#148) | restored the brawler ids of the v1 snapshots |

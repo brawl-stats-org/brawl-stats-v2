@@ -10,6 +10,7 @@ With -o, an existing file is never overwritten unless --force is given.
 import argparse
 import gzip
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -36,8 +37,14 @@ def main(argv: list[str] | None = None) -> int:
     text = read_json_gz(args.path, args.pretty)
     if args.out:
         args.out.write_text(text + "\n", encoding="utf-8")
-    else:
+        return 0
+    try:
         print(text)
+        sys.stdout.flush()
+    except BrokenPipeError:
+        # The reader stopped early (`| head`): not an error. stdout goes to /dev/null so
+        # Python's own flush at exit does not fail on the closed pipe again.
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
     return 0
 
 
