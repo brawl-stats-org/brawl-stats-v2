@@ -8,7 +8,8 @@ what is still a guess: [reward-simulator-notes.md](../../docs/reference/reward-s
 
 ## Use it
 
-Needs node 22+ and the local `data/reference/` (`uv run reference derive`).
+Needs node 22.18+ (it runs the `.ts` files directly, stripping their types) and the local
+`data/reference/` (`uv run reference derive`).
 
 ```bash
 npm install

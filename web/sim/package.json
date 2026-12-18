@@ -10,6 +10,9 @@
     "typecheck": "tsc --noEmit"
   },
   "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
   "type": "module",
   "devDependencies": {
     "@types/node": "^22.20.8",
