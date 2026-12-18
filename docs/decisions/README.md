@@ -12,6 +12,7 @@ it costs us. A record is for a reader who was not there when the choice was made
 | [0002](0002-auto-deploy.md) | Auto-deploy of main to the VM | Accepted | 2026-11-13 |
 | [0003](0003-player-artifact-format.md) | Player artifact format | Accepted | 2026-12-04 |
 | [0004](0004-testing-policy.md) | Testing policy | Proposed | 2026-12-03 |
+| [0005](0005-reward-simulator.md) | Reward simulator | Proposed | 2026-12-18 |
 
 A new record adds its row here in the same pull request, and a change of status updates it.
 

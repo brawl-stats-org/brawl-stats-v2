@@ -41,8 +41,11 @@ Confirmed by the data:
 Guesses, to verify:
 - `PremiumDrawCountForMultiDrops: 1`: one draw of the box uses only `InPremiumDraw=True`
   rows. Fits CoffinBox and Season boxes.
-- Splitting stars: rarity roll starts at Super Rare (52/28/12/6/2, then Ultra).
-  `SplitCount0..3Tickets` = 70/20/8/2 is probably the chance of 0-3 extra splits.
+- Splitting stars ("Chaos Drops" in game): rarity roll starts at Super Rare (52/28/12/6/2,
+  then Ultra). `SplitCount0..3Tickets` = 70/20/8/2 is the chance of 0-3 splits while a
+  Chaos Drop is opened, each doubling it (in game: up to 8 drops, which fits). Guesses:
+  the rolled rarity is final (in game, taps may also upgrade it), and splits are rolled
+  apart from it. A Chaos Drop of a known rarity never splits.
 - Multi-drop draws are independent (with replacement).
 - How a daily win picks a drop's rarity: `daily_win_track.json` only says
   `RANDOM_STARR_DROP#1`.
@@ -58,6 +61,9 @@ Unknown or player-dependent:
   powers, hypercharges and gears, so "from this account" is the first real join of the
   player pipeline with the reference data. Player artifacts keep names only: the served
   format (#64) must carry ids. Raw snapshots keep ids (enough for local tests).
+- Buffies ("Buddy" rows) are in the API, one flag per brawler and kind. A draw gives one
+  of an owned brawler (any level, kit or not, as the snapshots show). The row does not say
+  which kind: uniform among unowned ones is a guess. A new account does not track them.
 - Skins are not in the API: never treated as owned. Results say "you would have gotten
   3 legendary skins", with a note that owning every skin of that rarity gives the
   fallback instead.
@@ -65,7 +71,8 @@ Unknown or player-dependent:
 - Server-side rules (pity, duplicate protection) are not in client CSVs.
 - Odds change per game update: always say which dump a result uses. The R2 dump
   history could also show "odds changed in this update".
-- Check MegaBox is actually in the game before featuring it.
+- MegaBox and the Trophy Boxes (`SeasonBoxLevel1..5`) are checked to be in the game, and
+  in the simulator's catalog.
 
 ## Design
 
@@ -76,11 +83,12 @@ in the browser as pure functions.
   Python also checks the odds (pytest).
 - Simulator (#105): framework-free TS module in `web/sim/`, the only copy of the rules.
   - `expected(odds, container, n)`: exact expected rewards (odds x draws x n).
-  - `simulate(odds, collection | blank, container, n, seed)`: one seeded run, for the
+  - `simulate(odds, collection, container, n, seed)`: one seeded run, for the
     spread (e.g. luckiest and unluckiest 5%) and order-dependent fallbacks (once owned,
     the next draw falls back). The seed makes a result reproducible and shareable.
+  - What it offers, accounts and kit levels: ADR 0005 and `web/sim/README.md`.
 - Player page: choice "from this account" (reuses the player data already loaded) or
-  "from a blank account". Only tracked players have a page.
+  "from a new account". Only tracked players have a page.
 
 ## Plan
 
