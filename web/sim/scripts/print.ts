@@ -6,6 +6,7 @@ import {
   expected,
   lootPool,
   rarityName,
+  rewardName,
   sourceOf,
   type CatalogEntry,
   type LootRow,
@@ -15,20 +16,17 @@ import {
   type Totals,
 } from "../src/index.ts";
 
-/** The game calls them buffies; the data, "Buddy". */
-const label = (type: string) => (type === "Buddy" ? "Buffie" : type);
-
 const relabel = (totals: Totals) =>
-  Object.fromEntries(Object.entries(totals).map(([type, value]) => [label(type), value]));
+  Object.fromEntries(Object.entries(totals).map(([type, value]) => [rewardName(type), value]));
 
 const round = (totals: Totals) =>
-  Object.fromEntries(Object.entries(totals).map(([type, value]) => [label(type), Math.round(value * 100) / 100]));
+  Object.fromEntries(Object.entries(totals).map(([type, value]) => [rewardName(type), Math.round(value * 100) / 100]));
 
 const percent = (chance: number) => `${Math.round(chance * 10000) / 100}%`;
 
 /** "Epic Brawler", "Gadget": the reward, with its rarity when it has one. */
 function rewardText(type: string, rarity: number | undefined): string {
-  return rarity === undefined ? label(type) : `${rarityName(rarity)} ${label(type)}`;
+  return rarity === undefined ? rewardName(type) : `${rarityName(rarity)} ${rewardName(type)}`;
 }
 
 const notes = (list: Note[], verb: string) =>
@@ -36,7 +34,7 @@ const notes = (list: Note[], verb: string) =>
     const what = rewardText(type, rarity);
     return fallback === undefined
       ? `${count} ${what}`
-      : `${count} ${what} ${verb} ${fallback.amount} ${fallback.type} each`;
+      : `${count} ${what} ${verb} ${fallback.amount} ${rewardName(fallback.type)} each`;
   });
 
 export function printCatalog(reference: Reference): void {
@@ -60,7 +58,7 @@ function amountText({ min, max }: LootRow["amount"]): string {
 /** A loot row as text: its chance, what it gives, and what it gives instead if owned. */
 function lootCells(row: LootRow): [string, string, string] {
   const what = amountText(row.amount) + rewardText(row.type, row.rarity);
-  const owned = row.fallback === undefined ? "" : `if owned: ${row.fallback.amount} ${row.fallback.type}`;
+  const owned = row.fallback === undefined ? "" : `if owned: ${row.fallback.amount} ${rewardName(row.fallback.type)}`;
   return [percent(row.chance), what, owned];
 }
 
@@ -97,7 +95,7 @@ export function printRun(reference: Reference, entry: CatalogEntry, run: Run, n:
   console.log(`opened (${n}${split}):`, Object.fromEntries(opened.map(([c, k]) => [containerName(c), k])));
   console.log("received:", relabel(run.totals));
   const gained: Totals = {};
-  for (const { type } of run.gained) gained[label(type)] = (gained[label(type)] ?? 0) + 1;
+  for (const { type } of run.gained) gained[rewardName(type)] = (gained[rewardName(type)] ?? 0) + 1;
   console.log("new to the account:", gained);
   console.log("fell back:", notes(run.fallbacks, "gave"));
   console.log("not checked (counted as new):", notes(run.unchecked, "would give, if owned,"));

@@ -80,6 +80,7 @@ from a pool counts its splits, so its rows are likelier than a Chaos Drop of a k
 | `src/simulate.ts` | one seeded run, with fallbacks |
 | `src/collection.ts` | accounts: from the API, new, full; which brawler or kit a draw can give |
 | `src/random.ts` | seeded random numbers (mulberry32), weighted picks |
+| `src/names.ts` | in-game names of rarities and reward types (`Overcharge` is a Hypercharge) |
 | `src/types.ts` | the shape of `data/reference/` files read here |
 | `src/fixture.ts` | a hand-sized reference for the tests |
 | `scripts/run.ts` | the command line, on the local `data/` |
