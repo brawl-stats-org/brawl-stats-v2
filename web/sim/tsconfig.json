@@ -1,43 +1,23 @@
 {
-  // Visit https://aka.ms/tsconfig to read more about this file
-  "include": ["src", "scripts"],
+  // src/ runs in the browser: browser types only, so a node API fails the typecheck.
+  // scripts/ runs in node: scripts/tsconfig.json adds the node types.
+  "include": ["src"],
   "compilerOptions": {
-    // File Layout
-    // "rootDir": "./src",
-    // "outDir": "./dist",
-
-    // Environment Settings
-    // See also https://aka.ms/tsconfig/module
-    "module": "nodenext",
     "target": "es2022",
-    // node only for scripts/: src/ runs in the browser and must not use it.
-    "types": ["node"],
-    // For nodejs:
-    // "lib": ["esnext"],
-    // "types": ["node"],
-    // and npm install -D @types/node
+    "lib": ["es2022", "dom"],
+    "types": [],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
 
-    // Stricter Typechecking Options
+    "strict": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
 
-    // Style Options
-    // "noImplicitReturns": true,
-    // "noImplicitOverride": true,
-    // "noUnusedLocals": true,
-    // "noUnusedParameters": true,
-    // "noFallthroughCasesInSwitch": true,
-    // "noPropertyAccessFromIndexSignature": true,
-
-    // Recommended Options
-    "strict": true,
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
-
-    "moduleResolution": "nodenext",
 
     // Imports end in .ts so node runs scripts/ directly, by stripping the types.
     "allowImportingTsExtensions": true,

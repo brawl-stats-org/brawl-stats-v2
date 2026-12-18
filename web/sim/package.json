@@ -7,7 +7,7 @@
   "scripts": {
     "test": "vitest run",
     "sim": "node scripts/run.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc && tsc -p scripts"
   },
   "license": "MIT",
   "engines": {
